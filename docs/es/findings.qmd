@@ -49,10 +49,10 @@ execute:
 <div class="fx-eyebrow">00 · Guía</div>
 <div class="fx-grid3">
  <div class="fx-card"><h3>Qué contiene</h3><p>Los <b>principales hallazgos</b> del reanálisis de cinco estudios públicos de exposición a contaminantes en cerebro de ratón, de dónde vienen los datos y qué se puede (y no se puede) concluir.</p></div>
- <div class="fx-card"><h3>Qué es interactivo</h3><ul class="fx-tight"><li>Diagrama del <b>workflow</b>: clic en cada nodo</li><li>Gráficos Plotly: pasar el cursor, zoom, buscar genes</li><li><b>Visores 3D</b> embebidos</li><li>Citas <span class="cite-group">[<a class="cite" href="#" data-full="Pase el cursor sobre cualquier número para ver la referencia completa; clic para abrir el DOI.">n</a>]</span> con referencia completa</li></ul></div>
+ <div class="fx-card"><h3>Qué es interactivo</h3><ul class="fx-tight"><li>Diagrama del <b>workflow</b>: clic en cada nodo</li><li>Gráficos Plotly: pasar el cursor, zoom, buscar genes</li><li><b>Visores 3D</b> embebidos (abren sin células de conteo 0)</li><li>Citas <span class="cite-group">[<a class="cite" href="#" data-full="Pase el cursor sobre cualquier número para ver la referencia completa; clic para abrir el DOI.">n</a>]</span> con referencia completa</li></ul></div>
  <div class="fx-card"><h3>Teclado</h3><ul class="fx-tight"><li><kbd>→</kbd>/<kbd>←</kbd> avanzar / retroceder</li><li><kbd>Esc</kbd> vista general</li><li><kbd>S</kbd> ventana del presentador</li><li>Botón <b>Notas</b>: guion detallado</li><li>Clic fuera de un visor para recuperar el teclado</li></ul></div>
 </div>
-<p class="fx-legend"><span class="tag t-measured">medido</span> resultado estadístico sobre animales expuestos · <span class="tag t-repro">reproducido</span> recálculo de un resultado publicado con los mismos datos · <span class="tag t-inferred">inferido</span> integración con atlas o conectividad de animales no expuestos</p>
+<p class="fx-legend"><span class="tag t-measured">medido</span> resultado estadístico sobre animales expuestos · <span class="tag t-repro">reproducido</span> recálculo de un resultado publicado con los mismos datos · <span class="tag t-simulated">simulado</span> escenario construido: expresión basal del atlas × efecto medido · <span class="tag t-inferred">inferido</span> integración con atlas o conectividad de animales no expuestos</p>
 ```
 
 ::: {.notes}
@@ -225,11 +225,11 @@ El número de genes significativos depende del tamaño muestral, la profundidad,
  <span id="volcano-info" class="fx-info"></span>
 </div>
 <div class="fx-plot" id="plot-volcano" style="height:640px"></div>
-<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209); las tablas completas están en <code>results/</code>.</p>
+<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209). Los genes <b>sin conteo medido</b> (baseMean o conteo del estrato = 0) se excluyen del gráfico, no del análisis; el contador indica cuántos. Las tablas completas están en <code>results/</code>.</p>
 ```
 
 ::: {.notes}
-El explorador permite revisar en vivo cualquier contraste. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono.
+El explorador permite revisar en vivo cualquier contraste. Antes de dibujar se excluyen los genes sin conteo medido en el contraste (baseMean cero, o suma cero en el estrato de ozono): no aportan información y sólo añaden una columna de ruido en el centro del volcán; siguen en las tablas y en la corrección por multiplicidad. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono.
 :::
 
 ## Hipotálamo: 11 genes, casi todos disminuidos, y frágiles {#hipotalamo  }
@@ -454,68 +454,211 @@ Los tractos se extraen del volumen de anotación CCFv3 2020 a 25 µm y se muestr
 La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.
 :::
 
-## Modelos 3D destacados · hipotálamo y corteza {#destacados-3d-1 .fx-wide }
+## Modelos: qué se hizo con los datos {#sec-modelos .section-slide data-background-color="#0e3d7e"}
 
 ```{=html}
-<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
-<div class="fx-shots">
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_01_hipotalamo_Tll1_tractos.jpg" alt="Hipotálamo · &lt;i&gt;Tll1&lt;/i&gt;." loading="lazy"><figcaption><b>Hipotálamo · <i>Tll1</i>.</b> Izquierda: conteos MERFISH medidos (37.811 células, donante no expuesto). Derecha: escenario PM₂.₅ = referencia × 2<sup>β</sup>. Superficies: fórnix, comisura anterior, cápsula interna y otros tractos CCF. <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_04_corteza_Fosb_conectividad_cerebro.jpg" alt="Corteza cingulada · &lt;i&gt;Fosb&lt;/i&gt;." loading="lazy"><figcaption><b>Corteza cingulada · <i>Fosb</i>.</b> 14.582 células de ACA en el cerebro completo, con cuerpo calloso, cíngulo y las 5 trayectorias Allen inyectadas en ACA (ratones no expuestos). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
-</div>
-<p class="fx-foot">Panel izquierdo = medido; derecho = simulado con el efecto bulk uniforme de la región. No indica qué células responden.</p>
+<p class="fx-section-sub">Siete pasos, de la descarga verificada a la simulación y la red inferida</p>
 ```
 
 ::: {.notes}
-Estas capturas provienen de los mismos visores interactivos de la diapositiva «Visores 3D», fijadas con scripts/capture_report_3d.py y usadas también en el informe escrito. En cada par, el panel izquierdo muestra la expresión medida en el atlas MERFISH de un ratón no expuesto y el derecho el escenario simulado, que multiplica cada célula por el efecto bulk regularizado de la región (Tll1 ≈ 0,43×; Fosb ≈ 2×). Los tractos son superficies anatómicas del CCFv3 y las líneas finas son trayectorias de proyección de ratones silvestres del Allen Connectivity Atlas.
+Sección: cómo se construyó cada capa del trabajo, paso a paso, con su nivel de evidencia.
 :::
 
-## Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio {#destacados-3d-2 .fx-wide }
+## Hoja de ruta: de lo reproducible a la simulación {#modelos-ruta .fx-wide }
 
 ```{=html}
-<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
-<div class="fx-shots">
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.jpg" alt="Hipocampo · O₃ 3 m APOE4 · &lt;i&gt;Epha6&lt;/i&gt;." loading="lazy"><figcaption><b>Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i>.</b> CA1–CA3 y giro dentado (53.028 células) con fimbria/álveo, fórnix y comisuras hipocampales; escenario O₃ simulado (↓). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_06_bulbo_10mgkg_Gfap_LOT.jpg" alt="Bulbo olfatorio · 10 mg/kg · &lt;i&gt;Gfap&lt;/i&gt;." loading="lazy"><figcaption><b>Bulbo olfatorio · 10 mg/kg · <i>Gfap</i>.</b> 78.187 células del bulbo principal con tracto olfatorio lateral y capa del nervio olfatorio; escenario PM₂.₅ simulado (↑). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
+<div class="fx-eyebrow">05 · Modelos · hoja de ruta</div>
+<div class="fx-road"><div class="fx-road-step"><div class="fx-road-n">1</div><h3>Datos públicos verificados</h3><p>GEO · ENA · MD5 y SHA-256</p><div class="fx-road-tag"><span class="tag t-measured">medido</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/download_data.py" target="_blank" rel="noopener"><code>download_data.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">2</div><h3>Reanálisis reproducible</h3><p>DESeq2 · limma · reproducción</p><div class="fx-road-tag"><span class="tag t-measured">medido</span> <span class="tag t-repro">reproducido</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/run_analysis.py" target="_blank" rel="noopener"><code>run_analysis.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">3</div><h3>Del efecto bulk al atlas</h3><p>Ensembl ID · CCF · E × 2<sup>β</sup></p><div class="fx-road-tag"><span class="tag t-simulated">simulado</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_cortex_spatial_viewer.py" target="_blank" rel="noopener"><code>build_cortex_spatial_viewer.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">4</div><h3>Medido vs simulado</h3><p>mismas células, dos paneles</p><div class="fx-road-tag"><span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/capture_report_3d.py" target="_blank" rel="noopener"><code>capture_report_3d.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">5</div><h3>Tractos de sustancia blanca</h3><p>16 haces del CCFv3</p><div class="fx-road-tag"><span class="tag t-inferred">inferido</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_fiber_tract_assets.py" target="_blank" rel="noopener"><code>build_fiber_tract_assets.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">6</div><h3>Conectividad Allen</h3><p>trayectorias · reflejo de hemisferio</p><div class="fx-road-tag"><span class="tag t-inferred">inferido</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_allen_streamlines.py" target="_blank" rel="noopener"><code>build_allen_streamlines.py</code></a></p></div><div class="fx-road-step"><div class="fx-road-n">7</div><h3>Red inferida</h3><p>w × V · 10.000 permutaciones</p><div class="fx-road-tag"><span class="tag t-inferred">inferido</span></div><p class="fx-road-script"><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_network_inference.py" target="_blank" rel="noopener"><code>analyze_network_inference.py</code></a></p></div></div>
+<div class="fx-levels">
+ <div><span class="tag t-measured">medido</span><p>Estadística sobre los <b>animales expuestos y control</b> de cada estudio.</p></div>
+ <div><span class="tag t-repro">reproducido</span><p>Recalcula un resultado <b>publicado</b> con los mismos animales: verifica el cálculo.</p></div>
+ <div><span class="tag t-simulated">simulado</span><p>Escenario <b>construido</b>: expresión basal del atlas × efecto bulk. No es una medición.</p></div>
+ <div><span class="tag t-inferred">inferido</span><p>Integración con <b>anatomía y conectividad de ratones no expuestos</b>: genera hipótesis.</p></div>
 </div>
-<p class="fx-foot">Dosis y lote están confundidos en bulbo olfatorio; la concentración en 3 m · APOE4 no es una interacción demostrada.</p>
 ```
 
 ::: {.notes}
-Epha6 es uno de los genes del panel MERFISH con FDR < 0,05 en el estrato de ozono de 3 meses con APOE4, y disminuye en los expuestos. Gfap, marcador astroglial, sube con la dosis de 10 mg/kg en bulbo olfatorio. En ambos casos el escenario es un multiplicador uniforme sobre la referencia no expuesta: sirve para ver dónde se expresa basalmente el gen, no para afirmar qué células cambiaron.
+Esta hoja de ruta ordena lo que se hizo con los datos. Los pasos 1 y 2 trabajan con los animales de cada estudio y producen resultados medidos y reproducidos. Desde el paso 3 empieza la parte construida: el efecto estimado en animales se proyecta sobre un atlas espacial de un ratón no expuesto, lo que da un escenario simulado, y después se combina con anatomía de sustancia blanca y conectividad de ratones silvestres, lo que da resultados inferidos. La etiqueta de color aparece en cada diapositiva siguiente para que quede claro en qué nivel estamos. Cada tarjeta nombra el script del repositorio que ejecuta ese paso.
 :::
 
-## Modelos 3D destacados · red de proyecciones inferida {#destacados-3d-3 .fx-wide }
+## Paso 1 · Datos públicos, descargados y verificados {#modelos-1-datos .fx-wide }
 
 ```{=html}
-<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
+<div class="fx-eyebrow">05 · Modelos · paso 1 de 7</div><span class="fx-steps" aria-label="Paso 1 de 7"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+<div class="fx-two wide-left">
+<div>
+<div class="fx-flow">
+ <div class="fx-node src"><b>Repositorios</b><span>NCBI GEO / SRA · ArrayExpress / ENA</span><span class="fx-accs"><a class="acc" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE145840" target="_blank" rel="noopener">GSE145840</a> <a class="acc" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297423" target="_blank" rel="noopener">GSE297423</a> <a class="acc" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE93967" target="_blank" rel="noopener">GSE93967</a> <a class="acc" href="https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-14917" target="_blank" rel="noopener">E-MTAB-14917</a> <a class="acc" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186404" target="_blank" rel="noopener">GSE186404</a></span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node"><b>Descarga</b><span>URL, bytes y MD5 del servidor</span><span><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/download_data.py" target="_blank" rel="noopener"><code>download_data.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/fetch_geo_candidates.py" target="_blank" rel="noopener"><code>fetch_geo_candidates.py</code></a></span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node"><b>Manifiesto</b><span>136 archivos · 261,9 GB</span><span><a href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/metadata/download_manifest.csv" target="_blank" rel="noopener"><code>download_manifest.csv</code></a></span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node ok"><b>Recibos</b><span>SHA-256 de cada entrada usada: 136 registros</span><span><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/verify_repository.py" target="_blank" rel="noopener"><code>verify_repository.py</code></a></span></div>
+</div>
+<ul class="fx-tight">
+<li>Se analiza lo que cada autor depositó: <b>conteos</b> (hipotálamo, corteza, bulbo), <b>señal normalizada</b> (miRNA) o <b>FASTQ crudos</b> (ozono).</li>
+<li>Si una huella digital no coincide, el análisis se detiene; ningún archivo se edita a mano.</li>
+<li>Los candidatos sin réplicas o con confusión técnica quedan registrados como descartados, no silenciados.</li>
+</ul>
+</div>
+<div class="fx-callout"><h3>Qué garantiza este paso</h3><p>Que cualquier persona obtenga <b>exactamente los mismos archivos</b> y pueda comprobarlo por su huella digital.</p><p>Todavía no dice nada sobre biología: es la base de todo lo demás.</p><span class="tag t-measured">medido</span></div>
+</div>
+<p class="fx-src"><span>Fuente y código</span> depósitos de <span class="cite-group">[<a class="cite" href="https://doi.org/10.1172/JCI137315" target="_blank" rel="noopener" data-full="Rajagopalan S, Park B, Palanivel R, et al. Metabolic effects of air pollution exposure and reversibility. J Clin Invest. 2020;130(11):6034–6040.">4</a>,<a class="cite" href="https://doi.org/10.1126/science.adu4132" target="_blank" rel="noopener" data-full="Zhang X, Liu H, Wu X, et al. Lewy body dementia promotion by air pollutants. Science. 2025;389(6764):eadu4132.">5</a>,<a class="cite" href="https://doi.org/10.1186/s12989-017-0215-3" target="_blank" rel="noopener" data-full="Ku T, Li B, Gao R, et al. NF-κB-regulated microRNA-574-5p underlies synaptic and cognitive impairment in response to atmospheric PM2.5 aspiration. Part Fibre Toxicol. 2017;14(1):34.">6</a>,<a class="cite" href="https://doi.org/10.3390/ijms26062407" target="_blank" rel="noopener" data-full="Nakamya MF, Hu K, Jiang C, Chong Z, Liu RM. Age- and ApoE genotype-dependent transcriptomic responses to O3 in the hippocampus of mice. Int J Mol Sci. 2025;26(6):2407.">7</a>,<a class="cite" href="https://doi.org/10.1021/acs.est.3c08506" target="_blank" rel="noopener" data-full="Wei S, Xu T, Sang N, et al. Mixed metal components in PM2.5 contribute to chemokine receptor CCR5-mediated neuroinflammation and neuropathological changes in the mouse olfactory bulb. Environ Sci Technol. 2024;58:4914–4925.">8</a>]</span> · <a href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/metadata/download_receipts.csv" target="_blank" rel="noopener"><code>metadata/download_receipts.csv</code></a></p>
+```
+
+::: {.notes}
+Primer paso: obtener los datos de forma verificable. Los cinco estudios vienen de NCBI GEO/SRA y de ArrayExpress/ENA. Los scripts download_data.py y fetch_geo_candidates.py descargan cada archivo y registran URL, tamaño y MD5 en metadata/download_manifest.csv: 136 archivos y 261,9 GB. verify_repository.py recalcula la huella SHA-256 de cada entrada usada, 136 registros. Qué se analiza depende de lo que el autor depositó: conteos por muestra en hipotálamo, corteza y bulbo olfatorio; señal de microarray normalizada en miRNA; y FASTQ crudos en ozono, el único estudio que se reprocesa desde lecturas. Si una huella no coincide, el análisis se detiene.
+:::
+
+## Paso 2 · Reanálisis reproducible: control de calidad, modelo y reproducción {#modelos-2-reanalisis .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 2 de 7</div><span class="fx-steps" aria-label="Paso 2 de 7"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span>
+<div class="fx-branches">
+ <div class="fx-branch"><h3>Conteos depositados</h3><p class="fx-small">hipotálamo · corteza · bulbo</p><ol><li>Filtro: ≥ 10 conteos en ≥ n del grupo menor</li><li>Binomial negativa <code>~condición</code>; Wald y BH <span class="cite-group">[<a class="cite" href="https://doi.org/10.1186/s13059-014-0550-8" target="_blank" rel="noopener" data-full="Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15:550.">20</a>,<a class="cite" href="https://doi.org/10.1093/bioinformatics/btad547" target="_blank" rel="noopener" data-full="Muzellec B, Teleńczuk M, Cabeli V, Andreux M. PyDESeq2: a python package for bulk RNA-seq differential expression analysis. Bioinformatics. 2023;39(9):btad547.">21</a>,<a class="cite" href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" target="_blank" rel="noopener" data-full="Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc B. 1995;57(1):289–300.">22</a>]</span></li><li>Reajuste independiente en R DESeq2 1.50.2</li></ol><p class="fx-out">HY 11 · ACA 1.167 · MOB 42 y 143 genes FDR</p><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_hypothalamus.py" target="_blank" rel="noopener"><code>analyze_hypothalamus.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_cortex.py" target="_blank" rel="noopener"><code>analyze_cortex.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_pm_candidates.py" target="_blank" rel="noopener"><code>analyze_pm_candidates.py</code></a></div>
+ <div class="fx-branch"><h3>FASTQ crudos</h3><p class="fx-small">hipocampo · ozono</p><ol><li>fastp <span class="cite-group">[<a class="cite" href="https://doi.org/10.1093/bioinformatics/bty560" target="_blank" rel="noopener" data-full="Chen S, Zhou Y, Chen Y, Gu J. fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics. 2018;34(17):i884–i890.">17</a>]</span> → Salmon <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/nmeth.4197" target="_blank" rel="noopener" data-full="Patro R, Duggal G, Love MI, Irizarry RA, Kingsford C. Salmon provides fast and bias-aware quantification of transcript expression. Nat Methods. 2017;14(4):417–419.">18</a>]</span> → tximport <span class="cite-group">[<a class="cite" href="https://doi.org/10.12688/f1000research.7563.2" target="_blank" rel="noopener" data-full="Soneson C, Love MI, Robinson MD. Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences. F1000Research. 2015;4:1521.">19</a>]</span></li><li>GLM <code>~edad×genotipo×O₃</code>: Wald por estrato, LRT global y de interacción</li></ol><p class="fx-out">3 m · APOE4 399 genes · LRT global 24</p><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/ozone_pipeline.py" target="_blank" rel="noopener"><code>ozone_pipeline.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_ozone.R" target="_blank" rel="noopener"><code>analyze_ozone.R</code></a></div>
+ <div class="fx-branch"><h3>Señal de microarray</h3><p class="fx-small">hipocampo · miRNA</p><ol><li>Se conserva la señal cuantílica depositada, sin re-normalizar</li><li>limma <code>~0+condición</code>, t moderado <span class="cite-group">[<a class="cite" href="https://doi.org/10.1093/nar/gkv007" target="_blank" rel="noopener" data-full="Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43(7):e47.">24</a>]</span></li></ol><p class="fx-out">1 miRNA FDR con 1 mg/kg · 0 con 5 mg/kg</p><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_mirna.R" target="_blank" rel="noopener"><code>analyze_mirna.R</code></a></div>
+ <div class="fx-branch repro"><h3>Reproducción de autores</h3><p class="fx-small">los mismos animales</p><ol><li>Corteza: código de Zenodo <span class="cite-group">[<a class="cite" href="https://doi.org/10.5281/zenodo.15374632" target="_blank" rel="noopener" data-full="Zhang X, et al. Código y datos depositados de «Lewy body dementia promotion by air pollutants». Zenodo. 2025.">9</a>]</span>, <b>Jaccard = 1,0</b> en los 4 contrastes</li><li>Bulbo: R confirma 42/44 y 142/146 genes</li><li>Ozono: lista publicada recuperada exacta</li></ol><a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/replicate_pm_papers.R" target="_blank" rel="noopener"><code>replicate_pm_papers.R</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/replicate_mirna_ozone.R" target="_blank" rel="noopener"><code>replicate_mirna_ozone.R</code></a></div>
+</div>
+<div class="fx-levels two"><div><span class="tag t-measured">medido</span><p>Las tres primeras columnas: contrastes expuesto vs control con el <b>animal</b> como unidad.</p></div><div><span class="tag t-repro">reproducido</span><p>La cuarta: verifica el cálculo publicado. <b>No</b> es replicación biológica.</p></div></div>
+```
+
+::: {.notes}
+Segundo paso: el reanálisis, con tres ramas según el tipo de dato. Para conteos depositados se filtran genes poco expresados y se ajusta un modelo binomial negativo con PyDESeq2, con corrección de Benjamini-Hochberg, y cada resultado se vuelve a ajustar de forma independiente en R con DESeq2. El ozono parte de FASTQ: recorte con fastp, cuantificación con Salmon contra GENCODE M25 con decoys, tximport con offsets de longitud, y después un modelo factorial completo de edad por genotipo por exposición. El microarray de miRNA conserva la señal depositada y usa limma, porque la escala no está documentada como log2. La cuarta columna es de otra naturaleza: recalcula los resultados publicados con los mismos animales. En corteza la coincidencia con el código de los autores es exacta. Estos son los resultados que ya vimos en la sección de hallazgos.
+:::
+
+## Paso 3 · Del efecto bulk al atlas: cómo se construye el escenario {#modelos-3-atlas .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 3 de 7</div><span class="fx-steps" aria-label="Paso 3 de 7"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i></span>
+<div class="fx-two wide-left">
+<div>
+<table class="fx-table compact">
+<thead><tr><th>Región</th><th>Selección en el CCF</th><th>Células MERFISH</th><th>Genes del panel emparejados</th><th>De ellos, FDR &lt; 0,05</th></tr></thead>
+<tbody><tr><td>Hipotálamo</td><td>división HY</td><td>37.811</td><td>1.055 <span class='fx-small'>(símbolo)</span></td><td>1 (Tll1)</td></tr><tr><td>Corteza cingulada</td><td>ACAd + ACAv</td><td>14.582</td><td>960 <span class='fx-small'>(Ensembl ID)</span></td><td>76</td></tr><tr><td>Hipocampo</td><td>CA1–CA3 + giro dentado</td><td>53.028</td><td>1.008 <span class='fx-small'>(Ensembl ID)</span></td><td>6 (3 m · APOE4)</td></tr><tr><td>Bulbo olfatorio</td><td>MOB</td><td>78.187</td><td>1.111 <span class='fx-small'>(Ensembl ID)</span></td><td>3 (3 mg/kg) y 22 (10 mg/kg)</td></tr></tbody></table>
+<ol class="fx-tight fx-numbered">
+<li><b>Emparejar</b> los 1.122 genes del panel MERFISH <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/s41586-023-06808-9" target="_blank" rel="noopener" data-full="Zhang M, Pan X, Jung W, et al. Molecularly defined and spatially resolved cell atlas of the whole mouse brain. Nature. 2023;624:343–354.">13</a>]</span> con la tabla bulk por <b>Ensembl ID exacto</b>; en hipotálamo por símbolo, porque la matriz depositada sólo trae símbolos.</li>
+<li><b>Seleccionar células</b> del donante Zhuang-ABCA-2 según su estructura en el CCFv3 <span class="cite-group">[<a class="cite" href="https://doi.org/10.1016/j.cell.2020.04.007" target="_blank" rel="noopener" data-full="Wang Q, Ding SL, Li Y, et al. The Allen Mouse Brain Common Coordinate Framework: a 3D reference atlas. Cell. 2020;181(4):936–953.e20.">15</a>]</span>.</li>
+<li><b>Multiplicar</b> el conteo medido de cada célula por el cambio bulk estimado de la región.</li>
+</ol>
+</div>
+<div class="fx-callout">
+<p class="fx-formula big">E<sub>escenario</sub>(c,g) = E<sub>ref</sub>(c,g) × 2<sup>β<sub>g</sub></sup></p>
+<table class="fx-mini"><tr><td><b>Central</b></td><td>β = log2FC regularizado, apeGLM <span class="cite-group">[<a class="cite" href="https://doi.org/10.1093/bioinformatics/bty895" target="_blank" rel="noopener" data-full="Zhu A, Ibrahim JG, Love MI. Heavy-tailed prior distributions for sequence count data: removing the noise and preserving large differences. Bioinformatics. 2019;35(12):2084–2092.">23</a>]</span></td></tr>
+<tr><td><b>Límite inferior</b></td><td>β = log2FC<sub>MLE</sub> − 1,96 · EE</td></tr>
+<tr><td><b>Límite superior</b></td><td>β = log2FC<sub>MLE</sub> + 1,96 · EE</td></tr></table>
+<p class="fx-small">Un solo β por gen y región: el <b>mismo factor en todas las células</b>. Una célula con conteo medido 0 permanece en 0, por eso puede ocultarse sin alterar el escenario.</p>
+<span class="tag t-simulated">simulado</span></div>
+</div>
+<p class="fx-src"><span>Fuente y código</span> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_spatial_viewer.py" target="_blank" rel="noopener"><code>build_spatial_viewer.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_cortex_spatial_viewer.py" target="_blank" rel="noopener"><code>build_cortex_spatial_viewer.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_hippocampus_spatial_viewer.py" target="_blank" rel="noopener"><code>build_hippocampus_spatial_viewer.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_olfactory_spatial_viewer.py" target="_blank" rel="noopener"><code>build_olfactory_spatial_viewer.py</code></a></p>
+```
+
+::: {.notes}
+Tercer paso: el puente entre animales y atlas, y el punto donde el trabajo pasa de medir a construir. El atlas MERFISH mide 1.122 genes por célula en un ratón macho no expuesto. Cada gen del panel se empareja con el resultado bulk por identificador Ensembl exacto, salvo en hipotálamo, donde la matriz depositada sólo trae símbolos. Las células se eligen por su estructura anatómica en el CCFv3: división hipotalámica; ACAd y ACAv; CA1 a CA3 y giro dentado; bulbo olfatorio principal. Después el escenario multiplica el conteo medido de cada célula por dos elevado a beta, el cambio bulk del gen: central con el log2FC regularizado, y los dos límites con el intervalo de Wald del 95 por ciento de la estimación MLE. El supuesto es fuerte y explícito: el mismo cambio en todas las células de la región, que es precisamente lo que un dato bulk no puede distinguir. Nótese que una célula con conteo cero sigue en cero en el escenario; por eso ocultarlas en la figura no cambia nada del cálculo.
+:::
+
+## Paso 4 · Referencia medida frente a escenario simulado {#modelos-4-medido-simulado .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 4 de 7</div><span class="fx-steps" aria-label="Paso 4 de 7"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></span>
+<div class="fx-shots">
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_03_corteza_Fosb_tractos.jpg" alt="Corteza cingulada · Fosb ↑" loading="lazy"><figcaption><b>Corteza cingulada · <i>Fosb</i> ↑</b> Izquierda, conteos medidos; derecha, × 2,00 (central; IC del 95 % 1,76–2,33×). Mismas células, misma geometría y misma escala de color. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 13.164 de 14.582; se dibujan 1.418), no del análisis.</span> <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span></figcaption></figure>
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_01_hipotalamo_Tll1_tractos.jpg" alt="Hipotálamo · Tll1 ↓" loading="lazy"><figcaption><b>Hipotálamo · <i>Tll1</i> ↓</b> Izquierda, conteos medidos; derecha, × 0,43 (central; IC del 95 % 0,27–0,57×). <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 37.144 de 37.811; se dibujan 667), no del análisis.</span> <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span></figcaption></figure>
+</div>
+<p class="fx-foot">El panel derecho <b>no es un dato</b>: es el izquierdo reescalado por un número estimado en animales. Responde «dónde se expresa este gen», no «qué célula respondió».</p>
+```
+
+::: {.notes}
+Así se ve el paso 3. Cada captura tiene dos paneles con las mismas células, la misma geometría y la misma escala de color: a la izquierda los conteos medidos del atlas y a la derecha el escenario simulado. Fosb en corteza cingulada queda multiplicado por 2,00 en el escenario central, y Tll1 en hipotálamo por 0,43, es decir disminuye. En estas capturas se ocultan las células con conteo medido cero para que la anatomía y las células con señal se lean con claridad; la leyenda indica cuántas se ocultan, y conviene decirlo en voz alta: se excluyen de la visualización, nunca del análisis. Que el panel derecho cambie por igual en todas partes es la consecuencia directa del supuesto del paso anterior.
+:::
+
+## Paso 5 · Tractos de sustancia blanca del CCFv3 {#modelos-5-tractos .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 5 de 7</div><span class="fx-steps" aria-label="Paso 5 de 7"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></span>
+<div class="fx-shots">
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.jpg" alt="Hipocampo · O₃ 3 m APOE4 · Epha6 ↓" loading="lazy"><figcaption><b>Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i> ↓</b> Fimbria y álveo, fórnix y comisuras hipocampales alrededor de CA1–CA3 y el giro dentado. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 31.261 de 53.028; se dibujan 21.767), no del análisis.</span> <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span></figcaption></figure>
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_06_bulbo_10mgkg_Gfap_LOT.jpg" alt="Bulbo olfatorio · 10 mg/kg · Gfap ↑" loading="lazy"><figcaption><b>Bulbo olfatorio · 10 mg/kg · <i>Gfap</i> ↑</b> Tracto olfatorio lateral y capa del nervio olfatorio: la vía de entrada propuesta para las partículas. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 48.828 de 78.187; se dibujan 29.359), no del análisis.</span> <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span></figcaption></figure>
+</div>
+<div class="fx-chips"><span class="fx-chip">Cuerpo calloso <em>8,50 mm³</em></span><span class="fx-chip">Haz del cíngulo <em>1,26 mm³</em></span><span class="fx-chip">Fórnix (columna y dorsal) <em>0,31 mm³</em></span><span class="fx-chip">Fimbria y álveo <em>2,92 mm³</em></span><span class="fx-chip">Comisuras hipocampales <em>1,02 mm³</em></span><span class="fx-chip">Comisura anterior <em>0,95 mm³</em></span><span class="fx-chip">Tracto olfatorio lateral <em>1,01 mm³</em></span><span class="fx-chip">Capa del nervio olfatorio <em>4,14 mm³</em></span><span class="fx-chip">Cápsula interna <em>2,38 mm³</em></span><span class="fx-chip">Pedúnculo cerebral <em>0,88 mm³</em></span><span class="fx-chip">Haz prosencefálico medial <em>0,05 mm³</em></span><span class="fx-chip">Estría terminal <em>0,37 mm³</em></span><span class="fx-chip">Tracto mamilotalámico <em>0,13 mm³</em></span><span class="fx-chip">Quiasma y tracto óptico <em>1,01 mm³</em></span><span class="fx-chip">Estría medular <em>0,27 mm³</em></span><span class="fx-chip">Fascículo retroflejo <em>0,17 mm³</em></span></div>
+<p class="fx-src"><span>Fuente y código</span> <span class="cite-group">[<a class="cite" href="https://doi.org/10.1016/j.cell.2020.04.007" target="_blank" rel="noopener" data-full="Wang Q, Ding SL, Li Y, et al. The Allen Mouse Brain Common Coordinate Framework: a 3D reference atlas. Cell. 2020;181(4):936–953.e20.">15</a>]</span> · <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_fiber_tract_assets.py" target="_blank" rel="noopener"><code>build_fiber_tract_assets.py</code></a></p>
+```
+
+::: {.notes}
+Quinto paso: contexto anatómico. Del volumen de anotación CCFv3 2020 a 25 micrómetros se extraen 16 haces de sustancia blanca, se reconstruyen como superficies y se muestran con su volumen. Sirven para conectar visualmente las regiones con resultados: hipocampo con hipotálamo por el fórnix, o bulbo olfatorio con la corteza piriforme por el tracto olfatorio lateral. Es importante ser explícito: ninguno de los estudios incluidos midió sustancia blanca en animales expuestos, así que esta capa es anatomía de referencia y sólo sirve para situar hipótesis. Las capturas también excluyen de la visualización las células con conteo medido cero.
+:::
+
+## Paso 6 · Conectividad Allen: trayectorias de proyección {#modelos-6-conectividad .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 6 de 7</div><span class="fx-steps" aria-label="Paso 6 de 7"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i></span>
+<div class="fx-two wide-left">
+<div class="fx-shots">
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_04_corteza_Fosb_conectividad_cerebro.jpg" alt="Corteza cingulada · cerebro completo" loading="lazy"><figcaption><b>Corteza cingulada · cerebro completo</b> Las 5 inyecciones en ACA y sus trayectorias de proyección. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 13.164 de 14.582; se dibujan 1.418), no del análisis.</span> <span class="tag t-inferred">inferido</span></figcaption></figure>
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_09_bulbo_10mgkg_Gfap_cerebro.jpg" alt="Bulbo olfatorio · cerebro completo" loading="lazy"><figcaption><b>Bulbo olfatorio · cerebro completo</b> Sólo 1 experimento de tipo silvestre en MOB: su red es muy incierta. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 48.828 de 78.187; se dibujan 29.359), no del análisis.</span> <span class="tag t-inferred">inferido</span></figcaption></figure>
+</div>
+<div class="fx-callout">
+<h3>Cómo se construyen</h3>
+<ul class="fx-tight">
+<li>Experimentos de trazado del Allen Mouse Brain Connectivity Atlas <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/nature13186" target="_blank" rel="noopener" data-full="Oh SW, Harris JA, Ng L, et al. A mesoscale connectome of the mouse brain. Nature. 2014;508:207–214.">16</a>]</span>, <b>sólo de tipo silvestre</b> (sin línea Cre).</li>
+<li>Inyecciones por región fuente: ACA 5, HY 44, HIP 23, MOB 1.</li>
+<li>Las inyecciones se hicieron en el hemisferio derecho y las células del atlas cubren un hemisferio: el visor <b>refleja</b> las trayectorias respecto de la línea media (ML = 5,7 mm), y la opción puede desactivarse.</li>
+<li>Es anatomía de ratones <b>no expuestos</b>: no muestra por dónde viaja un contaminante.</li>
+</ul>
+<span class="tag t-inferred">inferido</span></div>
+</div>
+<p class="fx-src"><span>Fuente y código</span> <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/nature13186" target="_blank" rel="noopener" data-full="Oh SW, Harris JA, Ng L, et al. A mesoscale connectome of the mouse brain. Nature. 2014;508:207–214.">16</a>]</span> · <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_allen_streamlines.py" target="_blank" rel="noopener"><code>build_allen_streamlines.py</code></a></p>
+```
+
+::: {.notes}
+Sexto paso: la conectividad. Se usan experimentos de trazado anterógrado del Allen Connectivity Atlas con inyección principal en cada región estudiada, restringidos a animales de tipo silvestre para no mezclar líneas Cre con poblaciones celulares distintas. Las trayectorias se dibujan en el mismo sistema de coordenadas que las células. Como las inyecciones están en el hemisferio derecho y las células registradas cubren un hemisferio, el visor refleja las trayectorias respecto de la línea media para que se superpongan; es una casilla que se puede desactivar. El bulbo olfatorio tiene un solo experimento silvestre, de modo que cualquier lectura de su red debe presentarse como muy incierta. Y de nuevo: son animales no expuestos, así que esto no demuestra propagación de nada.
+:::
+
+## Paso 7 · Red de proyecciones inferida: ningún conjunto supera p < 0,05 {#modelos-7-red .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Modelos · paso 7 de 7</div><span class="fx-steps" aria-label="Paso 7 de 7"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span>
+<div class="fx-two wide-right">
+<div>
+<p class="fx-formula">combinado(s→t) = w(s,t) · V(t)</p>
+<ul class="fx-tight">
+<li><i>w</i>: volumen de proyección normalizado de la fuente <i>s</i> al destino <i>t</i> <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/nature13186" target="_blank" rel="noopener" data-full="Oh SW, Harris JA, Ng L, et al. A mesoscale connectome of the mouse brain. Nature. 2014;508:207–214.">16</a>]</span>.</li>
+<li><i>V</i>: expresión basal estandarizada (z) en <i>t</i> de los genes con FDR &lt; 0,05 del contraste <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/s41586-023-06808-9" target="_blank" rel="noopener" data-full="Zhang M, Pan X, Jung W, et al. Molecularly defined and spatially resolved cell atlas of the whole mouse brain. Nature. 2023;624:343–354.">13</a>]</span>.</li>
+<li>Nula: 10.000 conjuntos aleatorios del panel, del mismo tamaño y emparejados por decil de expresión; BH entre destinos.</li>
+<li>Sólo 5 conjuntos tienen ≥ 3 genes en el panel; <b>p mínimo = 0,055</b>, y al excluir la propia región fuente sube a ≈ 0,4.</li>
+</ul>
+<p class="fx-foot warn">Conectividad de ratones no expuestos × atlas no expuesto: hipótesis anatómica, no causalidad.</p>
+</div>
 <div class="fx-shots two">
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_07_red_ACA_up.jpg" alt="Desde la corteza cingulada (genes ↑)." loading="lazy"><figcaption><b>Desde la corteza cingulada (genes ↑).</b> Destinos coloreados por w·V (rojo positivo, azul negativo) y trayectorias Allen. <span class="tag t-inferred">inferido</span></figcaption></figure>
-<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_08_red_HIP_M3E4_down.jpg" alt="Desde el hipocampo (O₃ 3 m APOE4, genes ↓)." loading="lazy"><figcaption><b>Desde el hipocampo (O₃ 3 m APOE4, genes ↓).</b> Mismo puntaje combinado; sólo 4 genes del conjunto están en el panel. <span class="tag t-inferred">inferido</span></figcaption></figure>
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_07_red_ACA_up.jpg" alt="Desde la corteza cingulada (genes ↑)" loading="lazy"><figcaption><b>Desde la corteza cingulada (genes ↑)</b> Destinos coloreados por w·V.  <span class="tag t-inferred">inferido</span></figcaption></figure>
+<figure class="fx-shot "><img src="../assets/findings-slides/img/3d_08_red_HIP_M3E4_down.jpg" alt="Desde el hipocampo (O₃ 3 m APOE4, genes ↓)" loading="lazy"><figcaption><b>Desde el hipocampo (O₃ 3 m APOE4, genes ↓)</b> Sólo 4 genes del conjunto están en el panel.  <span class="tag t-inferred">inferido</span></figcaption></figure>
 </div>
-<p class="fx-foot warn">Conectividad de ratones no expuestos × expresión basal de un atlas no expuesto: ningún conjunto alcanza p &lt; 0,05.</p>
+</div>
+<p class="fx-src"><span>Fuente y código</span> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_network_inference.py" target="_blank" rel="noopener"><code>analyze_network_inference.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/build_network_viewer.py" target="_blank" rel="noopener"><code>build_network_viewer.py</code></a></p>
 ```
 
 ::: {.notes}
-La red combina el volumen de proyección normalizado de experimentos Allen de tipo silvestre con la expresión basal estandarizada de los genes afectados en cada región destino. Es una herramienta para generar hipótesis anatómicas: no mide propagación de la exposición, no es causal y ninguna de las pruebas de permutación es significativa.
+Séptimo y último paso: la red inferida, que es la capa más alejada del dato y la que más cuidado requiere al presentar. Para cada región fuente se combina cuánto proyecta a cada destino, w, con cuánto se expresan basalmente allí los genes afectados por la exposición, V. La pregunta es si los destinos de la proyección expresan esos genes más de lo esperado por azar, y se contesta con diez mil conjuntos aleatorios del mismo tamaño emparejados por nivel de expresión. La respuesta es que no: ningún conjunto llega a p menor que 0,05, los valores más bajos son 0,055 en corteza y 0,059 en bulbo con 10 mg/kg, y al excluir la propia región fuente suben a alrededor de 0,4, lo que indica que gran parte del peso estaba dentro de la región de origen. Es explícitamente una herramienta de generación de hipótesis.
 :::
 
 ## Visores 3D {#visores .fx-wide }
 
 ```{=html}
 <div class="vw-tabs" role="tablist">
- <button role="tab" data-viewer="../assets/viewer/index-es.html" aria-selected="true">Hipotálamo</button>
- <button role="tab" data-viewer="../assets/viewer-cortex/index-es.html">Corteza cingulada</button>
- <button role="tab" data-viewer="../assets/viewer-hippocampus/index-es.html">Hipocampo · O₃</button>
- <button role="tab" data-viewer="../assets/viewer-olfactory/index-es.html">Bulbo olfatorio</button>
+ <button role="tab" data-viewer="../assets/viewer/index-es.html?hidezero=1" aria-selected="true">Hipotálamo</button>
+ <button role="tab" data-viewer="../assets/viewer-cortex/index-es.html?hidezero=1">Corteza cingulada</button>
+ <button role="tab" data-viewer="../assets/viewer-hippocampus/index-es.html?hidezero=1">Hipocampo · O₃</button>
+ <button role="tab" data-viewer="../assets/viewer-olfactory/index-es.html?hidezero=1">Bulbo olfatorio</button>
  <button role="tab" data-viewer="../assets/viewer-network/index-es.html">Red de proyecciones</button>
  <span class="vw-actions"><button type="button" class="vw-full">Pantalla completa</button><a class="vw-open" href="#" target="_blank" rel="noopener">Abrir en pestaña</a></span>
 </div>
-<div class="vw-stage"><iframe class="vw-frame" title="Visor 3D" data-viewer-src="../assets/viewer/index-es.html" allow="fullscreen" allowfullscreen></iframe><div class="vw-status">Cargando visor…</div></div>
-<p class="fx-cap">Células MERFISH medidas (donante no expuesto) + escenario ilustrativo + tractos. Arrastrar para rotar; clic fuera del visor para volver a navegar con el teclado. <span class="tag t-inferred">inferido</span></p>
+<div class="vw-stage"><iframe class="vw-frame" title="Visor 3D" data-viewer-src="../assets/viewer/index-es.html?hidezero=1" allow="fullscreen" allowfullscreen></iframe><div class="vw-status">Cargando visor…</div></div>
+<p class="fx-cap">Células MERFISH medidas (donante no expuesto) + escenario ilustrativo + tractos. Los visores se abren aquí con <b>«Ocultar células con conteo medido cero»</b> ya marcado (<code>?hidezero=1</code>): quítelo para ver todas las células registradas. Arrastrar para rotar; clic fuera del visor para volver a navegar con el teclado. <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span></p>
 ```
 
 ::: {.notes}
-Los visores se cargan sólo cuando esta diapositiva está activa, para no consumir memoria. Cada pestaña abre un visor distinto: hipotálamo, corteza cingulada, hipocampo con los cuatro estratos de ozono, bulbo olfatorio con las dos dosis, y la red de proyecciones inferida. Si el navegador bloquea archivos locales, servir la carpeta docs con «python3 -m http.server» y abrir localhost. Recordar al público que lo que se ve es la referencia no expuesta y un escenario ilustrativo.
+Los visores se cargan sólo cuando esta diapositiva está activa, para no consumir memoria, y se abren con el filtro de conteo cero activado mediante el parámetro hidezero=1 de la URL, para que sobre la anatomía sólo se vean células con señal medida; la casilla puede desmarcarse en vivo y el resto del sitio mantiene el comportamiento por omisión. Cada pestaña abre un visor distinto: hipotálamo, corteza cingulada, hipocampo con los cuatro estratos de ozono, bulbo olfatorio con las dos dosis, y la red de proyecciones inferida. Si el navegador bloquea archivos locales, servir la carpeta docs con «python3 -m http.server» y abrir localhost. Recordar al público que lo que se ve es la referencia no expuesta y un escenario ilustrativo.
 :::
 
 ## Interpretación {#sec-interpretacion .section-slide data-background-color="#0e3d7e"}
@@ -580,6 +723,34 @@ Las limitaciones son estructurales de los datos públicos disponibles y no se re
 Esta diapositiva es la más importante para defender el trabajo frente a sobreinterpretaciones. Cada punto corresponde a un límite concreto del diseño o de los datos y tiene su respaldo en diapositivas anteriores.
 :::
 
+## Proyecciones: qué validaría o refutaría estas hipótesis {#proyecciones  }
+
+```{=html}
+<div class="fx-eyebrow">05 · Proyecciones</div>
+<table class="fx-table fx-next">
+<thead><tr><th>Qué agregar</th><th>Limitación actual</th><th>Cómo se resuelve</th></tr></thead>
+<tbody><tr><td>Más animales por grupo</td><td class="lim">n = 3–4: en hipotálamo, quitar un animal expuesto deja 0–1 genes</td><td class="fix">n fijado por potencia a partir de las dispersiones ya observadas</td></tr><tr><td>Ambos sexos</td><td class="lim">casi sólo machos; en corteza el sexo no se informa y los marcadores del Y discrepan</td><td class="fix">machos y hembras balanceados, con sexo verificado por Xist y genes del cromosoma Y</td></tr><tr><td>Inhalación a concentraciones ambientales</td><td class="lim">vías intranasal y orofaríngea con dosis en mg/kg no comparables entre estudios</td><td class="fix">aerosol inhalado con dosimetría (µg/m³ · h) y aire filtrado como control</td></tr><tr><td>Dosis separada del lote</td><td class="lim">en bulbo olfatorio cada dosis está anidada en su propio lote de secuenciación</td><td class="fix">varias dosis aleatorizadas dentro de cada lote, con controles compartidos</td></tr><tr><td>NO₂ con datos abiertos</td><td class="lim">sin matriz pública por muestra: ningún resultado de NO₂ en este trabajo</td><td class="fix">solicitar los datos a los autores y depositar conteos por muestra</td></tr><tr><td>Medición celular en animales expuestos</td><td class="lim">el atlas y la conectividad son de ratones no expuestos: el escenario es construido</td><td class="fix">transcriptómica espacial y de núcleo único en los propios animales expuestos</td></tr></tbody></table>
+<p class="fx-foot">Las tres hipótesis más concretas para poner a prueba: <b>estrés del retículo en corteza cingulada</b> (Hspa5, Pdia4, Xbp1), <b>respuesta glial e inflamatoria en bulbo olfatorio</b> (Gfap, Ccr5, Npas4 ↓) y <b>Ryr3 / homeostasis de calcio en hipocampo tras ozono</b>.</p>
+```
+
+::: {.notes}
+Esta diapositiva ordena los siguientes pasos por la limitación que resuelve cada uno, no por lo ambicioso que suene. El tamaño muestral es el primero: con tres o cuatro animales por grupo, varios de estos resultados dependen de un solo animal, y un diseño con n calculado por potencia sobre las dispersiones ya estimadas aquí resolvería eso sin cambiar nada más. El segundo es el sexo: casi todos los estudios son de machos, y en corteza el sexo no está informado. El tercero es la exposición: pasar de instilación intranasal u orofaríngea a inhalación con dosimetría permite comparar con exposiciones humanas. El cuarto es puramente de diseño: separar dosis de lote. Para NO₂ no hace falta un experimento nuevo, sino acceso a los datos. Y el último es el que convertiría la parte simulada de este trabajo en medición: medir células en los animales expuestos, no en un atlas de referencia.
+:::
+
+## El experimento ideal (sin límite de presupuesto) {#experimento-ideal .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">05 · Proyecciones · diseño</div>
+<table class="fx-table fx-ideal">
+<thead><tr><th>Componente</th><th>Qué incluiría</th><th>Qué limitación de hoy resuelve</th></tr></thead>
+<tbody><tr><td><b>Cohortes</b></td><td>C57BL/6J, APOE3/APOE4 humanizado y α-sinucleína humana; machos y hembras; dos edades</td><td class="lim">cepas y edades heterogéneas entre estudios, casi sólo machos</td></tr><tr><td><b>Exposición</b></td><td>cámaras de inhalación: PM₂.₅, NO₂ y O₃ por separado y combinados; dosimetría continua; curva dosis–respuesta y varios tiempos</td><td class="lim">vías y dosis no comparables; sin datos de NO₂; dosis confundida con lote</td></tr><tr><td><b>Tamaño muestral</b></td><td>n por grupo calculado por potencia con las dispersiones observadas aquí; aleatorización y cegado del procesamiento</td><td class="lim">n = 3–4; resultados sensibles a un animal</td></tr><tr><td><b>Ómica espacial in situ</b></td><td>MERFISH, Xenium o Visium HD <b>en los animales expuestos</b>, panel ampliado más allá de 1.122 genes</td><td class="lim">el atlas espacial es de un donante no expuesto; el escenario es simulado</td></tr><tr><td><b>Núcleo único</b></td><td>snRNA-seq de las mismas regiones y animales, con deconvolución del tejido bulk</td><td class="lim">en tejido bulk no se separan cambios de regulación de cambios de composición</td></tr><tr><td><b>Sustancia blanca</b></td><td>DTI y tractografía in vivo y ex vivo; histología de mielina (MBP, Nfasc); trazadores de conectividad en los expuestos</td><td class="lim">los tractos y la conectividad provienen de atlas de ratones no expuestos</td></tr><tr><td><b>Fenotipo</b></td><td>conducta (memoria espacial, olfato, ansiedad) y biomarcadores en sangre en los mismos animales</td><td class="lim">no hay enlace entre los cambios de expresión y una consecuencia funcional</td></tr><tr><td><b>Multi-ómica</b></td><td>proteómica, metabolómica y epigenoma de las mismas muestras</td><td class="lim">la inferencia funcional depende sólo de enriquecimiento de ARN</td></tr><tr><td><b>Análisis y datos</b></td><td>preregistro del plan estadístico; datos y código abiertos FAIR, con conteos por muestra y metadatos completos</td><td class="lim">insumos faltantes (factores RUVg, sexo) impiden reproducir algunos resultados</td></tr></tbody></table>
+<p class="fx-foot">Un único estudio con estos elementos reemplazaría las tres capas de este trabajo —<span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span>— por una sola: <b>todo medido en los mismos animales</b>.</p>
+```
+
+::: {.notes}
+Si no hubiera restricciones de presupuesto, el diseño que resolvería las limitaciones de este trabajo tiene nueve componentes, y cada uno responde a una limitación concreta de las diapositivas anteriores. Cohortes con las tres genéticas relevantes, ambos sexos y dos edades, para separar efecto de contexto. Exposición por inhalación con dosimetría, los tres contaminantes por separado y combinados, con curva dosis-respuesta y varios tiempos, y con dosis aleatorizada dentro de cada lote. Tamaño muestral calculado por potencia usando las dispersiones que este reanálisis ya estimó: esa es una contribución directa de este trabajo al diseño del siguiente. Transcriptómica espacial in situ y núcleo único en los propios animales expuestos: eso es lo que convertiría el escenario simulado en medición y permitiría decir qué tipo celular responde. Imagen de difusión y tractografía con histología de mielina para la parte de sustancia blanca, que hoy es puramente anatómica. Conducta y biomarcadores para unir expresión con consecuencia. Multi-ómica para no depender sólo del ARN. Y finalmente preregistro y datos abiertos FAIR con conteos por muestra, que es exactamente lo que faltó para reproducir el hipotálamo y lo que impidió analizar NO₂.
+:::
+
 ## Reproducibilidad {#reproducibilidad  }
 
 ```{=html}
@@ -606,7 +777,7 @@ python3 scripts/build_findings_slides.py --render</code></pre>
 <tr><td>R</td><td>R 4.5.2 · DESeq2 1.50.2 · limma · apeglm</td></tr>
 <tr><td>Cuantificación</td><td>fastp · Salmon 2.5.1 · GENCODE M25</td></tr>
 <tr><td>Render</td><td>Quarto 1.10 · Reveal.js</td></tr>
-<tr><td>Estas diapositivas</td><td>commit base <code>acf96f1</code>; números leídos de 42 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
+<tr><td>Estas diapositivas</td><td>commit base <code>b3db512</code>; números leídos de 44 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
 </tbody></table>
 </div>
 </div>

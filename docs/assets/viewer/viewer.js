@@ -448,7 +448,18 @@ function setupContrasts(){
   });
 }
 
+// Embedding option: ?hidezero=1 opens the viewer with measured zero-count cells hidden
+// (display only; the analysis is unchanged). Without the parameter the default is kept.
+function applyUrlOptions(search){
+  let params;
+  try{params=new URLSearchParams(search||"");}catch(error){return {hideZero:false};}
+  const hideZero=["1","true","yes"].includes(String(params.get("hidezero")||"").toLowerCase());
+  if(hideZero&&$('hide-zero'))$('hide-zero').checked=true;
+  return {hideZero};
+}
+
 async function init(){
+  applyUrlOptions(typeof location!=="undefined"?location.search:"");
   setupContrasts();
   initializeStudyUI();
   buildGeneGuide();

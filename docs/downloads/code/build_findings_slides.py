@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 import shutil
 import subprocess
 
@@ -159,7 +160,14 @@ def dec(x, d=2):
 
 # ---------------------------------------------------------------- chart data
 def volcano(df, gene, x, p, padj, label, xlab, n_bg=1600, n_top=400):
-    d = df[[gene, x, p, padj]].dropna(subset=[x, p]).copy()
+    # Genes with no measured counts carry no information and only add noise to the plot:
+    # drop them before sampling and report how many were dropped (the analysis keeps them).
+    zero = pd.Series(False, index=df.index)
+    for col in ("baseMean", "stratum_total_count"):
+        if col in df.columns:
+            zero |= pd.to_numeric(df[col], errors="coerce").fillna(0) <= 0
+    n_zero = int(zero.sum())
+    d = df.loc[~zero, [gene, x, p, padj]].dropna(subset=[x, p]).copy()
     d.columns = ["g", "x", "p", "q"]
     d["y"] = -np.log10(d["p"].clip(lower=1e-300))
     d["s"] = d["q"] < 0.05
@@ -169,7 +177,7 @@ def volcano(df, gene, x, p, padj, label, xlab, n_bg=1600, n_top=400):
     bg = rest.sample(min(n_bg, len(rest)), random_state=SEED)
     keep = pd.concat([sig, top, bg])
     return {"label": label, "xlab": xlab, "n_total": int(len(d)), "n_sig": int(d.s.sum()),
-            "n_shown": int(len(keep)),
+            "n_shown": int(len(keep)), "n_zero": n_zero,
             "g": keep.g.astype(str).tolist(), "x": keep.x.round(4).tolist(), "y": keep.y.round(3).tolist(),
             "s": keep.s.astype(int).tolist(), "q": keep.q.fillna(1).map(lambda v: float(f"{v:.3g}")).tolist()}
 
@@ -430,10 +438,10 @@ def build(S):
 {eyebrow("00 · Guía")}
 <div class="fx-grid3">
  <div class="fx-card"><h3>Qué contiene</h3><p>Los <b>principales hallazgos</b> del reanálisis de cinco estudios públicos de exposición a contaminantes en cerebro de ratón, de dónde vienen los datos y qué se puede (y no se puede) concluir.</p></div>
- <div class="fx-card"><h3>Qué es interactivo</h3><ul class="fx-tight"><li>Diagrama del <b>workflow</b>: clic en cada nodo</li><li>Gráficos Plotly: pasar el cursor, zoom, buscar genes</li><li><b>Visores 3D</b> embebidos</li><li>Citas <span class="cite-group">[<a class="cite" href="#" data-full="Pase el cursor sobre cualquier número para ver la referencia completa; clic para abrir el DOI.">n</a>]</span> con referencia completa</li></ul></div>
+ <div class="fx-card"><h3>Qué es interactivo</h3><ul class="fx-tight"><li>Diagrama del <b>workflow</b>: clic en cada nodo</li><li>Gráficos Plotly: pasar el cursor, zoom, buscar genes</li><li><b>Visores 3D</b> embebidos (abren sin células de conteo 0)</li><li>Citas <span class="cite-group">[<a class="cite" href="#" data-full="Pase el cursor sobre cualquier número para ver la referencia completa; clic para abrir el DOI.">n</a>]</span> con referencia completa</li></ul></div>
  <div class="fx-card"><h3>Teclado</h3><ul class="fx-tight"><li><kbd>→</kbd>/<kbd>←</kbd> avanzar / retroceder</li><li><kbd>Esc</kbd> vista general</li><li><kbd>S</kbd> ventana del presentador</li><li>Botón <b>Notas</b>: guion detallado</li><li>Clic fuera de un visor para recuperar el teclado</li></ul></div>
 </div>
-<p class="fx-legend"><span class="tag t-measured">medido</span> resultado estadístico sobre animales expuestos · <span class="tag t-repro">reproducido</span> recálculo de un resultado publicado con los mismos datos · <span class="tag t-inferred">inferido</span> integración con atlas o conectividad de animales no expuestos</p>
+<p class="fx-legend"><span class="tag t-measured">medido</span> resultado estadístico sobre animales expuestos · <span class="tag t-repro">reproducido</span> recálculo de un resultado publicado con los mismos datos · <span class="tag t-simulated">simulado</span> escenario construido: expresión basal del atlas × efecto medido · <span class="tag t-inferred">inferido</span> integración con atlas o conectividad de animales no expuestos</p>
 """, f"""Esta presentación resume los hallazgos principales del proyecto. Cada número procede de archivos de results/ leídos por scripts/build_findings_slides.py en el momento de generar las diapositivas; no se reajusta ningún modelo. La versión extensa (100 diapositivas, defensa metodológica) está en docs/es/defense.html. Las etiquetas de color separan tres niveles de evidencia que no deben mezclarse: resultados medidos en animales expuestos, reproducciones computacionales de cálculos publicados y resultados inferidos a partir de atlas y conectividad de animales no expuestos.""")
 
     # 2 ----------------------------------------------------------------
@@ -558,8 +566,8 @@ def build(S):
  <span id="volcano-info" class="fx-info"></span>
 </div>
 <div class="fx-plot" id="plot-volcano" style="height:640px"></div>
-<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla {SEED}); las tablas completas están en <code>results/</code>.</p>
-""", """El explorador permite revisar en vivo cualquier contraste. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono.""")
+<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla {SEED}). Los genes <b>sin conteo medido</b> (baseMean o conteo del estrato = 0) se excluyen del gráfico, no del análisis; el contador indica cuántos. Las tablas completas están en <code>results/</code>.</p>
+""", """El explorador permite revisar en vivo cualquier contraste. Antes de dibujar se excluyen los genes sin conteo medido en el contraste (baseMean cero, o suma cero en el estrato de ozono): no aportan información y sólo añaden una columna de ruido en el centro del volcán; siguen en las tablas y en la corrección por multiplicidad. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono.""")
 
     # 13 hypothalamus ---------------------------------------------------
     hy = S["hy"]
@@ -738,55 +746,206 @@ def build(S):
 </div>
 """, """La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.""")
 
-    # 23a-c highlighted 3D captures ------------------------------------------
+    # 21-29 models: what was done with the data -----------------------------
     cap = S["captures"]
-
-    def shot(name, title, text, tags):
-        x = cap[name]
-        return (f'<figure class="fx-shot"><img src="{x["img"]}" alt="{html.escape(title)}" loading="lazy">'
-                f'<figcaption><b>{title}</b> {text} {tags}</figcaption></figure>')
-
+    pm = S["panel_match"]
+    ex = S["examples"]
     M = '<span class="tag t-measured">medido</span>'
-    SIM = '<span class="tag t-inferred">simulado</span>'
+    R = '<span class="tag t-repro">reproducido</span>'
+    SIM = '<span class="tag t-simulated">simulado</span>'
     INF = '<span class="tag t-inferred">inferido</span>'
-    slide("destacados-3d-1", "Modelos 3D destacados · hipotálamo y corteza", f"""
-{eyebrow("04 · Integración · capturas de los visores")}
-<div class="fx-shots">
-{shot("3d_01_hipotalamo_Tll1_tractos", "Hipotálamo · <i>Tll1</i>.", f"Izquierda: conteos MERFISH medidos ({fmt(S['sp_hy'])} células, donante no expuesto). Derecha: escenario PM₂.₅ = referencia × 2<sup>β</sup>. Superficies: fórnix, comisura anterior, cápsula interna y otros tractos CCF.", M + " " + SIM)}
-{shot("3d_04_corteza_Fosb_conectividad_cerebro", "Corteza cingulada · <i>Fosb</i>.", f"{fmt(S['sp_aca'])} células de ACA en el cerebro completo, con cuerpo calloso, cíngulo y las {S['exp_aca']} trayectorias Allen inyectadas en ACA (ratones no expuestos).", M + " " + SIM)}
+
+    def plain(markup):
+        return html.escape(re.sub("<[^>]+>", "", markup), quote=True)
+
+    def zeros(name):
+        """Caption line stating how many measured-zero cells the capture leaves out."""
+        x = cap[name]["cells"]
+        if not x:
+            return ""
+        return (f'<span class="fx-zero">Células con conteo medido 0 excluidas de la visualización '
+                f'(n = {fmt(x["hidden"])} de {fmt(x["registered"])}; se dibujan {fmt(x["shown"])}), '
+                f'no del análisis.</span>')
+
+    def shot(name, title, text, tags, cls=""):
+        x = cap[name]
+        return (f'<figure class="fx-shot {cls}"><img src="{x["img"]}" alt="{plain(title)}" loading="lazy">'
+                f'<figcaption><b>{title}</b> {text} {zeros(name)} {tags}</figcaption></figure>')
+
+    def srcline(*items):
+        return '<p class="fx-src"><span>Fuente y código</span> ' + " · ".join(items) + "</p>"
+
+    def step(n, total=7):
+        return ('<span class="fx-steps" aria-label="Paso ' + str(n) + f' de {total}">'
+                + "".join("<i" + (' class="on"' if i == n else (' class="done"' if i < n else "")) + "></i>"
+                          for i in range(1, total + 1)) + "</span>")
+
+    slide("sec-modelos", "Modelos: qué se hizo con los datos",
+          """<p class="fx-section-sub">Siete pasos, de la descarga verificada a la simulación y la red inferida</p>""",
+          "Sección: cómo se construyó cada capa del trabajo, paso a paso, con su nivel de evidencia.",
+          cls="section-slide", attrs='data-background-color="#0e3d7e"')
+
+    road = [("1", "Datos públicos verificados", "GEO · ENA · MD5 y SHA-256", M, "download_data.py"),
+            ("2", "Reanálisis reproducible", "DESeq2 · limma · reproducción", M + " " + R, "run_analysis.py"),
+            ("3", "Del efecto bulk al atlas", "Ensembl ID · CCF · E × 2<sup>β</sup>", SIM, "build_cortex_spatial_viewer.py"),
+            ("4", "Medido vs simulado", "mismas células, dos paneles", M + " " + SIM, "capture_report_3d.py"),
+            ("5", "Tractos de sustancia blanca", f"{len(S['tracts'])} haces del CCFv3", INF, "build_fiber_tract_assets.py"),
+            ("6", "Conectividad Allen", "trayectorias · reflejo de hemisferio", INF, "build_allen_streamlines.py"),
+            ("7", "Red inferida", "w × V · 10.000 permutaciones", INF, "analyze_network_inference.py")]
+    cards = "".join(f'<div class="fx-road-step"><div class="fx-road-n">{n}</div><h3>{t}</h3><p>{d}</p>'
+                    f'<div class="fx-road-tag">{tg}</div><p class="fx-road-script">{script(sc)}</p></div>'
+                    for n, t, d, tg, sc in road)
+    slide("modelos-ruta", "Hoja de ruta: de lo reproducible a la simulación", f"""
+{eyebrow("05 · Modelos · hoja de ruta")}
+<div class="fx-road">{cards}</div>
+<div class="fx-levels">
+ <div>{M}<p>Estadística sobre los <b>animales expuestos y control</b> de cada estudio.</p></div>
+ <div>{R}<p>Recalcula un resultado <b>publicado</b> con los mismos animales: verifica el cálculo.</p></div>
+ <div>{SIM}<p>Escenario <b>construido</b>: expresión basal del atlas × efecto bulk. No es una medición.</p></div>
+ <div>{INF}<p>Integración con <b>anatomía y conectividad de ratones no expuestos</b>: genera hipótesis.</p></div>
 </div>
-<p class="fx-foot">Panel izquierdo = medido; derecho = simulado con el efecto bulk uniforme de la región. No indica qué células responden.</p>
-""", """Estas capturas provienen de los mismos visores interactivos de la diapositiva «Visores 3D», fijadas con scripts/capture_report_3d.py y usadas también en el informe escrito. En cada par, el panel izquierdo muestra la expresión medida en el atlas MERFISH de un ratón no expuesto y el derecho el escenario simulado, que multiplica cada célula por el efecto bulk regularizado de la región (Tll1 ≈ 0,43×; Fosb ≈ 2×). Los tractos son superficies anatómicas del CCFv3 y las líneas finas son trayectorias de proyección de ratones silvestres del Allen Connectivity Atlas.""", cls="fx-wide")
-    slide("destacados-3d-2", "Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio", f"""
-{eyebrow("04 · Integración · capturas de los visores")}
-<div class="fx-shots">
-{shot("3d_05_hipocampo_O3_M3E4_Epha6_fimbria", "Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i>.", f"CA1–CA3 y giro dentado ({fmt(S['sp_hip'])} células) con fimbria/álveo, fórnix y comisuras hipocampales; escenario O₃ simulado (↓).", M + " " + SIM)}
-{shot("3d_06_bulbo_10mgkg_Gfap_LOT", "Bulbo olfatorio · 10 mg/kg · <i>Gfap</i>.", f"{fmt(S['sp_mob'])} células del bulbo principal con tracto olfatorio lateral y capa del nervio olfatorio; escenario PM₂.₅ simulado (↑).", M + " " + SIM)}
+""", """Esta hoja de ruta ordena lo que se hizo con los datos. Los pasos 1 y 2 trabajan con los animales de cada estudio y producen resultados medidos y reproducidos. Desde el paso 3 empieza la parte construida: el efecto estimado en animales se proyecta sobre un atlas espacial de un ratón no expuesto, lo que da un escenario simulado, y después se combina con anatomía de sustancia blanca y conectividad de ratones silvestres, lo que da resultados inferidos. La etiqueta de color aparece en cada diapositiva siguiente para que quede claro en qué nivel estamos. Cada tarjeta nombra el script del repositorio que ejecuta ese paso.""", cls="fx-wide")
+
+    slide("modelos-1-datos", "Paso 1 · Datos públicos, descargados y verificados", f"""
+{eyebrow("05 · Modelos · paso 1 de 7")}{step(1)}
+<div class="fx-two wide-left">
+<div>
+<div class="fx-flow">
+ <div class="fx-node src"><b>Repositorios</b><span>NCBI GEO / SRA · ArrayExpress / ENA</span><span class="fx-accs">{GEO("GSE145840")} {GEO("GSE297423")} {GEO("GSE93967")} {AE} {GEO("GSE186404")}</span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node"><b>Descarga</b><span>URL, bytes y MD5 del servidor</span><span>{script("download_data.py", "fetch_geo_candidates.py")}</span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node"><b>Manifiesto</b><span>{S['manifest_files']} archivos · {dec(S['manifest_gb'],1)} GB</span><span><a href="{GH}metadata/download_manifest.csv" target="_blank" rel="noopener"><code>download_manifest.csv</code></a></span></div>
+ <div class="fx-arrow">→</div>
+ <div class="fx-node ok"><b>Recibos</b><span>SHA-256 de cada entrada usada: {S['receipts']} registros</span><span>{script("verify_repository.py")}</span></div>
 </div>
-<p class="fx-foot">Dosis y lote están confundidos en bulbo olfatorio; la concentración en 3 m · APOE4 no es una interacción demostrada.</p>
-""", """Epha6 es uno de los genes del panel MERFISH con FDR < 0,05 en el estrato de ozono de 3 meses con APOE4, y disminuye en los expuestos. Gfap, marcador astroglial, sube con la dosis de 10 mg/kg en bulbo olfatorio. En ambos casos el escenario es un multiplicador uniforme sobre la referencia no expuesta: sirve para ver dónde se expresa basalmente el gen, no para afirmar qué células cambiaron.""", cls="fx-wide")
-    slide("destacados-3d-3", "Modelos 3D destacados · red de proyecciones inferida", f"""
-{eyebrow("04 · Integración · capturas de los visores")}
+<ul class="fx-tight">
+<li>Se analiza lo que cada autor depositó: <b>conteos</b> (hipotálamo, corteza, bulbo), <b>señal normalizada</b> (miRNA) o <b>FASTQ crudos</b> (ozono).</li>
+<li>Si una huella digital no coincide, el análisis se detiene; ningún archivo se edita a mano.</li>
+<li>Los candidatos sin réplicas o con confusión técnica quedan registrados como descartados, no silenciados.</li>
+</ul>
+</div>
+<div class="fx-callout"><h3>Qué garantiza este paso</h3><p>Que cualquier persona obtenga <b>exactamente los mismos archivos</b> y pueda comprobarlo por su huella digital.</p><p>Todavía no dice nada sobre biología: es la base de todo lo demás.</p>{M}</div>
+</div>
+{srcline("depósitos de " + c("Rajagopalan2020", "Zhang2025", "Ku2017", "Nakamya2025", "Wei2024"), f'<a href="{GH}metadata/download_receipts.csv" target="_blank" rel="noopener"><code>metadata/download_receipts.csv</code></a>')}
+""", f"""Primer paso: obtener los datos de forma verificable. Los cinco estudios vienen de NCBI GEO/SRA y de ArrayExpress/ENA. Los scripts download_data.py y fetch_geo_candidates.py descargan cada archivo y registran URL, tamaño y MD5 en metadata/download_manifest.csv: {S['manifest_files']} archivos y {dec(S['manifest_gb'],1)} GB. verify_repository.py recalcula la huella SHA-256 de cada entrada usada, {S['receipts']} registros. Qué se analiza depende de lo que el autor depositó: conteos por muestra en hipotálamo, corteza y bulbo olfatorio; señal de microarray normalizada en miRNA; y FASTQ crudos en ozono, el único estudio que se reprocesa desde lecturas. Si una huella no coincide, el análisis se detiene.""", cls="fx-wide")
+
+    hy, aca, o3, mob = S["hy"], S["aca"], S["o3"], S["mob"]
+    slide("modelos-2-reanalisis", "Paso 2 · Reanálisis reproducible: control de calidad, modelo y reproducción", f"""
+{eyebrow("05 · Modelos · paso 2 de 7")}{step(2)}
+<div class="fx-branches">
+ <div class="fx-branch"><h3>Conteos depositados</h3><p class="fx-small">hipotálamo · corteza · bulbo</p><ol><li>Filtro: ≥ 10 conteos en ≥ n del grupo menor</li><li>Binomial negativa <code>~condición</code>; Wald y BH {c("Love2014","Muzellec2023","Benjamini1995")}</li><li>Reajuste independiente en R DESeq2 1.50.2</li></ol><p class="fx-out">HY {hy['fdr']} · ACA {fmt(aca['fdr'])} · MOB {mob['fdr3']} y {mob['fdr10']} genes FDR</p>{script("analyze_hypothalamus.py", "analyze_cortex.py", "analyze_pm_candidates.py")}</div>
+ <div class="fx-branch"><h3>FASTQ crudos</h3><p class="fx-small">hipocampo · ozono</p><ol><li>fastp {c("Chen2018")} → Salmon {c("Patro2017")} → tximport {c("Soneson2015")}</li><li>GLM <code>~edad×genotipo×O₃</code>: Wald por estrato, LRT global y de interacción</li></ol><p class="fx-out">3 m · APOE4 {o3['M3_E4']} genes · LRT global {o3['lrt']}</p>{script("ozone_pipeline.py", "analyze_ozone.R")}</div>
+ <div class="fx-branch"><h3>Señal de microarray</h3><p class="fx-small">hipocampo · miRNA</p><ol><li>Se conserva la señal cuantílica depositada, sin re-normalizar</li><li>limma <code>~0+condición</code>, t moderado {c("Ritchie2015")}</li></ol><p class="fx-out">1 miRNA FDR con 1 mg/kg · 0 con 5 mg/kg</p>{script("analyze_mirna.R")}</div>
+ <div class="fx-branch repro"><h3>Reproducción de autores</h3><p class="fx-small">los mismos animales</p><ol><li>Corteza: código de Zenodo {c("Zenodo2025")}, <b>Jaccard = 1,0</b> en los 4 contrastes</li><li>Bulbo: R confirma 42/44 y 142/146 genes</li><li>Ozono: lista publicada recuperada exacta</li></ol>{script("replicate_pm_papers.R", "replicate_mirna_ozone.R")}</div>
+</div>
+<div class="fx-levels two"><div>{M}<p>Las tres primeras columnas: contrastes expuesto vs control con el <b>animal</b> como unidad.</p></div><div>{R}<p>La cuarta: verifica el cálculo publicado. <b>No</b> es replicación biológica.</p></div></div>
+""", """Segundo paso: el reanálisis, con tres ramas según el tipo de dato. Para conteos depositados se filtran genes poco expresados y se ajusta un modelo binomial negativo con PyDESeq2, con corrección de Benjamini-Hochberg, y cada resultado se vuelve a ajustar de forma independiente en R con DESeq2. El ozono parte de FASTQ: recorte con fastp, cuantificación con Salmon contra GENCODE M25 con decoys, tximport con offsets de longitud, y después un modelo factorial completo de edad por genotipo por exposición. El microarray de miRNA conserva la señal depositada y usa limma, porque la escala no está documentada como log2. La cuarta columna es de otra naturaleza: recalcula los resultados publicados con los mismos animales. En corteza la coincidencia con el código de los autores es exacta. Estos son los resultados que ya vimos en la sección de hallazgos.""", cls="fx-wide")
+
+    rows_c = "".join(f"<tr><td>{r}</td><td>{d}</td><td>{fmt(n)}</td><td>{fmt(m)} <span class='fx-small'>({k})</span></td><td>{f}</td></tr>"
+                     for r, d, n, m, k, f in (
+                         ("Hipotálamo", "división HY", S["sp_hy"], pm["HY"], "símbolo", "1 (Tll1)"),
+                         ("Corteza cingulada", "ACAd + ACAv", S["sp_aca"], pm["ACA"], "Ensembl ID", str(S["panel_aca"])),
+                         ("Hipocampo", "CA1–CA3 + giro dentado", S["sp_hip"], pm["HIP"], "Ensembl ID", f"{S['panel_hip']} (3 m · APOE4)"),
+                         ("Bulbo olfatorio", "MOB", S["sp_mob"], pm["MOB"], "Ensembl ID", "3 (3 mg/kg) y 22 (10 mg/kg)")))
+    slide("modelos-3-atlas", "Paso 3 · Del efecto bulk al atlas: cómo se construye el escenario", f"""
+{eyebrow("05 · Modelos · paso 3 de 7")}{step(3)}
+<div class="fx-two wide-left">
+<div>
+<table class="fx-table compact">
+<thead><tr><th>Región</th><th>Selección en el CCF</th><th>Células MERFISH</th><th>Genes del panel emparejados</th><th>De ellos, FDR &lt; 0,05</th></tr></thead>
+<tbody>{rows_c}</tbody></table>
+<ol class="fx-tight fx-numbered">
+<li><b>Emparejar</b> los {fmt(1122)} genes del panel MERFISH {c("Zhang2023")} con la tabla bulk por <b>Ensembl ID exacto</b>; en hipotálamo por símbolo, porque la matriz depositada sólo trae símbolos.</li>
+<li><b>Seleccionar células</b> del donante Zhuang-ABCA-2 según su estructura en el CCFv3 {c("Wang2020")}.</li>
+<li><b>Multiplicar</b> el conteo medido de cada célula por el cambio bulk estimado de la región.</li>
+</ol>
+</div>
+<div class="fx-callout">
+<p class="fx-formula big">E<sub>escenario</sub>(c,g) = E<sub>ref</sub>(c,g) × 2<sup>β<sub>g</sub></sup></p>
+<table class="fx-mini"><tr><td><b>Central</b></td><td>β = log2FC regularizado, apeGLM {c("Zhu2019")}</td></tr>
+<tr><td><b>Límite inferior</b></td><td>β = log2FC<sub>MLE</sub> − 1,96 · EE</td></tr>
+<tr><td><b>Límite superior</b></td><td>β = log2FC<sub>MLE</sub> + 1,96 · EE</td></tr></table>
+<p class="fx-small">Un solo β por gen y región: el <b>mismo factor en todas las células</b>. Una célula con conteo medido 0 permanece en 0, por eso puede ocultarse sin alterar el escenario.</p>
+{SIM}</div>
+</div>
+{srcline(script("build_spatial_viewer.py", "build_cortex_spatial_viewer.py", "build_hippocampus_spatial_viewer.py", "build_olfactory_spatial_viewer.py"))}
+""", f"""Tercer paso: el puente entre animales y atlas, y el punto donde el trabajo pasa de medir a construir. El atlas MERFISH mide {fmt(1122)} genes por célula en un ratón macho no expuesto. Cada gen del panel se empareja con el resultado bulk por identificador Ensembl exacto, salvo en hipotálamo, donde la matriz depositada sólo trae símbolos. Las células se eligen por su estructura anatómica en el CCFv3: división hipotalámica; ACAd y ACAv; CA1 a CA3 y giro dentado; bulbo olfatorio principal. Después el escenario multiplica el conteo medido de cada célula por dos elevado a beta, el cambio bulk del gen: central con el log2FC regularizado, y los dos límites con el intervalo de Wald del 95 por ciento de la estimación MLE. El supuesto es fuerte y explícito: el mismo cambio en todas las células de la región, que es precisamente lo que un dato bulk no puede distinguir. Nótese que una célula con conteo cero sigue en cero en el escenario; por eso ocultarlas en la figura no cambia nada del cálculo.""", cls="fx-wide")
+
+    slide("modelos-4-medido-simulado", "Paso 4 · Referencia medida frente a escenario simulado", f"""
+{eyebrow("05 · Modelos · paso 4 de 7")}{step(4)}
+<div class="fx-shots">
+{shot("3d_03_corteza_Fosb_tractos", "Corteza cingulada · <i>Fosb</i> ↑", f"Izquierda, conteos medidos; derecha, × {dec(ex['Fosb']['mult'])} (central; IC del 95 % {dec(ex['Fosb']['lo'])}–{dec(ex['Fosb']['hi'])}×). Mismas células, misma geometría y misma escala de color.", M + " " + SIM)}
+{shot("3d_01_hipotalamo_Tll1_tractos", "Hipotálamo · <i>Tll1</i> ↓", f"Izquierda, conteos medidos; derecha, × {dec(ex['Tll1']['mult'])} (central; IC del 95 % {dec(ex['Tll1']['lo'])}–{dec(ex['Tll1']['hi'])}×).", M + " " + SIM)}
+</div>
+<p class="fx-foot">El panel derecho <b>no es un dato</b>: es el izquierdo reescalado por un número estimado en animales. Responde «dónde se expresa este gen», no «qué célula respondió».</p>
+""", f"""Así se ve el paso 3. Cada captura tiene dos paneles con las mismas células, la misma geometría y la misma escala de color: a la izquierda los conteos medidos del atlas y a la derecha el escenario simulado. Fosb en corteza cingulada queda multiplicado por {dec(ex['Fosb']['mult'])} en el escenario central, y Tll1 en hipotálamo por {dec(ex['Tll1']['mult'])}, es decir disminuye. En estas capturas se ocultan las células con conteo medido cero para que la anatomía y las células con señal se lean con claridad; la leyenda indica cuántas se ocultan, y conviene decirlo en voz alta: se excluyen de la visualización, nunca del análisis. Que el panel derecho cambie por igual en todas partes es la consecuencia directa del supuesto del paso anterior.""", cls="fx-wide")
+
+    chips = "".join(f'<span class="fx-chip">{t["es"]} <em>{dec(t["vol"],2)} mm³</em></span>' for t in S["tracts"])
+    slide("modelos-5-tractos", "Paso 5 · Tractos de sustancia blanca del CCFv3", f"""
+{eyebrow("05 · Modelos · paso 5 de 7")}{step(5)}
+<div class="fx-shots">
+{shot("3d_05_hipocampo_O3_M3E4_Epha6_fimbria", "Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i> ↓", "Fimbria y álveo, fórnix y comisuras hipocampales alrededor de CA1–CA3 y el giro dentado.", M + " " + SIM + " " + INF)}
+{shot("3d_06_bulbo_10mgkg_Gfap_LOT", "Bulbo olfatorio · 10 mg/kg · <i>Gfap</i> ↑", "Tracto olfatorio lateral y capa del nervio olfatorio: la vía de entrada propuesta para las partículas.", M + " " + SIM + " " + INF)}
+</div>
+<div class="fx-chips">{chips}</div>
+{srcline(c("Wang2020"), script("build_fiber_tract_assets.py"))}
+""", f"""Quinto paso: contexto anatómico. Del volumen de anotación CCFv3 2020 a 25 micrómetros se extraen {len(S['tracts'])} haces de sustancia blanca, se reconstruyen como superficies y se muestran con su volumen. Sirven para conectar visualmente las regiones con resultados: hipocampo con hipotálamo por el fórnix, o bulbo olfatorio con la corteza piriforme por el tracto olfatorio lateral. Es importante ser explícito: ninguno de los estudios incluidos midió sustancia blanca en animales expuestos, así que esta capa es anatomía de referencia y sólo sirve para situar hipótesis. Las capturas también excluyen de la visualización las células con conteo medido cero.""", cls="fx-wide")
+
+    slide("modelos-6-conectividad", "Paso 6 · Conectividad Allen: trayectorias de proyección", f"""
+{eyebrow("05 · Modelos · paso 6 de 7")}{step(6)}
+<div class="fx-two wide-left">
+<div class="fx-shots">
+{shot("3d_04_corteza_Fosb_conectividad_cerebro", "Corteza cingulada · cerebro completo", f"Las {S['exp_aca']} inyecciones en ACA y sus trayectorias de proyección.", INF)}
+{shot("3d_09_bulbo_10mgkg_Gfap_cerebro", "Bulbo olfatorio · cerebro completo", f"Sólo {S['exp_mob']} experimento de tipo silvestre en MOB: su red es muy incierta.", INF)}
+</div>
+<div class="fx-callout">
+<h3>Cómo se construyen</h3>
+<ul class="fx-tight">
+<li>Experimentos de trazado del Allen Mouse Brain Connectivity Atlas {c("Oh2014")}, <b>sólo de tipo silvestre</b> (sin línea Cre).</li>
+<li>Inyecciones por región fuente: ACA {S['exp_aca']}, HY {S['exp_hy']}, HIP {S['exp_hip']}, MOB {S['exp_mob']}.</li>
+<li>Las inyecciones se hicieron en el hemisferio derecho y las células del atlas cubren un hemisferio: el visor <b>refleja</b> las trayectorias respecto de la línea media (ML = 5,7 mm), y la opción puede desactivarse.</li>
+<li>Es anatomía de ratones <b>no expuestos</b>: no muestra por dónde viaja un contaminante.</li>
+</ul>
+{INF}</div>
+</div>
+{srcline(c("Oh2014"), script("build_allen_streamlines.py"))}
+""", """Sexto paso: la conectividad. Se usan experimentos de trazado anterógrado del Allen Connectivity Atlas con inyección principal en cada región estudiada, restringidos a animales de tipo silvestre para no mezclar líneas Cre con poblaciones celulares distintas. Las trayectorias se dibujan en el mismo sistema de coordenadas que las células. Como las inyecciones están en el hemisferio derecho y las células registradas cubren un hemisferio, el visor refleja las trayectorias respecto de la línea media para que se superpongan; es una casilla que se puede desactivar. El bulbo olfatorio tiene un solo experimento silvestre, de modo que cualquier lectura de su red debe presentarse como muy incierta. Y de nuevo: son animales no expuestos, así que esto no demuestra propagación de nada.""", cls="fx-wide")
+
+    slide("modelos-7-red", "Paso 7 · Red de proyecciones inferida: ningún conjunto supera p < 0,05", f"""
+{eyebrow("05 · Modelos · paso 7 de 7")}{step(7)}
+<div class="fx-two wide-right">
+<div>
+<p class="fx-formula">combinado(s→t) = w(s,t) · V(t)</p>
+<ul class="fx-tight">
+<li><i>w</i>: volumen de proyección normalizado de la fuente <i>s</i> al destino <i>t</i> {c("Oh2014")}.</li>
+<li><i>V</i>: expresión basal estandarizada (z) en <i>t</i> de los genes con FDR &lt; 0,05 del contraste {c("Zhang2023")}.</li>
+<li>Nula: {fmt(10000)} conjuntos aleatorios del panel, del mismo tamaño y emparejados por decil de expresión; BH entre destinos.</li>
+<li>Sólo {S['net_scored']} conjuntos tienen ≥ 3 genes en el panel; <b>p mínimo = {dec(S['net_pmin'],3)}</b>, y al excluir la propia región fuente sube a ≈ 0,4.</li>
+</ul>
+<p class="fx-foot warn">Conectividad de ratones no expuestos × atlas no expuesto: hipótesis anatómica, no causalidad.</p>
+</div>
 <div class="fx-shots two">
-{shot("3d_07_red_ACA_up", "Desde la corteza cingulada (genes ↑).", "Destinos coloreados por w·V (rojo positivo, azul negativo) y trayectorias Allen.", INF)}
-{shot("3d_08_red_HIP_M3E4_down", "Desde el hipocampo (O₃ 3 m APOE4, genes ↓).", "Mismo puntaje combinado; sólo 4 genes del conjunto están en el panel.", INF)}
+{shot("3d_07_red_ACA_up", "Desde la corteza cingulada (genes ↑)", "Destinos coloreados por w·V.", INF)}
+{shot("3d_08_red_HIP_M3E4_down", "Desde el hipocampo (O₃ 3 m APOE4, genes ↓)", "Sólo 4 genes del conjunto están en el panel.", INF)}
 </div>
-<p class="fx-foot warn">Conectividad de ratones no expuestos × expresión basal de un atlas no expuesto: ningún conjunto alcanza p &lt; 0,05.</p>
-""", """La red combina el volumen de proyección normalizado de experimentos Allen de tipo silvestre con la expresión basal estandarizada de los genes afectados en cada región destino. Es una herramienta para generar hipótesis anatómicas: no mide propagación de la exposición, no es causal y ninguna de las pruebas de permutación es significativa.""", cls="fx-wide")
+</div>
+{srcline(script("analyze_network_inference.py", "build_network_viewer.py"))}
+""", """Séptimo y último paso: la red inferida, que es la capa más alejada del dato y la que más cuidado requiere al presentar. Para cada región fuente se combina cuánto proyecta a cada destino, w, con cuánto se expresan basalmente allí los genes afectados por la exposición, V. La pregunta es si los destinos de la proyección expresan esos genes más de lo esperado por azar, y se contesta con diez mil conjuntos aleatorios del mismo tamaño emparejados por nivel de expresión. La respuesta es que no: ningún conjunto llega a p menor que 0,05, los valores más bajos son 0,055 en corteza y 0,059 en bulbo con 10 mg/kg, y al excluir la propia región fuente suben a alrededor de 0,4, lo que indica que gran parte del peso estaba dentro de la región de origen. Es explícitamente una herramienta de generación de hipótesis.""", cls="fx-wide")
 
     # 23 viewers ---------------------------------------------------------
     slide("visores", "Visores 3D", f"""
 <div class="vw-tabs" role="tablist">
- <button role="tab" data-viewer="../assets/viewer/index-es.html" aria-selected="true">Hipotálamo</button>
- <button role="tab" data-viewer="../assets/viewer-cortex/index-es.html">Corteza cingulada</button>
- <button role="tab" data-viewer="../assets/viewer-hippocampus/index-es.html">Hipocampo · O₃</button>
- <button role="tab" data-viewer="../assets/viewer-olfactory/index-es.html">Bulbo olfatorio</button>
+ <button role="tab" data-viewer="../assets/viewer/index-es.html?hidezero=1" aria-selected="true">Hipotálamo</button>
+ <button role="tab" data-viewer="../assets/viewer-cortex/index-es.html?hidezero=1">Corteza cingulada</button>
+ <button role="tab" data-viewer="../assets/viewer-hippocampus/index-es.html?hidezero=1">Hipocampo · O₃</button>
+ <button role="tab" data-viewer="../assets/viewer-olfactory/index-es.html?hidezero=1">Bulbo olfatorio</button>
  <button role="tab" data-viewer="../assets/viewer-network/index-es.html">Red de proyecciones</button>
  <span class="vw-actions"><button type="button" class="vw-full">Pantalla completa</button><a class="vw-open" href="#" target="_blank" rel="noopener">Abrir en pestaña</a></span>
 </div>
-<div class="vw-stage"><iframe class="vw-frame" title="Visor 3D" data-viewer-src="../assets/viewer/index-es.html" allow="fullscreen" allowfullscreen></iframe><div class="vw-status">Cargando visor…</div></div>
-<p class="fx-cap">Células MERFISH medidas (donante no expuesto) + escenario ilustrativo + tractos. Arrastrar para rotar; clic fuera del visor para volver a navegar con el teclado. <span class="tag t-inferred">inferido</span></p>
-""", """Los visores se cargan sólo cuando esta diapositiva está activa, para no consumir memoria. Cada pestaña abre un visor distinto: hipotálamo, corteza cingulada, hipocampo con los cuatro estratos de ozono, bulbo olfatorio con las dos dosis, y la red de proyecciones inferida. Si el navegador bloquea archivos locales, servir la carpeta docs con «python3 -m http.server» y abrir localhost. Recordar al público que lo que se ve es la referencia no expuesta y un escenario ilustrativo.""", cls="fx-wide")
+<div class="vw-stage"><iframe class="vw-frame" title="Visor 3D" data-viewer-src="../assets/viewer/index-es.html?hidezero=1" allow="fullscreen" allowfullscreen></iframe><div class="vw-status">Cargando visor…</div></div>
+<p class="fx-cap">Células MERFISH medidas (donante no expuesto) + escenario ilustrativo + tractos. Los visores se abren aquí con <b>«Ocultar células con conteo medido cero»</b> ya marcado (<code>?hidezero=1</code>): quítelo para ver todas las células registradas. Arrastrar para rotar; clic fuera del visor para volver a navegar con el teclado. <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span></p>
+""", """Los visores se cargan sólo cuando esta diapositiva está activa, para no consumir memoria, y se abren con el filtro de conteo cero activado mediante el parámetro hidezero=1 de la URL, para que sobre la anatomía sólo se vean células con señal medida; la casilla puede desmarcarse en vivo y el resto del sitio mantiene el comportamiento por omisión. Cada pestaña abre un visor distinto: hipotálamo, corteza cingulada, hipocampo con los cuatro estratos de ozono, bulbo olfatorio con las dos dosis, y la red de proyecciones inferida. Si el navegador bloquea archivos locales, servir la carpeta docs con «python3 -m http.server» y abrir localhost. Recordar al público que lo que se ve es la referencia no expuesta y un escenario ilustrativo.""", cls="fx-wide")
 
     # 24 section ---------------------------------------------------------
     slide("sec-interpretacion", "Interpretación", """<p class="fx-section-sub">Mensajes, límites y reproducibilidad</p>""",
@@ -828,6 +987,66 @@ def build(S):
 <li>Una <b>replicación biológica</b> de los artículos: la reproducción usa los mismos animales.</li>
 </ul>
 """, """Esta diapositiva es la más importante para defender el trabajo frente a sobreinterpretaciones. Cada punto corresponde a un límite concreto del diseño o de los datos y tiene su respaldo en diapositivas anteriores.""")
+
+    # 8a projections / next steps -----------------------------------------------
+    proj = [
+        ("Más animales por grupo",
+         "n = 3–4: en hipotálamo, quitar un animal expuesto deja 0–1 genes",
+         "n fijado por potencia a partir de las dispersiones ya observadas"),
+        ("Ambos sexos",
+         "casi sólo machos; en corteza el sexo no se informa y los marcadores del Y discrepan",
+         "machos y hembras balanceados, con sexo verificado por Xist y genes del cromosoma Y"),
+        ("Inhalación a concentraciones ambientales",
+         "vías intranasal y orofaríngea con dosis en mg/kg no comparables entre estudios",
+         "aerosol inhalado con dosimetría (µg/m³ · h) y aire filtrado como control"),
+        ("Dosis separada del lote",
+         "en bulbo olfatorio cada dosis está anidada en su propio lote de secuenciación",
+         "varias dosis aleatorizadas dentro de cada lote, con controles compartidos"),
+        ("NO₂ con datos abiertos",
+         "sin matriz pública por muestra: ningún resultado de NO₂ en este trabajo",
+         "solicitar los datos a los autores y depositar conteos por muestra"),
+        ("Medición celular en animales expuestos",
+         "el atlas y la conectividad son de ratones no expuestos: el escenario es construido",
+         "transcriptómica espacial y de núcleo único en los propios animales expuestos"),
+    ]
+    rows_p = "".join(f'<tr><td>{a}</td><td class="lim">{b}</td><td class="fix">{d}</td></tr>' for a, b, d in proj)
+    slide("proyecciones", "Proyecciones: qué validaría o refutaría estas hipótesis", f"""
+{eyebrow("05 · Proyecciones")}
+<table class="fx-table fx-next">
+<thead><tr><th>Qué agregar</th><th>Limitación actual</th><th>Cómo se resuelve</th></tr></thead>
+<tbody>{rows_p}</tbody></table>
+<p class="fx-foot">Las tres hipótesis más concretas para poner a prueba: <b>estrés del retículo en corteza cingulada</b> (Hspa5, Pdia4, Xbp1), <b>respuesta glial e inflamatoria en bulbo olfatorio</b> (Gfap, Ccr5, Npas4 ↓) y <b>Ryr3 / homeostasis de calcio en hipocampo tras ozono</b>.</p>
+""", """Esta diapositiva ordena los siguientes pasos por la limitación que resuelve cada uno, no por lo ambicioso que suene. El tamaño muestral es el primero: con tres o cuatro animales por grupo, varios de estos resultados dependen de un solo animal, y un diseño con n calculado por potencia sobre las dispersiones ya estimadas aquí resolvería eso sin cambiar nada más. El segundo es el sexo: casi todos los estudios son de machos, y en corteza el sexo no está informado. El tercero es la exposición: pasar de instilación intranasal u orofaríngea a inhalación con dosimetría permite comparar con exposiciones humanas. El cuarto es puramente de diseño: separar dosis de lote. Para NO₂ no hace falta un experimento nuevo, sino acceso a los datos. Y el último es el que convertiría la parte simulada de este trabajo en medición: medir células en los animales expuestos, no en un atlas de referencia.""")
+
+    # 8b the ideal experiment ---------------------------------------------------
+    ideal = [
+        ("Cohortes", "C57BL/6J, APOE3/APOE4 humanizado y α-sinucleína humana; machos y hembras; dos edades",
+         "cepas y edades heterogéneas entre estudios, casi sólo machos"),
+        ("Exposición", "cámaras de inhalación: PM₂.₅, NO₂ y O₃ por separado y combinados; dosimetría continua; curva dosis–respuesta y varios tiempos",
+         "vías y dosis no comparables; sin datos de NO₂; dosis confundida con lote"),
+        ("Tamaño muestral", "n por grupo calculado por potencia con las dispersiones observadas aquí; aleatorización y cegado del procesamiento",
+         "n = 3–4; resultados sensibles a un animal"),
+        ("Ómica espacial in situ", "MERFISH, Xenium o Visium HD <b>en los animales expuestos</b>, panel ampliado más allá de 1.122 genes",
+         "el atlas espacial es de un donante no expuesto; el escenario es simulado"),
+        ("Núcleo único", "snRNA-seq de las mismas regiones y animales, con deconvolución del tejido bulk",
+         "en tejido bulk no se separan cambios de regulación de cambios de composición"),
+        ("Sustancia blanca", "DTI y tractografía in vivo y ex vivo; histología de mielina (MBP, Nfasc); trazadores de conectividad en los expuestos",
+         "los tractos y la conectividad provienen de atlas de ratones no expuestos"),
+        ("Fenotipo", "conducta (memoria espacial, olfato, ansiedad) y biomarcadores en sangre en los mismos animales",
+         "no hay enlace entre los cambios de expresión y una consecuencia funcional"),
+        ("Multi-ómica", "proteómica, metabolómica y epigenoma de las mismas muestras",
+         "la inferencia funcional depende sólo de enriquecimiento de ARN"),
+        ("Análisis y datos", "preregistro del plan estadístico; datos y código abiertos FAIR, con conteos por muestra y metadatos completos",
+         "insumos faltantes (factores RUVg, sexo) impiden reproducir algunos resultados"),
+    ]
+    rows_i = "".join(f'<tr><td><b>{a}</b></td><td>{b}</td><td class="lim">{d}</td></tr>' for a, b, d in ideal)
+    slide("experimento-ideal", "El experimento ideal (sin límite de presupuesto)", f"""
+{eyebrow("05 · Proyecciones · diseño")}
+<table class="fx-table fx-ideal">
+<thead><tr><th>Componente</th><th>Qué incluiría</th><th>Qué limitación de hoy resuelve</th></tr></thead>
+<tbody>{rows_i}</tbody></table>
+<p class="fx-foot">Un único estudio con estos elementos reemplazaría las tres capas de este trabajo —<span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span> <span class="tag t-inferred">inferido</span>— por una sola: <b>todo medido en los mismos animales</b>.</p>
+""", """Si no hubiera restricciones de presupuesto, el diseño que resolvería las limitaciones de este trabajo tiene nueve componentes, y cada uno responde a una limitación concreta de las diapositivas anteriores. Cohortes con las tres genéticas relevantes, ambos sexos y dos edades, para separar efecto de contexto. Exposición por inhalación con dosimetría, los tres contaminantes por separado y combinados, con curva dosis-respuesta y varios tiempos, y con dosis aleatorizada dentro de cada lote. Tamaño muestral calculado por potencia usando las dispersiones que este reanálisis ya estimó: esa es una contribución directa de este trabajo al diseño del siguiente. Transcriptómica espacial in situ y núcleo único en los propios animales expuestos: eso es lo que convertiría el escenario simulado en medición y permitiría decir qué tipo celular responde. Imagen de difusión y tractografía con histología de mielina para la parte de sustancia blanca, que hoy es puramente anatómica. Conducta y biomarcadores para unir expresión con consecuencia. Multi-ómica para no depender sólo del ARN. Y finalmente preregistro y datos abiertos FAIR con conteos por muestra, que es exactamente lo que faltó para reproducir el hipotálamo y lo que impidió analizar NO₂.""", cls="fx-wide")
 
     # 28 reproducibility ---------------------------------------------------
     env = S["env"]
@@ -929,10 +1148,29 @@ execute:
     return path
 
 
+def example_multipliers():
+    """Scenario multipliers (central and Wald 95% bounds) for the genes shown in the captures."""
+    out = {}
+    for symbol, path, key in (("Fosb", "results/cortex/DE_PM_vs_PBS.tsv", "gene"),
+                              ("Tll1", "results/hypothalamus/differential_expression.tsv", "gene")):
+        row = T(path).set_index(key).loc[symbol]
+        out[symbol] = dict(mult=2 ** row.log2FoldChange_shrunk,
+                           lo=2 ** (row.log2FoldChange - 1.96 * row.lfcSE),
+                           hi=2 ** (row.log2FoldChange + 1.96 * row.lfcSE))
+    return out
+
+
 def captures():
-    """Downscaled copies of the report's 3D captures (scripts/capture_report_3d.py) for the deck."""
+    """Downscaled copies of the 3D captures (scripts/capture_report_3d.py) for the deck.
+
+    The deck uses the "hide measured zero-count cells" variant so that only cells with a
+    measured count above zero are drawn over the anatomy; the exclusion is visual only and
+    every caption states how many cells were hidden.
+    """
     from PIL import Image
-    man = J("reports/informe_resultados_2026-12/figures/captures_3d.json")
+    man = J("results/findings_slides/captures_3d_hidezero/captures_3d.json")
+    if not man.get("hide_zero_cells"):
+        raise ValueError("The deck requires captures taken with capture_report_3d.py --hide-zero")
     img_dir = ASSETS / "img"
     img_dir.mkdir(parents=True, exist_ok=True)
     out = {}
@@ -944,7 +1182,8 @@ def captures():
             im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
         dst = img_dir / (x["name"] + ".jpg")
         im.save(dst, quality=88, optimize=True)
-        out[x["name"]] = dict(img=f"../assets/findings-slides/img/{dst.name}", nature=x["nature"])
+        out[x["name"]] = dict(img=f"../assets/findings-slides/img/{dst.name}", nature=x["nature"],
+                              cells=x.get("cells"))
     return out
 
 
@@ -1003,6 +1242,15 @@ def stats():
     S["manifest_gb"] = pd.to_numeric(man["bytes"], errors="coerce").sum() / 1e9
     S["env"] = J("metadata/analysis_environment.json")
     S["rep"] = J("results/replication_pm/summary.json")["cortex"]
+    S["receipts"] = len(T("metadata/download_receipts.csv"))
+    panel = T("data/reference_atlases/Zhuang_2023/metadata/Zhuang-ABCA-2/20241115/gene.csv")
+    hy_de = T("results/hypothalamus/differential_expression.tsv")
+    S["panel_match"] = dict(
+        HY=int(panel.gene_symbol.isin(hy_de.gene).sum()),
+        ACA=J("results/spatial_cortex/summary.json")["exact_Ensembl_ID_matches"],
+        HIP=J("results/spatial_hippocampus/summary.json")["genes_matched_to_ozone_fit"],
+        MOB=J("results/spatial_olfactory/summary.json")["genes_matched_to_bulk_fit"])
+    S["examples"] = example_multipliers()
     S["captures"] = captures()
     S["commit"] = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
     return S

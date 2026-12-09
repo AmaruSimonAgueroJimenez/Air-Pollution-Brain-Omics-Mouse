@@ -32,10 +32,10 @@ function fixture({region='ACA',lang='en'}={}){
   window.parent=window;
   const calls=[];
   const context=vm.createContext({window,document:{documentElement:{lang},getElementById:get,createElement:tag=>new Element(tag),querySelectorAll:()=>[],querySelector:()=>null},console,
-    Plotly:{register(){},react:(id,traces,layout)=>{calls.push({id,traces,layout});return Promise.resolve();}},Map,Set,Number,Promise,JSON});
+    Plotly:{register(){},react:(id,traces,layout)=>{calls.push({id,traces,layout});return Promise.resolve();}},Map,Set,Number,Promise,JSON,URLSearchParams,String});
   const source=fs.readFileSync(path.join(__dirname,'../docs/assets/viewer/viewer.js'),'utf8');
   const init=source.lastIndexOf('\ninit().catch(');assert.ok(init>0);
-  vm.runInContext(source.slice(0,init)+`\nglobalThis.api={bulkPanel,initializeStudyUI,proteinDescription,buildGeneGuide,updateMetrics,summarizeReference,renderComparison,measuredPriorities,exponent,notifyParentHeight,
+  vm.runInContext(source.slice(0,init)+`\nglobalThis.api={applyUrlOptions,bulkPanel,initializeStudyUI,proteinDescription,buildGeneGuide,updateMetrics,summarizeReference,renderComparison,measuredPriorities,exponent,notifyParentHeight,
     setCurrent:(gene,counts)=>{currentGene=gene;currentCounts=counts;},seed:(id,counts)=>cache.set(id,counts),compare:symbols=>{comparisonGenes=symbols;}};`,context);
   return {api:context.api,nodes,get,calls,genes,window};
 }
@@ -116,4 +116,15 @@ test('iframe size uses intrinsic main content and does not accumulate a viewport
   const context=vm.createContext({window:{parent:{postMessage:p=>messages.push(p)}},document:{querySelector:()=>({getBoundingClientRect:()=>({height:2375.2})})},lastReportedHeight:null,Math});
   vm.runInContext(source.slice(start,end)+'\nnotifyParentHeight();notifyParentHeight();',context);
   assert.equal(messages.length,1);assert.equal(messages[0].height,2376);
+});
+
+test('?hidezero=1 turns on the measured-zero filter; no parameter keeps the default',()=>{
+  const f=fixture();
+  assert.equal(f.get('hide-zero').checked,false);
+  assert.deepEqual({...f.api.applyUrlOptions('')},{hideZero:false});
+  assert.equal(f.get('hide-zero').checked,false);
+  assert.deepEqual({...f.api.applyUrlOptions('?gene=Fosb&hidezero=0')},{hideZero:false});
+  assert.equal(f.get('hide-zero').checked,false);
+  assert.deepEqual({...f.api.applyUrlOptions('?hidezero=1')},{hideZero:true});
+  assert.equal(f.get('hide-zero').checked,true);
 });

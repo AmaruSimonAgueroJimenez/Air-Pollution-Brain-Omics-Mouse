@@ -205,7 +205,7 @@
           { type: "scattergl", mode: "markers", x: s.x, y: s.y, text: s.t, hoverinfo: "text", name: "FDR < 0,05", marker: { color: s.x.map(function (x) { return x > 0 ? C.up : C.down; }), size: 8, opacity: .85 } }
         ];
         if (hit.x.length) traces.push({ type: "scatter", mode: "markers+text", x: hit.x, y: hit.y, text: hit.t, textposition: "top center", textfont: { size: 18, color: C.ink }, hoverinfo: "skip", name: "búsqueda", marker: { color: "rgba(0,0,0,0)", size: 20, line: { color: C.ink, width: 2.5 } } });
-        info.textContent = v.n_sig + " significativos de " + v.n_total.toLocaleString("es") + " evaluados · " + v.n_shown.toLocaleString("es") + " puntos mostrados" + (q ? (hit.x.length ? " · «" + inp.value + "» encontrado" : " · «" + inp.value + "» no está entre los puntos mostrados") : "");
+        info.textContent = v.n_sig + " significativos de " + v.n_total.toLocaleString("es") + " evaluados · " + v.n_shown.toLocaleString("es") + " puntos mostrados" + (v.n_zero ? " · " + v.n_zero.toLocaleString("es") + " sin conteo medido excluidos del gráfico" : "") + (q ? (hit.x.length ? " · «" + inp.value + "» encontrado" : " · «" + inp.value + "» no está entre los puntos mostrados") : "");
         plot("plot-volcano", traces, base({ xaxis: { title: { text: v.xlab }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, yaxis: { title: { text: "−log10 p" }, gridcolor: C.grid }, legend: { orientation: "h", x: 1, xanchor: "right", y: 1.06 } }));
       }
       draw();

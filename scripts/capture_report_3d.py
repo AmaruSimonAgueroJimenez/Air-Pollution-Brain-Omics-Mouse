@@ -8,7 +8,12 @@ own form controls (gene, contrast, focus, tracts, Allen streamlines) and records
 the viewer page and the PNG SHA-256 in figures/captures_3d.json.
 
 Usage:
-  .venv-analysis/bin/python scripts/capture_report_3d.py [--only NAME] [--out DIR]
+  .venv-analysis/bin/python scripts/capture_report_3d.py [--only NAME] [--out DIR] [--hide-zero]
+
+--hide-zero ticks the viewers' "hide measured zero-count cells" control before each capture
+(display only: the analysis is unchanged) and records, per capture, how many registered cells
+were hidden. The findings slides use this mode with
+--out results/findings_slides/captures_3d_hidezero.
 """
 from pathlib import Path
 import argparse
@@ -126,7 +131,7 @@ def viewer_idle_js():
             " return !busy && plots.length > 0; })()")
 
 
-def capture_one(cdp, base, c, outdir):
+def capture_one(cdp, base, c, outdir, hide_zero=False):
     cdp.call("Emulation.setDeviceMetricsOverride", width=c.get("width", W), height=H, deviceScaleFactor=DPR, mobile=False)
     cdp.call("Page.navigate", url=f"{base}/{c['page']}")
     time.sleep(2)
@@ -162,7 +167,10 @@ def capture_one(cdp, base, c, outdir):
         record["gene_panel"] = " ".join(cdp.js(
             "['gene-name','evidence','effect','fdr','multiplier','interval','cells']"
             ".map(id => (document.getElementById(id)||{}).textContent || '').join(' | ')").split())
-    cdp.js(f"(async () => {{ await ({SET_STATE_JS})({json.dumps(c['state'])}); return true; }})()")
+    state = dict(c["state"])
+    if hide_zero:
+        state["hide-zero"] = True
+    cdp.js(f"(async () => {{ await ({SET_STATE_JS})({json.dumps(state)}); return true; }})()")
     time.sleep(4)
     cdp.wait(viewer_idle_js(), timeout=180)
     time.sleep(3)
@@ -188,8 +196,21 @@ def capture_one(cdp, base, c, outdir):
     path = outdir / f"{c['name']}.png"
     path.write_bytes(png)
     errors = cdp.js("window.__captureErrors || []")
+    # Cells drawn vs registered (atlas viewers only; the network viewer draws no cells).
+    cells = cdp.js("""(() => { try {
+      const box = document.getElementById('hide-zero');
+      if (!box || typeof ATLAS_DATA === 'undefined' || typeof currentCounts === 'undefined' || !currentCounts) return null;
+      const total = ATLAS_DATA.cell_count;
+      let positive = 0; for (let i = 0; i < total; i++) if (currentCounts[i] > 0) positive++;
+      const shown = Number(((document.getElementById('cells') || {}).textContent || '').replace(/[^0-9]/g, ''));
+      return {hide_zero: box.checked, registered: total, positive: positive, zero: total - positive,
+              shown: shown, hidden: total - shown};
+    } catch (e) { return null; } })()""")
+    if hide_zero and cells is not None and (not cells["hide_zero"] or cells["hidden"] != cells["zero"]):
+        raise RuntimeError(f"hide-zero not applied in {c['name']}: {cells}")
     return dict(name=c["name"], file=str(path.relative_to(ROOT)), page=f"docs/{c['page']}",
-                requested=dict((k, c[k]) for k in ("gene", "contrast", "netset") if k in c), state=c["state"],
+                requested=dict((k, c[k]) for k in ("gene", "contrast", "netset") if k in c), state=state,
+                cells=cells,
                 nature=c["nature"], applied=record, css_px=[round(rect["width"]), round(rect["height"])],
                 device_scale_factor=DPR, bytes=len(png), sha256=hashlib.sha256(png).hexdigest(),
                 page_errors=errors)
@@ -199,8 +220,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--only", action="append", help="capture name substring (repeatable)")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--hide-zero", action="store_true",
+                    help="hide measured zero-count cells in the atlas viewers (display only)")
     args = ap.parse_args()
     outdir = Path(args.out)
+    if not outdir.is_absolute():
+        outdir = ROOT / outdir
     outdir.mkdir(parents=True, exist_ok=True)
     port, dport = free_port(), free_port()
     server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1",
@@ -233,7 +258,7 @@ def main():
             if args.only and not any(o in c["name"] for o in args.only):
                 continue
             print("capturing", c["name"], flush=True)
-            r = capture_one(cdp, base, c, outdir)
+            r = capture_one(cdp, base, c, outdir, hide_zero=args.hide_zero)
             if webgl is None:
                 webgl = cdp.js("(() => { const g = document.createElement('canvas').getContext('webgl');"
                                " if (!g) return null; const d = g.getExtension('WEBGL_debug_renderer_info');"
@@ -251,6 +276,7 @@ def main():
     manifest = dict(created=time.strftime("%Y-%m-%dT%H:%M:%S%z"), browser=version.get("product"),
                     webgl_renderer=webgl, viewport=[W, H], device_scale_factor=DPR,
                     method="headless Chrome + DevTools protocol; local http.server over docs/",
+                    hide_zero_cells=bool(args.hide_zero),
                     captures=sorted(keep + results, key=lambda x: x["name"]))
     man_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     print("manifest:", man_path.relative_to(ROOT))

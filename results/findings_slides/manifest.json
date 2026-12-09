@@ -1,7 +1,7 @@
 {
   "built": "2026-12-09",
   "language": "es",
-  "slides": 33,
+  "slides": 41,
   "slide_ids": [
     "title-slide",
     "guia",
@@ -26,14 +26,22 @@
     "espacial",
     "tractos",
     "red",
-    "destacados-3d-1",
-    "destacados-3d-2",
-    "destacados-3d-3",
+    "sec-modelos",
+    "modelos-ruta",
+    "modelos-1-datos",
+    "modelos-2-reanalisis",
+    "modelos-3-atlas",
+    "modelos-4-medido-simulado",
+    "modelos-5-tractos",
+    "modelos-6-conectividad",
+    "modelos-7-red",
     "visores",
     "sec-interpretacion",
     "mensajes",
     "limitaciones",
     "no-concluir",
+    "proyecciones",
+    "experimento-ideal",
     "reproducibilidad",
     "bibliografia"
   ],
@@ -176,6 +184,10 @@
   ],
   "source_files": [
     {
+      "path": "data/reference_atlases/Zhuang_2023/metadata/Zhuang-ABCA-2/20241115/gene.csv",
+      "sha256": "c95087a41d8fe080587126da6ed30e878ab3df80f3a50bd100aed2893438387d"
+    },
+    {
       "path": "metadata/analysis_environment.json",
       "sha256": "b025341387a2520a1e667bc7a2d9add6e03f9f76e4d2ba2ee5dac6e1d61278c8"
     },
@@ -184,44 +196,8 @@
       "sha256": "895af86caf12d221cd2cbd2c6300b5c46020006db993ecfef0c9c207b4a6481a"
     },
     {
-      "path": "reports/informe_resultados_2026-12/figures/3d_01_hipotalamo_Tll1_tractos.png",
-      "sha256": "77178219c711d455c3e8e1a8290496b84a805632e864b5875f7a79afc885ecfc"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_02_hipotalamo_Tll1_cerebro_completo.png",
-      "sha256": "d32d816dd0e9e518dd6c41c676a344cac891b0cc68651d6990dc65e0fb139018"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_03_corteza_Fosb_tractos.png",
-      "sha256": "7c5b2c3aa5b13a07ebf6395f297571556f5dbfef36ab68a028585d80ecd0dd20"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_04_corteza_Fosb_conectividad_cerebro.png",
-      "sha256": "bf8fb0f8166ac4024f7833ddca2afbae945fff4d0effad73479950e876225d0f"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
-      "sha256": "f550806c73df01c3de5352f400ee26fdfca848eb2e6d0ea2946cd067713e58d1"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_06_bulbo_10mgkg_Gfap_LOT.png",
-      "sha256": "0a14f6503aad0272821aff93a0cf0a73dcadf1fc607a4e9cb8db449acf726674"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_07_red_ACA_up.png",
-      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_08_red_HIP_M3E4_down.png",
-      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
-      "sha256": "ccd9d6cbaa3e9bed916b8fc3b27732a883b1a543bd7528c6592321937e453fe0"
-    },
-    {
-      "path": "reports/informe_resultados_2026-12/figures/captures_3d.json",
-      "sha256": "7a3b630db88320a03ff6169be75315d181fe693e6c1f7eada534fbd9a48e403b"
+      "path": "metadata/download_receipts.csv",
+      "sha256": "af8e5ef7c19f354091511d042fa1654e17e7ee5088d0db745e5b6cbe0df88f76"
     },
     {
       "path": "results/advanced_omics/summary.json",
@@ -238,6 +214,46 @@
     {
       "path": "results/enrichment/summary_counts.tsv",
       "sha256": "0f1e5f0ec91d1c6c9a1bd5fa0631c20c843d90504f1a72d146d67b33d6001c70"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_01_hipotalamo_Tll1_tractos.png",
+      "sha256": "e75edd7b7aa350068631c88366ae2462f29145cc54728576b0a7f6b434d13d14"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_02_hipotalamo_Tll1_cerebro_completo.png",
+      "sha256": "28e48eb3290d1757bad5c9488c0587f632b26579ad06bfdccc2415c7a8428f2a"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_03_corteza_Fosb_tractos.png",
+      "sha256": "d90b4011ade9584bca3a4adcb57d661415966052045e660744008451606be03e"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_04_corteza_Fosb_conectividad_cerebro.png",
+      "sha256": "377f8c64143074e0dce83790327211d39eb77eb5a60b116a17b30b798501eb48"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
+      "sha256": "284719eb334b2bc4b1b1ddad45e6d7a40dbf7b928274ef218f7477a9e1a7b9dc"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_06_bulbo_10mgkg_Gfap_LOT.png",
+      "sha256": "f4223283f8a713479b9d51f692ad28b52a736c8c3218dbd778d506c5e5cc38ba"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_07_red_ACA_up.png",
+      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_08_red_HIP_M3E4_down.png",
+      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
+      "sha256": "91859786ad7612d23d397051a1b09a3c5e50140b83c978a8fe4764080f8cc340"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/captures_3d.json",
+      "sha256": "2164a17534ac318f2a0f763aa0ca733e33b12724e302c49d7f80a67df43ca76c"
     },
     {
       "path": "results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv",
@@ -345,5 +361,5 @@
     }
   ],
   "scientific_models_refitted": false,
-  "base_commit": "acf96f1"
+  "base_commit": "b3db512"
 }

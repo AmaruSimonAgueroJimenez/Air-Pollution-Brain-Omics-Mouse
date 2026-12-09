@@ -1,0 +1,336 @@
+{
+  "created": "2026-12-09T14:30:11-0300",
+  "browser": "Chrome/158.0.8127.109",
+  "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "viewport": [
+    1680,
+    1250
+  ],
+  "device_scale_factor": 2,
+  "method": "headless Chrome + DevTools protocol; local http.server over docs/",
+  "hide_zero_cells": true,
+  "captures": [
+    {
+      "name": "3d_01_hipotalamo_Tll1_tractos",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_01_hipotalamo_Tll1_tractos.png",
+      "page": "docs/assets/viewer/index-es.html",
+      "requested": {
+        "gene": "Tll1"
+      },
+      "state": {
+        "focus": "hypothalamus",
+        "tracts": "region",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 37811,
+        "positive": 667,
+        "zero": 37144,
+        "shown": 667,
+        "hidden": 37144
+      },
+      "nature": "medido (referencia) + simulado (escenario) + anatómico (tractos CCF)",
+      "applied": {
+        "gene_panel": "Tll1 | FDR primaria regional < 0.05 · sensible a animales individuales | -1.224 log₂FC | FDR de Wald regional: 3.50e-3 | 0.428× | IC del 95% de la MLE grupal: [-1.875, -0.812] log₂FC | 37,811",
+        "tract_legend": "Fórnix (columna y fórnix dorsal)Comisura anteriorCápsula internaPedúnculo cerebralHaz prosencefálico medialEstría terminalTracto mamilotalámicoQuiasma y tracto óptico"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 398124,
+      "sha256": "e75edd7b7aa350068631c88366ae2462f29145cc54728576b0a7f6b434d13d14",
+      "page_errors": []
+    },
+    {
+      "name": "3d_02_hipotalamo_Tll1_cerebro_completo",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_02_hipotalamo_Tll1_cerebro_completo.png",
+      "page": "docs/assets/viewer/index-es.html",
+      "requested": {
+        "gene": "Tll1"
+      },
+      "state": {
+        "focus": "brain",
+        "tracts": "region",
+        "streamlines": "region",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 37811,
+        "positive": 667,
+        "zero": 37144,
+        "shown": 667,
+        "hidden": 37144
+      },
+      "nature": "medido + simulado + tractos CCF + trayectorias Allen (ratones no expuestos)",
+      "applied": {
+        "gene_panel": "Tll1 | FDR primaria regional < 0.05 · sensible a animales individuales | -1.224 log₂FC | FDR de Wald regional: 3.50e-3 | 0.428× | IC del 95% de la MLE grupal: [-1.875, -0.812] log₂FC | 37,811",
+        "tract_legend": "Fórnix (columna y fórnix dorsal)Comisura anteriorCápsula internaPedúnculo cerebralHaz prosencefálico medialEstría terminalTracto mamilotalámicoQuiasma y tracto ópticoAllen 158258062 · VMHAllen 114046440 · LHAAllen 158738180 · MPOAllen 181057754 · AHNAllen 175374275 · PHAllen 158314987 · MMAllen 175018829 · ZI"
+      },
+      "css_px": [
+        1556,
+        619
+      ],
+      "device_scale_factor": 2,
+      "bytes": 399235,
+      "sha256": "28e48eb3290d1757bad5c9488c0587f632b26579ad06bfdccc2415c7a8428f2a",
+      "page_errors": []
+    },
+    {
+      "name": "3d_03_corteza_Fosb_tractos",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_03_corteza_Fosb_tractos.png",
+      "page": "docs/assets/viewer-cortex/index-es.html",
+      "requested": {
+        "gene": "Fosb"
+      },
+      "state": {
+        "focus": "hypothalamus",
+        "tracts": "region",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 14582,
+        "positive": 1418,
+        "zero": 13164,
+        "shown": 1418,
+        "hidden": 13164
+      },
+      "nature": "medido + simulado + tractos CCF",
+      "applied": {
+        "gene_panel": "Fosb | FDR primaria de corteza < 0.05 | 0.997 log₂FC | FDR de Wald regional: 2.27e-19 | 1.996× | IC del 95% de la MLE grupal: [0.816, 1.221] log₂FC | 14,582",
+        "tract_legend": "Cuerpo callosoHaz del cínguloComisura anterior"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 315734,
+      "sha256": "d90b4011ade9584bca3a4adcb57d661415966052045e660744008451606be03e",
+      "page_errors": []
+    },
+    {
+      "name": "3d_04_corteza_Fosb_conectividad_cerebro",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_04_corteza_Fosb_conectividad_cerebro.png",
+      "page": "docs/assets/viewer-cortex/index-es.html",
+      "requested": {
+        "gene": "Fosb"
+      },
+      "state": {
+        "focus": "brain",
+        "tracts": "region",
+        "streamlines": "region",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 14582,
+        "positive": 1418,
+        "zero": 13164,
+        "shown": 1418,
+        "hidden": 13164
+      },
+      "nature": "medido + simulado + tractos CCF + conectividad Allen",
+      "applied": {
+        "gene_panel": "Fosb | FDR primaria de corteza < 0.05 | 0.997 log₂FC | FDR de Wald regional: 2.27e-19 | 1.996× | IC del 95% de la MLE grupal: [0.816, 1.221] log₂FC | 14,582",
+        "tract_legend": "Cuerpo callosoHaz del cínguloComisura anteriorAllen 146593590 · ACAdAllen 112514202 · ACAvAllen 112458114 · ACAdAllen 139426984 · ACAdAllen 139520203 · ACAv"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 360020,
+      "sha256": "377f8c64143074e0dce83790327211d39eb77eb5a60b116a17b30b798501eb48",
+      "page_errors": []
+    },
+    {
+      "name": "3d_05_hipocampo_O3_M3E4_Epha6_fimbria",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
+      "page": "docs/assets/viewer-hippocampus/index-es.html",
+      "requested": {
+        "gene": "Epha6",
+        "contrast": "M3_E4"
+      },
+      "state": {
+        "focus": "hypothalamus",
+        "tracts": "region",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 53028,
+        "positive": 21767,
+        "zero": 31261,
+        "shown": 21767,
+        "hidden": 31261
+      },
+      "nature": "medido + simulado + tractos CCF (fimbria/fórnix)",
+      "applied": {
+        "contrast": {
+          "value": "M3_E4",
+          "label": "Edad inicial 3 meses · APOE4 · 6 hallazgos FDR medidos"
+        },
+        "gene_panel": "Epha6 | FDR primaria regional < 0.05 · sensible a animales individuales | -1.3 log₂FC | FDR de Wald regional: 9.82e-3 | 0.406× | IC del 95% de la MLE grupal: [-2.117, -0.818] log₂FC | 53,028",
+        "tract_legend": "Cuerpo callosoHaz del cínguloFórnix (columna y fórnix dorsal)Fimbria y álveoComisuras hipocampalesEstría terminal"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 616067,
+      "sha256": "284719eb334b2bc4b1b1ddad45e6d7a40dbf7b928274ef218f7477a9e1a7b9dc",
+      "page_errors": []
+    },
+    {
+      "name": "3d_06_bulbo_10mgkg_Gfap_LOT",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_06_bulbo_10mgkg_Gfap_LOT.png",
+      "page": "docs/assets/viewer-olfactory/index-es.html",
+      "requested": {
+        "gene": "Gfap",
+        "contrast": "10"
+      },
+      "state": {
+        "focus": "hypothalamus",
+        "tracts": "region",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 78187,
+        "positive": 29359,
+        "zero": 48828,
+        "shown": 29359,
+        "hidden": 48828
+      },
+      "nature": "medido + simulado + tractos CCF (tracto olfatorio lateral)",
+      "applied": {
+        "contrast": {
+          "value": "PM10_vs_Ctrl_batch2",
+          "label": "PM2.5 10 mg/kg vs control · lote 2nd · 22 hallazgos FDR medidos"
+        },
+        "gene_panel": "Gfap | FDR primaria regional < 0.05 · sensible a animales individuales | 1.302 log₂FC | FDR de Wald regional: 2.50e-10 | 2.466× | IC del 95% de la MLE grupal: [0.996, 1.709] log₂FC | 78,187",
+        "tract_legend": "Comisura anteriorTracto olfatorio lateralCapa del nervio olfatorio"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 587172,
+      "sha256": "f4223283f8a713479b9d51f692ad28b52a736c8c3218dbd778d506c5e5cc38ba",
+      "page_errors": []
+    },
+    {
+      "name": "3d_07_red_ACA_up",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_07_red_ACA_up.png",
+      "page": "docs/assets/viewer-network/index-es.html",
+      "requested": {
+        "netset": "ACA_PM|up"
+      },
+      "state": {
+        "topn": "10",
+        "hemisphere": "both",
+        "tracts": "used",
+        "hide-zero": true
+      },
+      "cells": null,
+      "nature": "inferido (conectividad Allen × expresión basal del atlas)",
+      "applied": {
+        "set": {
+          "value": "ACA_PM|up",
+          "label": "ACA · PM vs PBS (primario) · suben en expuestos"
+        },
+        "tract_legend": ""
+      },
+      "css_px": [
+        1106,
+        698
+      ],
+      "device_scale_factor": 2,
+      "bytes": 323256,
+      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600",
+      "page_errors": []
+    },
+    {
+      "name": "3d_08_red_HIP_M3E4_down",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_08_red_HIP_M3E4_down.png",
+      "page": "docs/assets/viewer-network/index-es.html",
+      "requested": {
+        "netset": "HIP_M3_E4|down"
+      },
+      "state": {
+        "topn": "10",
+        "hemisphere": "both",
+        "tracts": "used",
+        "hide-zero": true
+      },
+      "cells": null,
+      "nature": "inferido (conectividad Allen × expresión basal del atlas)",
+      "applied": {
+        "set": {
+          "value": "HIP_M3_E4|down",
+          "label": "HIP · O₃ 3 meses APOE4 · bajan en expuestos"
+        },
+        "tract_legend": ""
+      },
+      "css_px": [
+        1106,
+        698
+      ],
+      "device_scale_factor": 2,
+      "bytes": 306539,
+      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377",
+      "page_errors": []
+    },
+    {
+      "name": "3d_09_bulbo_10mgkg_Gfap_cerebro",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
+      "page": "docs/assets/viewer-olfactory/index-es.html",
+      "requested": {
+        "gene": "Gfap",
+        "contrast": "10"
+      },
+      "state": {
+        "focus": "brain",
+        "tracts": "region",
+        "streamlines": "region",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 78187,
+        "positive": 29359,
+        "zero": 48828,
+        "shown": 29359,
+        "hidden": 48828
+      },
+      "nature": "medido + simulado + tractos CCF + conectividad Allen (1 experimento MOB)",
+      "applied": {
+        "contrast": {
+          "value": "PM10_vs_Ctrl_batch2",
+          "label": "PM2.5 10 mg/kg vs control · lote 2nd · 22 hallazgos FDR medidos"
+        },
+        "gene_panel": "Gfap | FDR primaria regional < 0.05 · sensible a animales individuales | 1.302 log₂FC | FDR de Wald regional: 2.50e-10 | 2.466× | IC del 95% de la MLE grupal: [0.996, 1.709] log₂FC | 78,187",
+        "tract_legend": "Comisura anteriorTracto olfatorio lateralCapa del nervio olfatorioAllen 100141222 · MOB"
+      },
+      "css_px": [
+        1556,
+        594
+      ],
+      "device_scale_factor": 2,
+      "bytes": 313322,
+      "sha256": "91859786ad7612d23d397051a1b09a3c5e50140b83c978a8fe4764080f8cc340",
+      "page_errors": []
+    }
+  ]
+}
