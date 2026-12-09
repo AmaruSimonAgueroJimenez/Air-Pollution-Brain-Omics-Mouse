@@ -97,7 +97,7 @@ def load_gse292770():
 DATASETS = {
     "GSE186404": {
         "loader": load_gse186404, "out": "results/olfactory_bulb", "tissue": "olfactory bulb",
-        "id_type": "Ensembl gene ID", "pollutant": "PM2.5 (intratracheal suspension, every 3 days for 28 days)",
+        "id_type": "Ensembl gene ID", "pollutant": "PM2.5 3 or 10 mg/kg every 3 days for 28 days (administration route not stated in GEO)",
         "contrasts": [
             {"key": "PM3_vs_Ctrl_batch1", "label": "PM2.5 3 mg/kg vs control (batch 1st)",
              "control": ["Ctrl-1st-1", "Ctrl-1st-2", "Ctrl-1st-3", "Ctrl-1st-4"],

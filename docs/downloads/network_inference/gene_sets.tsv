@@ -1,0 +1,17 @@
+contrast	direction	FDR05_genes	in_MERFISH_panel	match_method	panel_genes	scored
+ACA_PM	up	658	51	Ensembl gene ID	Fosb;Egr3;S1pr1;Fosl2;Pcdh8;Iqgap2;Zfp831;Zbtb16;Chrm2;Per2;Crhr1;Fam20a;Neurod6;Rasd1;Egr2;St6galnac5;Nr4a3;Hrh1;Dbx2;Ankrd63;Tnfaip8l3;Cckbr;Vgf;Gsto1;Kcng1;Fyb;Pcsk6;Arhgef26;Cbln4;St3gal1;Blnk;Ptgs2;Mfge8;Nefh;Oprd1;Kit;Grp;Ermn;Inhba;Gprc5b;Gsta4;Grik3;Ptprc;Trabd2b;Col27a1;Npas3;Pkp2;Hcrtr2;Tmem200a;Padi2;Ngb	True
+ACA_PM	down	509	25	Ensembl gene ID	C730002L08Rik;Col19a1;Usp43;Rorb;Car4;Fbn1;Pcdh20;Abi3bp;Pou6f2;Col11a1;Mkx;Lmcd1;Nwd2;Ccdc3;Tox;Robo3;Creb5;Cdh9;Plch1;Tmem114;Samd3;Vgll3;Alk;Adam33;Lama4	True
+HY_PM	up	2	0	gene symbol (table has no Ensembl IDs)		False
+HY_PM	down	9	1	gene symbol (table has no Ensembl IDs)	Tll1	False
+HIP_M3_E3	up	0	0	unversioned Ensembl gene ID		False
+HIP_M3_E3	down	0	0	unversioned Ensembl gene ID		False
+HIP_M3_E4	up	86	2	unversioned Ensembl gene ID	Ntsr2;Id2	False
+HIP_M3_E4	down	313	4	unversioned Ensembl gene ID	Epha6;Ar;Fbn2;D7Ertd443e	True
+HIP_M17_E3	up	2	0	unversioned Ensembl gene ID		False
+HIP_M17_E3	down	0	0	unversioned Ensembl gene ID		False
+HIP_M17_E4	up	0	0	unversioned Ensembl gene ID		False
+HIP_M17_E4	down	3	1	unversioned Ensembl gene ID	Mme	False
+MOB_PM3	up	25	1	Ensembl gene ID	Aqp1	False
+MOB_PM3	down	17	2	Ensembl gene ID	Npas4;Ccnd2	False
+MOB_PM10	up	112	14	Ensembl gene ID	Gfap;A2m;Hrh3;Cxcl5;Lcp1;Lpl;Sla;Nov;Ctss;Ptprc;Ctsc;Cp;Crym;Serpina3n	True
+MOB_PM10	down	31	8	Ensembl gene ID	Npas4;Egr2;Lmo2;Kcnh8;Lama3;Wisp1;Crhr1;Fosb	True

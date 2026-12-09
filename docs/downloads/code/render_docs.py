@@ -126,6 +126,8 @@ def prepare_assets():
         "assets/viewer/annotations.js", "assets/viewer-cortex/index.html", "assets/viewer-cortex/index-es.html", "assets/viewer-cortex/viewer.css",
         "assets/viewer-hippocampus/index.html", "assets/viewer-hippocampus/index-es.html",
         "assets/viewer-olfactory/index.html", "assets/viewer-olfactory/index-es.html",
+        "assets/viewer-network/index.html", "assets/viewer-network/index-es.html",
+        "assets/viewer-network/network.js", "assets/viewer-network/network.css",
         "assets/spatial-explorer/index.html", "assets/spatial-explorer/index-es.html",
         "assets/spatial-explorer/explorer.js", "assets/spatial-explorer/explorer.css",
         "assets/defense-slides/defense.css", "assets/defense-slides/defense.js",

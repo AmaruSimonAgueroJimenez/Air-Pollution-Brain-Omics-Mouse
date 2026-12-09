@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>INFERRED networks · Allen connectivity × altered genes</title>
+  <link rel="stylesheet" href="../viewer/viewer.css">
+  <link rel="stylesheet" href="network.css">
+  <script defer src="../viewer/plotly.min.js"></script>
+  <script defer src="network-data.js"></script>
+  <script defer src="../viewer/tracts.js"></script>
+  <script defer src="../viewer/streamlines.js"></script>
+  <script defer src="network.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead"><div><p class="eyebrow">MOUSE BRAIN · NETWORK INFERENCE</p><h1>Which connected regions and tracts could be involved?</h1><p class="subtitle">Allen wild-type connectivity from each source region, weighted by how strongly each destination expresses the genes altered in that source.</p></div><a class="text-link" href="../../network_inference.html" target="_top">Methods &amp; interpretation ↗</a></header>
+  <nav class="region-nav" aria-label="Brain region"><a data-atlas-region="HY" href="../viewer/index.html" target="_top">Hypothalamus · HY</a><a data-atlas-region="ACA" href="../viewer-cortex/index.html" target="_top">Anterior cingulate cortex · ACA</a><a data-atlas-region="HIP" href="../viewer-hippocampus/index.html" target="_top">Hippocampus · ozone · HIP</a><a data-atlas-region="MOB" href="../viewer-olfactory/index.html" target="_top">Olfactory bulb · PM2.5 · MOB</a><a data-atlas-region="NET" href="../viewer-network/index.html" target="_top" aria-current="page">Inferred networks · INFERRED</a><a href="../../gene_profiles.html" target="_top">All prioritized genes &amp; functions ↗</a></nav>
+  <p class="small-note"><a href="index-es.html" lang="es">Español</a></p>
+  <div class="inferred-banner" role="note"><strong>INFERRED</strong><span>This is an inference, not a measurement. Connectivity comes from unexposed wild-type Allen mice and expression from an unexposed MERFISH atlas. No exposed animal was traced or imaged; colours do not show damage, transport of particles or causal effects.</span></div>
+  <section class="controls net-controls" aria-label="Viewer controls">
+    <div class="field"><label for="set">Source contrast · gene direction</label><select id="set"></select></div>
+    <div class="field"><label for="topn">Destinations shown</label><select id="topn"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="15">Top 15</option></select></div>
+    <div class="field"><label for="hemisphere">Hemisphere</label><select id="hemisphere"><option value="both" selected>Both (right = ipsilateral)</option><option value="ipsi">Ipsilateral only</option><option value="contra">Contralateral only</option></select></div>
+    <div class="field"><label for="tracts">CCF fiber tracts</label><select id="tracts"><option value="used" selected>Coloured by use from this source</option><option value="all">All selected tracts</option><option value="none">Hide</option></select></div>
+  </section>
+  <div class="toggles"><label><input id="streamlines" type="checkbox" checked> Allen streamlines from this source (illustrative subset)</label><span id="loading" role="status" aria-live="polite"></span></div>
+  <section class="metrics" aria-label="Selected contrast"><div><span>SOURCE CONTRAST</span><strong id="metric-set" class="metric-small">—</strong><small>FDR&lt;0.05 genes, one study and contrast; never pooled</small></div><div><span>PANEL / FDR GENES</span><strong id="metric-genes">—</strong><small id="metric-genes-note">—</small></div><div><span>ALLEN EXPERIMENTS</span><strong id="metric-exp">—</strong><small id="metric-exp-note">—</small></div><div><span>NETWORK SCORE · INFERRED</span><strong id="metric-net">—</strong><small id="metric-net-note">—</small></div></section>
+  <section class="plots one" aria-label="Three-dimensional network view"><article><h2>Destination regions and tracts <span class="sim-label">INFERRED</span></h2><div id="scene" class="scene tall" aria-label="Brain with source region, destination regions coloured by combined score and fiber tracts coloured by use"></div></article></section>
+  <p id="scale-note" class="small-note"></p>
+  <div class="legend-row"><span class="legend-item"><i style="background:linear-gradient(90deg,#2166ac,#f7f7f7,#b2182b)"></i>Destination: combined score (− lower, + higher than brain-average expression of the set)</span><span class="legend-item"><i style="background:linear-gradient(90deg,#fde0c5,#8c2d04)"></i>Tract: fraction of Allen streamline vertices from the source</span><span class="legend-item"><i style="background:#c0392b"></i>Source region (ACA red, HY blue, HIP purple, MOB green)</span></div>
+  <p id="skipped" class="stability"></p>
+  <section class="net-tables"><div><h2>Top destinations</h2><div id="targets-table" class="table-scroll"></div><p class="small-note">weight = share of the source's mean normalized projection volume (Allen) in the destination, per hemisphere; V = mean whole-brain z of log₂(1+count) of the panel genes of the set in the destination (Zhuang ABCA-2); p = permutation against 10,000 expression-matched random panel sets of equal size; q = BH across destinations; combined = weight × V.</p></div><div><h2>Fiber tracts traversed</h2><div id="tracts-table" class="table-scroll"></div><p class="small-note">Mean fraction of all streamline vertices of the wild-type experiments that fall inside each CCF fiber-tract label (annotation 25 µm).</p><h3>Experiments used</h3><p id="experiments" class="small-note"></p></div></section>
+  <details open><summary>Limitations</summary><ul><li>Atlas without exposure: both the connectivity mice and the MERFISH donor were unexposed; V describes baseline expression only.</li><li>Average connectivity: experiments differ in injection site and volume; the olfactory bulb has a single wild-type experiment.</li><li>No causality: a high score does not show that the destination changes, that particles or signals travel along the projection, or that the tract is damaged.</li><li>Genes absent from the 1,122-gene MERFISH panel are not imputed; contrasts with fewer than three panel genes are not scored.</li><li>Studies differ in design, dose, sex and sample size; magnitudes are not comparable across sources.</li></ul></details>
+  <footer><span>Local assets · Allen Mouse Brain Connectivity Atlas (Oh et al. 2014) · Zhuang ABCA-2 MERFISH</span></footer>
+  <noscript>This viewer requires JavaScript. Tables are in results/network_inference.</noscript>
+</main>
+</body>
+</html>

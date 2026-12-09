@@ -1,0 +1,106 @@
+---
+title: "Redes y tractos inferidos · INFERIDO"
+subtitle: "¿Qué regiones conectadas y tractos de sustancia blanca podrían llevar la señal transcripcional de cada región expuesta? Conectividad Allen × expresión basal de los genes alterados"
+page-layout: full
+toc: false
+---
+
+```{python}
+import json
+import pandas as pd
+from IPython.display import Markdown, display
+from _report_utils import ROOT, metric_cards, figure, read_table, show_table
+r = json.loads((ROOT / "results/network_inference/resumen.json").read_text())
+net = read_table("network_inference", "network_scores.tsv")
+sets = read_table("network_inference", "gene_sets.tsv")
+scored = net.loc[net.scored]
+metric_cards([
+    ("Experimentos Allen silvestres", f"{sum(len(v) for v in r['experiments_per_source'].values())}",
+     " · ".join(f"{k} {len(v)}" for k, v in r["experiments_per_source"].items())),
+    ("Conjuntos puntuados", f"{len(scored)} de {len(net)}", "contraste × dirección con ≥3 genes FDR<0,05 en el panel"),
+    ("Estructuras destino", f"{r['reference']['structures_scored']}", "estructuras resumen CCF con ≥50 células ABCA-2"),
+    ("Permutaciones por conjunto", f"{r['permutation']['n']:,}".replace(",", "."), "conjuntos aleatorios del panel con expresión similar"),
+])
+```
+
+::: {.model-note}
+**INFERIDO — no es una medición.** Ningún animal expuesto fue trazado, visualizado ni secuenciado en las regiones destino. La conectividad proviene de ratones silvestres sin exposición (Allen Mouse Brain Connectivity Atlas) y la expresión de un atlas MERFISH sin exposición (Zhuang ABCA-2). Un puntaje alto significa: *esta región recibe una fracción grande de las proyecciones de la fuente y, en condición basal, expresa sobre el promedio cerebral los genes que cambiaron en la fuente.* No demuestra que el destino cambie, que partículas o señales viajen por la proyección ni que algún tracto esté dañado.
+:::
+
+<iframe id="atlas-frame" class="viewer-frame" src="../assets/viewer-network/index-es.html" title="Visor de redes inferidas: regiones destino y tractos de fibras" loading="lazy"></iframe>
+
+<script>
+window.addEventListener("message", function(event) {
+  const frame = document.getElementById("atlas-frame");
+  if (frame && event.source === frame.contentWindow && (event.origin === window.location.origin || event.origin === "null") && event.data && event.data.type === "omics-atlas-height") {
+    frame.style.height = Math.min(9000, Math.max(1500, Number(event.data.height) + 30)) + "px";
+  }
+});
+</script>
+
+[Abrir el visor de redes en una pestaña](../assets/viewer-network/index-es.html){.btn .btn-outline-primary target="_blank"}
+
+## Método
+
+1. **Conjuntos génicos.** Para cada contraste bulk por separado (ACA GSE297423 PM vs PBS; HY GSE145840 PM2.5 vs AF; cada estrato de ozono hipocampal de E-MTAB-14917; cada dosis del bulbo olfatorio de GSE186404) los genes con FDR BH < 0,05 se separan en los que suben y los que bajan. Solo se usan genes del panel MERFISH de 1.122 genes; los conjuntos con menos de tres genes del panel no se puntúan.
+2. **Conectividad.** Se obtuvieron de api.brain-map.org los experimentos Allen de ratón silvestre (sin línea Cre) con inyección primaria en la región fuente. Para cada experimento, el `normalized_projection_volume` de cada estructura resumen del CCF se separa en hemisferio ipsilateral y contralateral; el promedio entre experimentos se reescala para que los pesos de una fuente sumen 1.
+3. **Tractos recorridos.** Todos los vértices de las trayectorias Allen de los mismos experimentos se asignan a la anotación CCF de 25 µm; la fracción dentro de cada etiqueta de tracto de fibras se promedia entre experimentos.
+4. **Vulnerabilidad.** Para cada estructura destino, `V = media sobre los genes del conjunto de (media de log₂(1+conteo) en la estructura − media del cerebro completo) / DE del cerebro completo`, con todas las células ABCA-2 registradas. Su p empírico usa 10.000 conjuntos aleatorios del panel del mismo tamaño y la misma composición en diez deciles de expresión cerebral; los q son BH entre destinos.
+5. **Puntaje combinado.** `combinado(fuente → destino) = peso × V`, por hemisferio y total. El puntaje de red `Σ peso × V` tiene su propio p de permutación.
+
+## Conjuntos génicos por contraste
+
+```{python}
+show_table(sets.drop(columns=["panel_genes"]).rename(columns={"contrast": "contraste", "FDR05_genes": "genes FDR<0,05", "in_MERFISH_panel": "en panel MERFISH", "match_method": "método de emparejamiento", "scored": "puntuado"}), n=30)
+```
+
+## Puntajes de red
+
+```{python}
+view = net[["contrast", "direction", "n_set_genes", "scored", "weighted_vulnerability", "perm_p", "n_targets"]].copy()
+show_table(view.rename(columns={"contrast": "contraste", "n_set_genes": "genes del conjunto", "scored": "puntuado", "weighted_vulnerability": "Σ peso × V", "perm_p": "pvalue", "n_targets": "destinos"}), n=30)
+```
+
+```{python}
+figure("network_inference", "network_heatmap_es", "INFERIDO. Puntaje combinado (peso de proyección × vulnerabilidad del conjunto génico) de los 30 destinos con mayor puntaje absoluto entre los conjuntos puntuados. Puntos: p de permutación de la vulnerabilidad < 0,05. Las filas son contrastes y direcciones separados; las magnitudes no son comparables entre estudios.")
+figure("network_inference", "network_tracts_es", "INFERIDO. Tractos de fibras CCF más recorridos por trayectorias Allen de ratón silvestre desde cada región fuente (fracción media de vértices; n = experimentos con trayectorias). No es tractografía de animales expuestos.")
+```
+
+## Principales destinos por contraste
+
+```{python}
+edges = read_table("network_inference", "edges.tsv")
+for (c, d), sub in edges.groupby(["contrast", "direction"], sort=False):
+    display(Markdown(f"**{c} · {'suben' if d == 'up' else 'bajan'}**"))
+    show_table(sub[["target", "weight_ipsi", "weight_contra", "vulnerability_z", "perm_p", "perm_q_BH", "combined_total"]]
+               .rename(columns={"target": "destino", "weight_ipsi": "peso ipsi", "weight_contra": "peso contra", "vulnerability_z": "V (z)", "perm_p": "pvalue", "perm_q_BH": "q BH", "combined_total": "combinado"}), n=10)
+```
+
+## Sensibilidad al donante
+
+```{python}
+sens = read_table("network_inference", "donor_sensitivity.tsv")
+show_table(sens.rename(columns={"donor": "donante", "contrast": "contraste", "targets_compared": "destinos comparados", "spearman_vulnerability_vs_ABCA2": "Spearman V vs ABCA-2", "top15_combined_overlap": "coincidencias top 15"}), n=60)
+```
+
+El mismo puntaje de vulnerabilidad se recalculó en los otros donantes Zhuang (ABCA-1, -3, -4). La correlación de Spearman entre destinos y la coincidencia de los 15 principales destinos combinados indican si el orden depende de un solo donante.
+
+## Limitaciones
+
+- Atlas sin exposición: los ratones Allen y el donante MERFISH no fueron expuestos; V describe solo expresión basal.
+- Conectividad promedio entre experimentos silvestres con sitios y volúmenes de inyección variables; el bulbo olfatorio tiene un único experimento silvestre.
+- El peso de proyección no implica transporte de partículas, productos del ozono ni señales moleculares.
+- Sin causalidad: no se demuestra que los genes alterados en la fuente cambien en los destinos.
+- Solo se puntúan genes FDR<0,05 presentes en el panel MERFISH de 1.122 genes; los genes ausentes no se imputan.
+- Las fracciones de vértices describen trayectorias Allen en el CCF promedio, no tractografía de animales expuestos.
+- Contrastes y estudios nunca se agrupan; diseños, dosis y tamaños muestrales distintos impiden comparar magnitudes entre fuentes.
+
+[Aristas](../downloads/network_inference/edges.tsv) ·
+[Destinos](../downloads/network_inference/destinations.tsv) ·
+[Tractos](../downloads/network_inference/tracts_by_source.tsv) ·
+[Experimentos Allen](../downloads/network_inference/allen_experiments.tsv) ·
+[Conectividad por destino](../downloads/network_inference/connectivity_by_target.tsv) ·
+[Permutaciones](../downloads/network_inference/permutations.json) ·
+[Resumen](../downloads/network_inference/resumen.json) ·
+[Validación](../downloads/network_inference/validation.json) ·
+[Código](../downloads/code/analyze_network_inference.py)

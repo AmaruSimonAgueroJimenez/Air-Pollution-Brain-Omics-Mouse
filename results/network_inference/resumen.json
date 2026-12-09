@@ -1,0 +1,1516 @@
+{
+  "created_at": "2026-12-09T01:44:00.800595+00:00",
+  "nature": "INFERRED / INFERIDO: connectivity of unexposed wild-type mice x baseline expression in an unexposed atlas; not a measurement of exposure effects, not causal",
+  "formula": "combined(s->t) = w(s,t) * V(t); w(s,t) = mean_e NPV_e(t) / sum_t' mean_e NPV_e(t') over CCF summary structures and both hemispheres (ipsi/contra kept separately, total = ipsi + contra); V(t) = mean_{g in set} [mean_cells_in_t log2(1+count_g) - mean_brain] / sd_brain",
+  "permutation": {
+    "n": 10000,
+    "seed": 20261208,
+    "null": "random panel gene sets of equal size matched on whole-brain mean expression decile",
+    "p": "(1 + #null >= observed) / (N + 1), one-sided (higher vulnerability)",
+    "multiple_testing": "BH across destinations within each contrast x direction"
+  },
+  "connectivity_source": "Allen Mouse Brain Connectivity Atlas (Oh et al. 2014); api.brain-map.org ProjectionStructureUnionize, normalized_projection_volume; wild-type (no Cre line) experiments with primary injection in the source region",
+  "reference": {
+    "dataset": "Zhuang-ABCA-2",
+    "sex": "male",
+    "structures_scored": 266,
+    "structures_with_min_cells_any_category": 299,
+    "min_cells": 50
+  },
+  "experiments_per_source": {
+    "ACA": [
+      146593590,
+      112514202,
+      112458114,
+      139426984,
+      139520203
+    ],
+    "HIP": [
+      113935285,
+      114429338,
+      127649005,
+      112308468,
+      112745073,
+      114430043,
+      113166056,
+      272404772,
+      112745787,
+      116900714,
+      112672268,
+      100141214,
+      100147861,
+      100148143,
+      114008220,
+      120436274,
+      122641784,
+      112167395,
+      180523704,
+      114399224,
+      272970039,
+      120494729,
+      100148443
+    ],
+    "HY": [
+      158258062,
+      158314987,
+      181057754,
+      180674463,
+      175018829,
+      175106769,
+      126190743,
+      175374275,
+      113095845,
+      126710740,
+      158738180,
+      114046440,
+      158373181,
+      126116142,
+      175106053,
+      127909584,
+      146659588,
+      112228391,
+      159649643,
+      113313632,
+      127470271,
+      120280191,
+      113553300,
+      127710392,
+      146660293,
+      174788109,
+      113554719,
+      175263771,
+      119846838,
+      117302771,
+      112425523,
+      127649713,
+      112372418,
+      100141434,
+      158315810,
+      113369603,
+      114472860,
+      277615922,
+      157549402,
+      138059031,
+      146986331,
+      148197327,
+      114045733,
+      273055501
+    ],
+    "MOB": [
+      100141222
+    ]
+  },
+  "primary_injections_per_source": {
+    "ACA": {
+      "ACAd": 3,
+      "ACAv": 2
+    },
+    "HIP": {
+      "DG": 9,
+      "CA3": 8,
+      "CA1": 6
+    },
+    "HY": {
+      "LHA": 7,
+      "AHN": 6,
+      "PH": 5,
+      "MPO": 5,
+      "VMH": 4,
+      "MM": 4,
+      "ZI": 4,
+      "MPN": 3,
+      "PMv": 1,
+      "TU": 1,
+      "LPO": 1,
+      "AVPV": 1,
+      "STN": 1,
+      "SUM": 1
+    },
+    "MOB": {
+      "MOB": 1
+    }
+  },
+  "gene_sets": [
+    {
+      "contrast": "ACA_PM",
+      "direction": "up",
+      "FDR05_genes": 658,
+      "in_MERFISH_panel": 51,
+      "match_method": "Ensembl gene ID",
+      "scored": true
+    },
+    {
+      "contrast": "ACA_PM",
+      "direction": "down",
+      "FDR05_genes": 509,
+      "in_MERFISH_panel": 25,
+      "match_method": "Ensembl gene ID",
+      "scored": true
+    },
+    {
+      "contrast": "HY_PM",
+      "direction": "up",
+      "FDR05_genes": 2,
+      "in_MERFISH_panel": 0,
+      "match_method": "gene symbol (table has no Ensembl IDs)",
+      "scored": false
+    },
+    {
+      "contrast": "HY_PM",
+      "direction": "down",
+      "FDR05_genes": 9,
+      "in_MERFISH_panel": 1,
+      "match_method": "gene symbol (table has no Ensembl IDs)",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M3_E3",
+      "direction": "up",
+      "FDR05_genes": 0,
+      "in_MERFISH_panel": 0,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M3_E3",
+      "direction": "down",
+      "FDR05_genes": 0,
+      "in_MERFISH_panel": 0,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M3_E4",
+      "direction": "up",
+      "FDR05_genes": 86,
+      "in_MERFISH_panel": 2,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M3_E4",
+      "direction": "down",
+      "FDR05_genes": 313,
+      "in_MERFISH_panel": 4,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": true
+    },
+    {
+      "contrast": "HIP_M17_E3",
+      "direction": "up",
+      "FDR05_genes": 2,
+      "in_MERFISH_panel": 0,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M17_E3",
+      "direction": "down",
+      "FDR05_genes": 0,
+      "in_MERFISH_panel": 0,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M17_E4",
+      "direction": "up",
+      "FDR05_genes": 0,
+      "in_MERFISH_panel": 0,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "HIP_M17_E4",
+      "direction": "down",
+      "FDR05_genes": 3,
+      "in_MERFISH_panel": 1,
+      "match_method": "unversioned Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "MOB_PM3",
+      "direction": "up",
+      "FDR05_genes": 25,
+      "in_MERFISH_panel": 1,
+      "match_method": "Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "MOB_PM3",
+      "direction": "down",
+      "FDR05_genes": 17,
+      "in_MERFISH_panel": 2,
+      "match_method": "Ensembl gene ID",
+      "scored": false
+    },
+    {
+      "contrast": "MOB_PM10",
+      "direction": "up",
+      "FDR05_genes": 112,
+      "in_MERFISH_panel": 14,
+      "match_method": "Ensembl gene ID",
+      "scored": true
+    },
+    {
+      "contrast": "MOB_PM10",
+      "direction": "down",
+      "FDR05_genes": 31,
+      "in_MERFISH_panel": 8,
+      "match_method": "Ensembl gene ID",
+      "scored": true
+    }
+  ],
+  "network_scores": [
+    {
+      "contrast": "ACA_PM",
+      "source": "ACA",
+      "study": "GSE297423",
+      "direction": "up",
+      "n_set_genes": 51,
+      "scored": true,
+      "weighted_vulnerability": 0.04794824754313165,
+      "null_mean": 0.02960393810284197,
+      "null_sd": 0.011268648158910537,
+      "perm_p": 0.05549445055494451,
+      "n_targets": 266.0,
+      "weighted_vulnerability_outside_source": 0.014432806609956233,
+      "perm_p_outside_source": 0.39916008399160086,
+      "weight_share_within_source_region": 0.22378787978768622,
+      "reason": null
+    },
+    {
+      "contrast": "ACA_PM",
+      "source": "ACA",
+      "study": "GSE297423",
+      "direction": "down",
+      "n_set_genes": 25,
+      "scored": true,
+      "weighted_vulnerability": 0.035177571530355556,
+      "null_mean": 0.015841587421946447,
+      "null_sd": 0.01299475009441295,
+      "perm_p": 0.07189281071892811,
+      "n_targets": 266.0,
+      "weighted_vulnerability_outside_source": 0.007135059308640538,
+      "perm_p_outside_source": 0.40815918408159185,
+      "weight_share_within_source_region": 0.22378787978768622,
+      "reason": null
+    },
+    {
+      "contrast": "HY_PM",
+      "source": "HY",
+      "study": "GSE145840",
+      "direction": "up",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HY_PM",
+      "source": "HY",
+      "study": "GSE145840",
+      "direction": "down",
+      "n_set_genes": 1,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M3_E3",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "up",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M3_E3",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "down",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M3_E4",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "up",
+      "n_set_genes": 2,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M3_E4",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "down",
+      "n_set_genes": 4,
+      "scored": true,
+      "weighted_vulnerability": 0.14583484249869064,
+      "null_mean": 0.0200933966221878,
+      "null_sd": 0.09061879424768117,
+      "perm_p": 0.09099090090990901,
+      "n_targets": 266.0,
+      "weighted_vulnerability_outside_source": 0.017086321093335362,
+      "perm_p_outside_source": 0.2430756924307569,
+      "weight_share_within_source_region": 0.8108542672618557,
+      "reason": null
+    },
+    {
+      "contrast": "HIP_M17_E3",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "up",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M17_E3",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "down",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M17_E4",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "up",
+      "n_set_genes": 0,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "HIP_M17_E4",
+      "source": "HIP",
+      "study": "E-MTAB-14917",
+      "direction": "down",
+      "n_set_genes": 1,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "MOB_PM3",
+      "source": "MOB",
+      "study": "GSE186404",
+      "direction": "up",
+      "n_set_genes": 1,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "MOB_PM3",
+      "source": "MOB",
+      "study": "GSE186404",
+      "direction": "down",
+      "n_set_genes": 2,
+      "scored": false,
+      "weighted_vulnerability": null,
+      "null_mean": null,
+      "null_sd": null,
+      "perm_p": null,
+      "n_targets": null,
+      "weighted_vulnerability_outside_source": null,
+      "perm_p_outside_source": null,
+      "weight_share_within_source_region": null,
+      "reason": "fewer than 3 FDR<0.05 genes in the MERFISH panel"
+    },
+    {
+      "contrast": "MOB_PM10",
+      "source": "MOB",
+      "study": "GSE186404",
+      "direction": "up",
+      "n_set_genes": 14,
+      "scored": true,
+      "weighted_vulnerability": -0.08897248237067112,
+      "null_mean": 0.029785916572250857,
+      "null_sd": 0.06613423872231898,
+      "perm_p": 0.9864013598640136,
+      "n_targets": 266.0,
+      "weighted_vulnerability_outside_source": 0.005023119133190781,
+      "perm_p_outside_source": 0.26177382261773824,
+      "weight_share_within_source_region": 0.8331984562148271,
+      "reason": null
+    },
+    {
+      "contrast": "MOB_PM10",
+      "source": "MOB",
+      "study": "GSE186404",
+      "direction": "down",
+      "n_set_genes": 8,
+      "scored": true,
+      "weighted_vulnerability": 0.17291913100904682,
+      "null_mean": 0.027129052680157393,
+      "null_sd": 0.08249883138296353,
+      "perm_p": 0.058694130586941305,
+      "n_targets": 266.0,
+      "weighted_vulnerability_outside_source": 0.005445920902711463,
+      "perm_p_outside_source": 0.25717428257174285,
+      "weight_share_within_source_region": 0.8331984562148271,
+      "reason": null
+    }
+  ],
+  "top_destinations": {
+    "ACA_PM|down": [
+      {
+        "target": "ACAd",
+        "weight_total": 0.12803,
+        "vulnerability_z": 0.11137,
+        "perm_p": 0.0049,
+        "perm_q_BH": 0.04494,
+        "combined_total": 0.01426
+      },
+      {
+        "target": "ACAv",
+        "weight_total": 0.09576,
+        "vulnerability_z": 0.14394,
+        "perm_p": 0.0074,
+        "perm_q_BH": 0.06349,
+        "combined_total": 0.01378
+      },
+      {
+        "target": "MOs",
+        "weight_total": 0.05661,
+        "vulnerability_z": 0.15589,
+        "perm_p": 0.0001,
+        "perm_q_BH": 0.00332,
+        "combined_total": 0.00882
+      },
+      {
+        "target": "RSPd",
+        "weight_total": 0.04239,
+        "vulnerability_z": 0.06765,
+        "perm_p": 0.0073,
+        "perm_q_BH": 0.06349,
+        "combined_total": 0.00287
+      },
+      {
+        "target": "ORBvl",
+        "weight_total": 0.01743,
+        "vulnerability_z": 0.13732,
+        "perm_p": 0.0008,
+        "perm_q_BH": 0.0112,
+        "combined_total": 0.00239
+      },
+      {
+        "target": "VISp",
+        "weight_total": 0.01259,
+        "vulnerability_z": 0.16911,
+        "perm_p": 0.0005,
+        "perm_q_BH": 0.00887,
+        "combined_total": 0.00213
+      },
+      {
+        "target": "RSPagl",
+        "weight_total": 0.02233,
+        "vulnerability_z": 0.08997,
+        "perm_p": 0.0025,
+        "perm_q_BH": 0.02463,
+        "combined_total": 0.00201
+      },
+      {
+        "target": "ORBm",
+        "weight_total": 0.01379,
+        "vulnerability_z": 0.12918,
+        "perm_p": 0.0122,
+        "perm_q_BH": 0.09271,
+        "combined_total": 0.00178
+      },
+      {
+        "target": "PL",
+        "weight_total": 0.02562,
+        "vulnerability_z": 0.05909,
+        "perm_p": 0.0128,
+        "perm_q_BH": 0.09457,
+        "combined_total": 0.00151
+      },
+      {
+        "target": "VISpm",
+        "weight_total": 0.00754,
+        "vulnerability_z": 0.17833,
+        "perm_p": 0.0006,
+        "perm_q_BH": 0.00997,
+        "combined_total": 0.00135
+      },
+      {
+        "target": "VISa",
+        "weight_total": 0.00609,
+        "vulnerability_z": 0.18409,
+        "perm_p": 0.0003,
+        "perm_q_BH": 0.00614,
+        "combined_total": 0.00112
+      },
+      {
+        "target": "VISam",
+        "weight_total": 0.01322,
+        "vulnerability_z": 0.06989,
+        "perm_p": 0.0104,
+        "perm_q_BH": 0.08382,
+        "combined_total": 0.00092
+      },
+      {
+        "target": "RSPv",
+        "weight_total": 0.02826,
+        "vulnerability_z": 0.03144,
+        "perm_p": 0.06349,
+        "perm_q_BH": 0.40213,
+        "combined_total": 0.00089
+      },
+      {
+        "target": "MOp",
+        "weight_total": 0.00496,
+        "vulnerability_z": 0.14983,
+        "perm_p": 0.0001,
+        "perm_q_BH": 0.00332,
+        "combined_total": 0.00074
+      },
+      {
+        "target": "ORBl",
+        "weight_total": 0.00524,
+        "vulnerability_z": 0.12547,
+        "perm_p": 0.0002,
+        "perm_q_BH": 0.00532,
+        "combined_total": 0.00066
+      }
+    ],
+    "ACA_PM|up": [
+      {
+        "target": "ACAv",
+        "weight_total": 0.09576,
+        "vulnerability_z": 0.18242,
+        "perm_p": 0.0022,
+        "perm_q_BH": 0.07647,
+        "combined_total": 0.01747
+      },
+      {
+        "target": "ACAd",
+        "weight_total": 0.12803,
+        "vulnerability_z": 0.12534,
+        "perm_p": 0.0057,
+        "perm_q_BH": 0.13503,
+        "combined_total": 0.01605
+      },
+      {
+        "target": "MOs",
+        "weight_total": 0.05661,
+        "vulnerability_z": 0.08949,
+        "perm_p": 0.07929,
+        "perm_q_BH": 0.4193,
+        "combined_total": 0.00507
+      },
+      {
+        "target": "RSPd",
+        "weight_total": 0.04239,
+        "vulnerability_z": 0.08269,
+        "perm_p": 0.0072,
+        "perm_q_BH": 0.13679,
+        "combined_total": 0.00351
+      },
+      {
+        "target": "ORBvl",
+        "weight_total": 0.01743,
+        "vulnerability_z": 0.12715,
+        "perm_p": 0.019,
+        "perm_q_BH": 0.19308,
+        "combined_total": 0.00222
+      },
+      {
+        "target": "RSPv",
+        "weight_total": 0.02826,
+        "vulnerability_z": 0.07828,
+        "perm_p": 0.0145,
+        "perm_q_BH": 0.1753,
+        "combined_total": 0.00221
+      },
+      {
+        "target": "RSPagl",
+        "weight_total": 0.02233,
+        "vulnerability_z": 0.09403,
+        "perm_p": 0.0061,
+        "perm_q_BH": 0.13503,
+        "combined_total": 0.0021
+      },
+      {
+        "target": "ORBm",
+        "weight_total": 0.01379,
+        "vulnerability_z": 0.14569,
+        "perm_p": 0.0124,
+        "perm_q_BH": 0.1649,
+        "combined_total": 0.00201
+      },
+      {
+        "target": "PL",
+        "weight_total": 0.02562,
+        "vulnerability_z": 0.06452,
+        "perm_p": 0.0095,
+        "perm_q_BH": 0.14776,
+        "combined_total": 0.00165
+      },
+      {
+        "target": "VISam",
+        "weight_total": 0.01322,
+        "vulnerability_z": 0.1062,
+        "perm_p": 0.0011,
+        "perm_q_BH": 0.06915,
+        "combined_total": 0.0014
+      },
+      {
+        "target": "VISp",
+        "weight_total": 0.01259,
+        "vulnerability_z": 0.09031,
+        "perm_p": 0.09259,
+        "perm_q_BH": 0.45757,
+        "combined_total": 0.00114
+      },
+      {
+        "target": "VISpm",
+        "weight_total": 0.00754,
+        "vulnerability_z": 0.13079,
+        "perm_p": 0.0196,
+        "perm_q_BH": 0.19308,
+        "combined_total": 0.00099
+      },
+      {
+        "target": "PG",
+        "weight_total": 0.00466,
+        "vulnerability_z": 0.16832,
+        "perm_p": 0.05259,
+        "perm_q_BH": 0.34122,
+        "combined_total": 0.00078
+      },
+      {
+        "target": "VISa",
+        "weight_total": 0.00609,
+        "vulnerability_z": 0.10635,
+        "perm_p": 0.05219,
+        "perm_q_BH": 0.34122,
+        "combined_total": 0.00065
+      },
+      {
+        "target": "PAG",
+        "weight_total": 0.02685,
+        "vulnerability_z": 0.02125,
+        "perm_p": 0.77042,
+        "perm_q_BH": 0.99436,
+        "combined_total": 0.00057
+      }
+    ],
+    "HIP_M3_E4|down": [
+      {
+        "target": "CA1",
+        "weight_total": 0.33125,
+        "vulnerability_z": 0.31151,
+        "perm_p": 0.0311,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.10319
+      },
+      {
+        "target": "CA3",
+        "weight_total": 0.23047,
+        "vulnerability_z": 0.09534,
+        "perm_p": 0.17368,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.02197
+      },
+      {
+        "target": "LSc",
+        "weight_total": 0.02903,
+        "vulnerability_z": 0.32037,
+        "perm_p": 0.22888,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.0093
+      },
+      {
+        "target": "DG",
+        "weight_total": 0.23055,
+        "vulnerability_z": 0.01673,
+        "perm_p": 0.36196,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00386
+      },
+      {
+        "target": "LSr",
+        "weight_total": 0.02523,
+        "vulnerability_z": 0.10047,
+        "perm_p": 0.38666,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00253
+      },
+      {
+        "target": "TRS",
+        "weight_total": 0.0058,
+        "vulnerability_z": 0.2585,
+        "perm_p": 0.11209,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.0015
+      },
+      {
+        "target": "SF",
+        "weight_total": 0.00733,
+        "vulnerability_z": 0.16918,
+        "perm_p": 0.19468,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00124
+      },
+      {
+        "target": "SUB",
+        "weight_total": 0.01494,
+        "vulnerability_z": 0.06577,
+        "perm_p": 0.34897,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00098
+      },
+      {
+        "target": "NDB",
+        "weight_total": 0.00485,
+        "vulnerability_z": 0.17724,
+        "perm_p": 0.20448,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00086
+      },
+      {
+        "target": "ProS",
+        "weight_total": 0.01331,
+        "vulnerability_z": 0.05085,
+        "perm_p": 0.10969,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00068
+      },
+      {
+        "target": "CP",
+        "weight_total": 0.00294,
+        "vulnerability_z": 0.07071,
+        "perm_p": 0.29637,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00021
+      },
+      {
+        "target": "MS",
+        "weight_total": 0.00359,
+        "vulnerability_z": 0.05328,
+        "perm_p": 0.39666,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00019
+      },
+      {
+        "target": "ACB",
+        "weight_total": 0.00206,
+        "vulnerability_z": 0.07151,
+        "perm_p": 0.39806,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00015
+      },
+      {
+        "target": "PRE",
+        "weight_total": 0.00119,
+        "vulnerability_z": 0.10814,
+        "perm_p": 0.28527,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00013
+      },
+      {
+        "target": "BST",
+        "weight_total": 0.0004,
+        "vulnerability_z": 0.30385,
+        "perm_p": 0.09329,
+        "perm_q_BH": 0.85703,
+        "combined_total": 0.00012
+      }
+    ],
+    "MOB_PM10|down": [
+      {
+        "target": "MOB",
+        "weight_total": 0.8332,
+        "vulnerability_z": 0.201,
+        "perm_p": 0.05879,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.16747
+      },
+      {
+        "target": "AON",
+        "weight_total": 0.10133,
+        "vulnerability_z": 0.03635,
+        "perm_p": 0.29197,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.00368
+      },
+      {
+        "target": "PIR",
+        "weight_total": 0.03011,
+        "vulnerability_z": 0.05838,
+        "perm_p": 0.16358,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.00176
+      },
+      {
+        "target": "PG",
+        "weight_total": 0.00157,
+        "vulnerability_z": 0.13037,
+        "perm_p": 0.20048,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.0002
+      },
+      {
+        "target": "TT",
+        "weight_total": 0.00501,
+        "vulnerability_z": 0.02929,
+        "perm_p": 0.0402,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.00015
+      },
+      {
+        "target": "ORBvl",
+        "weight_total": 0.00127,
+        "vulnerability_z": 0.09555,
+        "perm_p": 0.20918,
+        "perm_q_BH": 0.9912,
+        "combined_total": 0.00012
+      },
+      {
+        "target": "ACB",
+        "weight_total": 0.00115,
+        "vulnerability_z": 0.04397,
+        "perm_p": 0.51705,
+        "perm_q_BH": 0.9912,
+        "combined_total": 5e-05
+      },
+      {
+        "target": "VISp",
+        "weight_total": 0.00033,
+        "vulnerability_z": 0.14511,
+        "perm_p": 0.06899,
+        "perm_q_BH": 0.9912,
+        "combined_total": 5e-05
+      },
+      {
+        "target": "ENTl",
+        "weight_total": 0.00056,
+        "vulnerability_z": 0.05559,
+        "perm_p": 0.38006,
+        "perm_q_BH": 0.9912,
+        "combined_total": 3e-05
+      },
+      {
+        "target": "SSs",
+        "weight_total": 0.00037,
+        "vulnerability_z": 0.08033,
+        "perm_p": 0.13769,
+        "perm_q_BH": 0.9912,
+        "combined_total": 3e-05
+      },
+      {
+        "target": "MOs",
+        "weight_total": 0.00026,
+        "vulnerability_z": 0.10042,
+        "perm_p": 0.13269,
+        "perm_q_BH": 0.9912,
+        "combined_total": 3e-05
+      },
+      {
+        "target": "EPd",
+        "weight_total": 0.00177,
+        "vulnerability_z": 0.01414,
+        "perm_p": 0.77982,
+        "perm_q_BH": 0.9912,
+        "combined_total": 2e-05
+      },
+      {
+        "target": "PAA",
+        "weight_total": 0.00068,
+        "vulnerability_z": 0.03666,
+        "perm_p": 0.29887,
+        "perm_q_BH": 0.9912,
+        "combined_total": 2e-05
+      },
+      {
+        "target": "GU",
+        "weight_total": 0.0003,
+        "vulnerability_z": 0.07994,
+        "perm_p": 0.13549,
+        "perm_q_BH": 0.9912,
+        "combined_total": 2e-05
+      },
+      {
+        "target": "AIv",
+        "weight_total": 0.00037,
+        "vulnerability_z": 0.06505,
+        "perm_p": 0.14659,
+        "perm_q_BH": 0.9912,
+        "combined_total": 2e-05
+      }
+    ],
+    "MOB_PM10|up": [
+      {
+        "target": "AON",
+        "weight_total": 0.10133,
+        "vulnerability_z": 0.03509,
+        "perm_p": 0.29377,
+        "perm_q_BH": 0.9955,
+        "combined_total": 0.00356
+      },
+      {
+        "target": "PIR",
+        "weight_total": 0.03011,
+        "vulnerability_z": 0.02674,
+        "perm_p": 0.38596,
+        "perm_q_BH": 0.9955,
+        "combined_total": 0.00081
+      },
+      {
+        "target": "EPd",
+        "weight_total": 0.00177,
+        "vulnerability_z": 0.14311,
+        "perm_p": 0.10799,
+        "perm_q_BH": 0.80223,
+        "combined_total": 0.00025
+      },
+      {
+        "target": "TT",
+        "weight_total": 0.00501,
+        "vulnerability_z": 0.04338,
+        "perm_p": 0.0023,
+        "perm_q_BH": 0.10196,
+        "combined_total": 0.00022
+      },
+      {
+        "target": "ACB",
+        "weight_total": 0.00115,
+        "vulnerability_z": 0.13721,
+        "perm_p": 0.16148,
+        "perm_q_BH": 0.9955,
+        "combined_total": 0.00016
+      },
+      {
+        "target": "OT",
+        "weight_total": 0.00281,
+        "vulnerability_z": 0.05404,
+        "perm_p": 0.34047,
+        "perm_q_BH": 0.9955,
+        "combined_total": 0.00015
+      },
+      {
+        "target": "ORBvl",
+        "weight_total": 0.00127,
+        "vulnerability_z": 0.11438,
+        "perm_p": 0.11159,
+        "perm_q_BH": 0.80223,
+        "combined_total": 0.00015
+      },
+      {
+        "target": "ENTl",
+        "weight_total": 0.00056,
+        "vulnerability_z": 0.1419,
+        "perm_p": 0.0246,
+        "perm_q_BH": 0.3635,
+        "combined_total": 8e-05
+      },
+      {
+        "target": "COAp",
+        "weight_total": 0.00032,
+        "vulnerability_z": 0.18653,
+        "perm_p": 0.05749,
+        "perm_q_BH": 0.52736,
+        "combined_total": 6e-05
+      },
+      {
+        "target": "PAA",
+        "weight_total": 0.00068,
+        "vulnerability_z": 0.0875,
+        "perm_p": 0.09199,
+        "perm_q_BH": 0.7415,
+        "combined_total": 6e-05
+      },
+      {
+        "target": "CA1",
+        "weight_total": 0.0002,
+        "vulnerability_z": 0.29319,
+        "perm_p": 0.0018,
+        "perm_q_BH": 0.09575,
+        "combined_total": 6e-05
+      },
+      {
+        "target": "SI",
+        "weight_total": 0.00179,
+        "vulnerability_z": 0.02792,
+        "perm_p": 0.18708,
+        "perm_q_BH": 0.9955,
+        "combined_total": 5e-05
+      },
+      {
+        "target": "AIv",
+        "weight_total": 0.00037,
+        "vulnerability_z": 0.11184,
+        "perm_p": 0.0111,
+        "perm_q_BH": 0.26839,
+        "combined_total": 4e-05
+      },
+      {
+        "target": "AId",
+        "weight_total": 0.00029,
+        "vulnerability_z": 0.12636,
+        "perm_p": 0.0465,
+        "perm_q_BH": 0.50126,
+        "combined_total": 4e-05
+      },
+      {
+        "target": "DG",
+        "weight_total": 0.00046,
+        "vulnerability_z": 0.05469,
+        "perm_p": 0.20938,
+        "perm_q_BH": 0.9955,
+        "combined_total": 2e-05
+      }
+    ]
+  },
+  "top_tracts": {
+    "ACA": [
+      {
+        "tract": "ccb",
+        "tract_system": "cc",
+        "fraction_all": 0.05169,
+        "fraction_in_brain": 0.05184,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "ccg",
+        "tract_system": "cc",
+        "fraction_all": 0.02553,
+        "fraction_in_brain": 0.0256,
+        "experiments_with_tract": 4,
+        "n_experiments": 5
+      },
+      {
+        "tract": "cing",
+        "tract_system": "mfbc",
+        "fraction_all": 0.02438,
+        "fraction_in_brain": 0.02444,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "int",
+        "tract_system": "cst",
+        "fraction_all": 0.02091,
+        "fraction_in_brain": 0.02096,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "cpd",
+        "tract_system": "cst",
+        "fraction_all": 0.00882,
+        "fraction_in_brain": 0.00884,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "ml",
+        "tract_system": "drt",
+        "fraction_all": 0.00449,
+        "fraction_in_brain": 0.00451,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "fa",
+        "tract_system": "cc",
+        "fraction_all": 0.00375,
+        "fraction_in_brain": 0.00377,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      },
+      {
+        "tract": "mtt",
+        "tract_system": "mfsbshy",
+        "fraction_all": 0.00354,
+        "fraction_in_brain": 0.00355,
+        "experiments_with_tract": 5,
+        "n_experiments": 5
+      }
+    ],
+    "HY": [
+      {
+        "tract": "mtt",
+        "tract_system": "mfsbshy",
+        "fraction_all": 0.01068,
+        "fraction_in_brain": 0.01069,
+        "experiments_with_tract": 29,
+        "n_experiments": 44
+      },
+      {
+        "tract": "int",
+        "tract_system": "cst",
+        "fraction_all": 0.00718,
+        "fraction_in_brain": 0.00722,
+        "experiments_with_tract": 29,
+        "n_experiments": 44
+      },
+      {
+        "tract": "sm",
+        "tract_system": "mfsbshy",
+        "fraction_all": 0.0068,
+        "fraction_in_brain": 0.00681,
+        "experiments_with_tract": 35,
+        "n_experiments": 44
+      },
+      {
+        "tract": "nst",
+        "tract_system": "epsc",
+        "fraction_all": 0.00595,
+        "fraction_in_brain": 0.00595,
+        "experiments_with_tract": 35,
+        "n_experiments": 44
+      },
+      {
+        "tract": "mfb",
+        "tract_system": "mfsbshy",
+        "fraction_all": 0.00454,
+        "fraction_in_brain": 0.00455,
+        "experiments_with_tract": 36,
+        "n_experiments": 44
+      },
+      {
+        "tract": "ml",
+        "tract_system": "drt",
+        "fraction_all": 0.00308,
+        "fraction_in_brain": 0.00309,
+        "experiments_with_tract": 34,
+        "n_experiments": 44
+      },
+      {
+        "tract": "opt",
+        "tract_system": "IIn",
+        "fraction_all": 0.002,
+        "fraction_in_brain": 0.00203,
+        "experiments_with_tract": 36,
+        "n_experiments": 44
+      },
+      {
+        "tract": "st",
+        "tract_system": "mfbc",
+        "fraction_all": 0.00135,
+        "fraction_in_brain": 0.00135,
+        "experiments_with_tract": 35,
+        "n_experiments": 44
+      }
+    ],
+    "HIP": [
+      {
+        "tract": "fi",
+        "tract_system": "mfbc",
+        "fraction_all": 0.10877,
+        "fraction_in_brain": 0.10889,
+        "experiments_with_tract": 17,
+        "n_experiments": 23
+      },
+      {
+        "tract": "alv",
+        "tract_system": "mfbc",
+        "fraction_all": 0.03928,
+        "fraction_in_brain": 0.03937,
+        "experiments_with_tract": 22,
+        "n_experiments": 23
+      },
+      {
+        "tract": "dhc",
+        "tract_system": "mfbc",
+        "fraction_all": 0.01373,
+        "fraction_in_brain": 0.01382,
+        "experiments_with_tract": 5,
+        "n_experiments": 23
+      },
+      {
+        "tract": "vhc",
+        "tract_system": "mfbc",
+        "fraction_all": 0.00884,
+        "fraction_in_brain": 0.00885,
+        "experiments_with_tract": 15,
+        "n_experiments": 23
+      },
+      {
+        "tract": "fp",
+        "tract_system": "cc",
+        "fraction_all": 0.0067,
+        "fraction_in_brain": 0.00671,
+        "experiments_with_tract": 14,
+        "n_experiments": 23
+      },
+      {
+        "tract": "or",
+        "tract_system": "lfbst",
+        "fraction_all": 0.00439,
+        "fraction_in_brain": 0.00439,
+        "experiments_with_tract": 2,
+        "n_experiments": 23
+      },
+      {
+        "tract": "fa",
+        "tract_system": "cc",
+        "fraction_all": 0.00306,
+        "fraction_in_brain": 0.00306,
+        "experiments_with_tract": 13,
+        "n_experiments": 23
+      },
+      {
+        "tract": "int",
+        "tract_system": "cst",
+        "fraction_all": 0.00295,
+        "fraction_in_brain": 0.00298,
+        "experiments_with_tract": 4,
+        "n_experiments": 23
+      }
+    ],
+    "MOB": [
+      {
+        "tract": "lot",
+        "tract_system": "In",
+        "fraction_all": 0.01718,
+        "fraction_in_brain": 0.01718,
+        "experiments_with_tract": 1,
+        "n_experiments": 1
+      },
+      {
+        "tract": "aco",
+        "tract_system": "In",
+        "fraction_all": 0.00561,
+        "fraction_in_brain": 0.00561,
+        "experiments_with_tract": 1,
+        "n_experiments": 1
+      }
+    ]
+  },
+  "donor_sensitivity": [
+    {
+      "donor": "Zhuang-ABCA-1",
+      "contrast": "ACA_PM",
+      "direction": "up",
+      "targets_compared": 266,
+      "spearman_vulnerability_vs_ABCA2": 0.7880983994861014,
+      "top15_combined_overlap": 13
+    },
+    {
+      "donor": "Zhuang-ABCA-1",
+      "contrast": "ACA_PM",
+      "direction": "down",
+      "targets_compared": 266,
+      "spearman_vulnerability_vs_ABCA2": 0.7855933027395711,
+      "top15_combined_overlap": 13
+    },
+    {
+      "donor": "Zhuang-ABCA-1",
+      "contrast": "HIP_M3_E4",
+      "direction": "down",
+      "targets_compared": 266,
+      "spearman_vulnerability_vs_ABCA2": 0.5798693256354794,
+      "top15_combined_overlap": 12
+    },
+    {
+      "donor": "Zhuang-ABCA-1",
+      "contrast": "MOB_PM10",
+      "direction": "up",
+      "targets_compared": 266,
+      "spearman_vulnerability_vs_ABCA2": 0.759976154080346,
+      "top15_combined_overlap": 14
+    },
+    {
+      "donor": "Zhuang-ABCA-1",
+      "contrast": "MOB_PM10",
+      "direction": "down",
+      "targets_compared": 266,
+      "spearman_vulnerability_vs_ABCA2": 0.8403356281311717,
+      "top15_combined_overlap": 13
+    },
+    {
+      "donor": "Zhuang-ABCA-3",
+      "contrast": "ACA_PM",
+      "direction": "up",
+      "targets_compared": 237,
+      "spearman_vulnerability_vs_ABCA2": 0.7701614866070865,
+      "top15_combined_overlap": 13
+    },
+    {
+      "donor": "Zhuang-ABCA-3",
+      "contrast": "ACA_PM",
+      "direction": "down",
+      "targets_compared": 237,
+      "spearman_vulnerability_vs_ABCA2": 0.8132744623273038,
+      "top15_combined_overlap": 15
+    },
+    {
+      "donor": "Zhuang-ABCA-3",
+      "contrast": "HIP_M3_E4",
+      "direction": "down",
+      "targets_compared": 237,
+      "spearman_vulnerability_vs_ABCA2": 0.4439754876419566,
+      "top15_combined_overlap": 10
+    },
+    {
+      "donor": "Zhuang-ABCA-3",
+      "contrast": "MOB_PM10",
+      "direction": "up",
+      "targets_compared": 237,
+      "spearman_vulnerability_vs_ABCA2": 0.8015916085378584,
+      "top15_combined_overlap": 12
+    },
+    {
+      "donor": "Zhuang-ABCA-3",
+      "contrast": "MOB_PM10",
+      "direction": "down",
+      "targets_compared": 237,
+      "spearman_vulnerability_vs_ABCA2": 0.8295565383415756,
+      "top15_combined_overlap": 11
+    },
+    {
+      "donor": "Zhuang-ABCA-4",
+      "contrast": "ACA_PM",
+      "direction": "up",
+      "targets_compared": 60,
+      "spearman_vulnerability_vs_ABCA2": 0.5904973603778828,
+      "top15_combined_overlap": 2
+    },
+    {
+      "donor": "Zhuang-ABCA-4",
+      "contrast": "ACA_PM",
+      "direction": "down",
+      "targets_compared": 60,
+      "spearman_vulnerability_vs_ABCA2": 0.40777993887190894,
+      "top15_combined_overlap": 3
+    },
+    {
+      "donor": "Zhuang-ABCA-4",
+      "contrast": "HIP_M3_E4",
+      "direction": "down",
+      "targets_compared": 60,
+      "spearman_vulnerability_vs_ABCA2": 0.7160878021672689,
+      "top15_combined_overlap": 7
+    },
+    {
+      "donor": "Zhuang-ABCA-4",
+      "contrast": "MOB_PM10",
+      "direction": "up",
+      "targets_compared": 60,
+      "spearman_vulnerability_vs_ABCA2": 0.628563489858294,
+      "top15_combined_overlap": 9
+    },
+    {
+      "donor": "Zhuang-ABCA-4",
+      "contrast": "MOB_PM10",
+      "direction": "down",
+      "targets_compared": 60,
+      "spearman_vulnerability_vs_ABCA2": 0.3530425118088359,
+      "top15_combined_overlap": 6
+    }
+  ],
+  "inputs": {
+    "annotation": "data/reference_atlases/Zhuang_2023/image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+    "annotation_sha256": "0de601785508340bfebb6d7a4ec724570651e94c0ae263294ba079d75a1102ef",
+    "lookup": "data/reference_atlases/Zhuang_2023/metadata/Allen-CCF-2020/20230630/views/parcellation_to_parcellation_term_membership_acronym.csv",
+    "allen_cache": "data/reference_atlases/Allen_connectivity_unionizes"
+  },
+  "validation": {
+    "allen_experiments_all_wild_type": true,
+    "every_source_has_experiments": true,
+    "ipsilateral_dominates_in_most_experiments": true,
+    "weights_sum_to_one_per_source": true,
+    "summary_structures_mapped_to_CCF": 312,
+    "permutation_p_in_unit_interval": true,
+    "combined_equals_weight_times_score": true,
+    "no_contrast_pooling": true,
+    "panel_genes_only_no_imputation": true,
+    "skeletons_used": 73
+  },
+  "limitations": [
+    "Atlas donors and Allen mice were not exposed; vulnerability reflects baseline expression only",
+    "Connectivity is averaged across wild-type experiments with variable injection sites and volumes; MOB has a single wild-type experiment",
+    "Projection weight does not imply transport of particles, ozone products or molecular signals",
+    "No causality: genes altered in the source are not shown to change in destinations",
+    "Only FDR<0.05 genes present in the 1,122-gene MERFISH panel are scored; absent genes are not imputed",
+    "Streamline vertex fractions describe Allen streamline paths in the average CCF, not tractography of exposed animals",
+    "Contrasts and studies are never pooled; differing designs, doses and sample sizes prevent comparison of magnitudes across sources"
+  ]
+}

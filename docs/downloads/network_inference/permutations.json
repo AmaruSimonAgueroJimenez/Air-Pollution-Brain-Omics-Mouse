@@ -1,0 +1,77 @@
+[
+  {
+    "contrast":"ACA_PM",
+    "source":"ACA",
+    "study":"GSE297423",
+    "direction":"up",
+    "n_set_genes":51,
+    "n_permutations":10000,
+    "seed":20261208,
+    "matching":"10 whole-brain mean log2(1+count) deciles of the 1,122-gene panel",
+    "null_T_quantiles":{
+      "q025":0.008048,
+      "q50":0.029369,
+      "q975":0.051563
+    }
+  },
+  {
+    "contrast":"ACA_PM",
+    "source":"ACA",
+    "study":"GSE297423",
+    "direction":"down",
+    "n_set_genes":25,
+    "n_permutations":10000,
+    "seed":20261208,
+    "matching":"10 whole-brain mean log2(1+count) deciles of the 1,122-gene panel",
+    "null_T_quantiles":{
+      "q025":-0.009226,
+      "q50":0.015582,
+      "q975":0.041787
+    }
+  },
+  {
+    "contrast":"HIP_M3_E4",
+    "source":"HIP",
+    "study":"E-MTAB-14917",
+    "direction":"down",
+    "n_set_genes":4,
+    "n_permutations":10000,
+    "seed":20261208,
+    "matching":"10 whole-brain mean log2(1+count) deciles of the 1,122-gene panel",
+    "null_T_quantiles":{
+      "q025":-0.120803,
+      "q50":0.007442,
+      "q975":0.233878
+    }
+  },
+  {
+    "contrast":"MOB_PM10",
+    "source":"MOB",
+    "study":"GSE186404",
+    "direction":"up",
+    "n_set_genes":14,
+    "n_permutations":10000,
+    "seed":20261208,
+    "matching":"10 whole-brain mean log2(1+count) deciles of the 1,122-gene panel",
+    "null_T_quantiles":{
+      "q025":-0.078245,
+      "q50":0.023074,
+      "q975":0.174084
+    }
+  },
+  {
+    "contrast":"MOB_PM10",
+    "source":"MOB",
+    "study":"GSE186404",
+    "direction":"down",
+    "n_set_genes":8,
+    "n_permutations":10000,
+    "seed":20261208,
+    "matching":"10 whole-brain mean log2(1+count) deciles of the 1,122-gene panel",
+    "null_T_quantiles":{
+      "q025":-0.09945,
+      "q50":0.015324,
+      "q975":0.21851
+    }
+  }
+]

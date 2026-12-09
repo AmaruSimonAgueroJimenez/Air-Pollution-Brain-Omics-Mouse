@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redes INFERIDAS · conectividad Allen × genes alterados</title>
+  <link rel="stylesheet" href="../viewer/viewer.css">
+  <link rel="stylesheet" href="network.css">
+  <script defer src="../viewer/plotly.min.js"></script>
+  <script defer src="network-data.js"></script>
+  <script defer src="../viewer/tracts.js"></script>
+  <script defer src="../viewer/streamlines.js"></script>
+  <script defer src="network.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead"><div><p class="eyebrow">CEREBRO DE RATÓN · INFERENCIA DE REDES</p><h1>¿Qué regiones y tractos conectados podrían estar implicados?</h1><p class="subtitle">Conectividad Allen de ratón silvestre desde cada región fuente, ponderada por cuánto expresa cada destino los genes alterados en esa fuente.</p></div><a class="text-link" href="../../es/network_inference.html" target="_top">Métodos e interpretación ↗</a></header>
+  <nav class="region-nav" aria-label="Región cerebral"><a data-atlas-region="HY" href="../viewer/index-es.html" target="_top">Hipotálamo · HY</a><a data-atlas-region="ACA" href="../viewer-cortex/index-es.html" target="_top">Corteza cingulada anterior · ACA</a><a data-atlas-region="HIP" href="../viewer-hippocampus/index-es.html" target="_top">Hipocampo · ozono · HIP</a><a data-atlas-region="MOB" href="../viewer-olfactory/index-es.html" target="_top">Bulbo olfatorio · PM2.5 · MOB</a><a data-atlas-region="NET" href="../viewer-network/index-es.html" target="_top" aria-current="page">Redes inferidas · INFERIDO</a><a href="../../es/gene_profiles.html" target="_top">Todos los genes priorizados y sus funciones ↗</a></nav>
+  <p class="small-note"><a href="index.html" lang="en">English</a></p>
+  <div class="inferred-banner" role="note"><strong>INFERIDO</strong><span>Esto es una inferencia, no una medición. La conectividad proviene de ratones Allen silvestres sin exposición y la expresión de un atlas MERFISH sin exposición. Ningún animal expuesto fue trazado ni visualizado; los colores no muestran daño, transporte de partículas ni efectos causales.</span></div>
+  <section class="controls net-controls" aria-label="Controles del visor">
+    <div class="field"><label for="set">Contraste fuente · dirección de genes</label><select id="set"></select></div>
+    <div class="field"><label for="topn">Destinos mostrados</label><select id="topn"><option value="5">Top 5</option><option value="10" selected>Top 10</option><option value="15">Top 15</option></select></div>
+    <div class="field"><label for="hemisphere">Hemisferio</label><select id="hemisphere"><option value="both" selected>Ambos (derecho = ipsilateral)</option><option value="ipsi">Solo ipsilateral</option><option value="contra">Solo contralateral</option></select></div>
+    <div class="field"><label for="tracts">Tractos de fibras CCF</label><select id="tracts"><option value="used" selected>Coloreados por uso desde esta fuente</option><option value="all">Todos los tractos seleccionados</option><option value="none">Ocultar</option></select></div>
+  </section>
+  <div class="toggles"><label><input id="streamlines" type="checkbox" checked> Trayectorias Allen desde esta fuente (subconjunto ilustrativo)</label><span id="loading" role="status" aria-live="polite"></span></div>
+  <section class="metrics" aria-label="Contraste seleccionado"><div><span>CONTRASTE FUENTE</span><strong id="metric-set" class="metric-small">—</strong><small>Genes FDR&lt;0,05 de un estudio y contraste; nunca agrupados</small></div><div><span>GENES PANEL / FDR</span><strong id="metric-genes">—</strong><small id="metric-genes-note">—</small></div><div><span>EXPERIMENTOS ALLEN</span><strong id="metric-exp">—</strong><small id="metric-exp-note">—</small></div><div><span>PUNTAJE DE RED · INFERIDO</span><strong id="metric-net">—</strong><small id="metric-net-note">—</small></div></section>
+  <section class="plots one" aria-label="Vista tridimensional de la red"><article><h2>Regiones destino y tractos <span class="sim-label">INFERIDO</span></h2><div id="scene" class="scene tall" aria-label="Cerebro con región fuente, regiones destino coloreadas por puntaje combinado y tractos coloreados por uso"></div></article></section>
+  <p id="scale-note" class="small-note"></p>
+  <div class="legend-row"><span class="legend-item"><i style="background:linear-gradient(90deg,#2166ac,#f7f7f7,#b2182b)"></i>Destino: puntaje combinado (− menor, + mayor que la expresión media cerebral del conjunto)</span><span class="legend-item"><i style="background:linear-gradient(90deg,#fde0c5,#8c2d04)"></i>Tracto: fracción de vértices de trayectorias Allen desde la fuente</span><span class="legend-item"><i style="background:#c0392b"></i>Región fuente (ACA rojo, HY azul, HIP morado, MOB verde)</span></div>
+  <p id="skipped" class="stability"></p>
+  <section class="net-tables"><div><h2>Principales destinos</h2><div id="targets-table" class="table-scroll"></div><p class="small-note">peso = fracción del volumen de proyección normalizado medio de la fuente (Allen) en el destino, por hemisferio; V = z medio respecto del cerebro completo de log₂(1+conteo) de los genes del conjunto presentes en el panel, en el destino (Zhuang ABCA-2); p = permutación frente a 10.000 conjuntos aleatorios del panel de igual tamaño y expresión similar; q = BH entre destinos; combinado = peso × V.</p></div><div><h2>Tractos de fibras recorridos</h2><div id="tracts-table" class="table-scroll"></div><p class="small-note">Fracción media de todos los vértices de trayectorias de los experimentos silvestres que caen dentro de cada etiqueta de tracto de fibras CCF (anotación 25 µm).</p><h3>Experimentos usados</h3><p id="experiments" class="small-note"></p></div></section>
+  <details open><summary>Limitaciones</summary><ul><li>Atlas sin exposición: tanto los ratones de conectividad como el donante MERFISH no fueron expuestos; V describe solo expresión basal.</li><li>Conectividad promedio: los experimentos difieren en sitio y volumen de inyección; el bulbo olfatorio tiene un único experimento silvestre.</li><li>Sin causalidad: un puntaje alto no demuestra que el destino cambie, que partículas o señales viajen por la proyección ni que el tracto esté dañado.</li><li>Los genes ausentes del panel MERFISH de 1.122 genes no se imputan; los contrastes con menos de tres genes en el panel no se puntúan.</li><li>Los estudios difieren en diseño, dosis, sexo y tamaño muestral; las magnitudes no son comparables entre fuentes.</li></ul></details>
+  <footer><span>Recursos locales · Allen Mouse Brain Connectivity Atlas (Oh et al. 2014) · MERFISH Zhuang ABCA-2</span></footer>
+  <noscript>Este visor requiere JavaScript. Las tablas están en results/network_inference.</noscript>
+</main>
+</body>
+</html>

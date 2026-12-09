@@ -1,0 +1,106 @@
+---
+title: "Inferred networks and tracts · INFERRED"
+subtitle: "Which connected regions and white-matter tracts could carry the transcriptional signal of each exposed region? Allen connectivity × baseline expression of the altered genes"
+page-layout: full
+toc: false
+---
+
+```{python}
+import json
+import pandas as pd
+from IPython.display import Markdown, display
+from _report_utils import ROOT, metric_cards, figure, read_table, show_table, fmt_p
+r = json.loads((ROOT / "results/network_inference/resumen.json").read_text())
+net = read_table("network_inference", "network_scores.tsv")
+sets = read_table("network_inference", "gene_sets.tsv")
+scored = net.loc[net.scored]
+metric_cards([
+    ("Allen wild-type experiments", f"{sum(len(v) for v in r['experiments_per_source'].values())}",
+     " · ".join(f"{k} {len(v)}" for k, v in r["experiments_per_source"].items())),
+    ("Scored gene sets", f"{len(scored)} of {len(net)}", "contrast × direction with ≥3 FDR<0.05 genes in the panel"),
+    ("Destination structures", f"{r['reference']['structures_scored']}", "CCF summary structures with ≥50 ABCA-2 cells"),
+    ("Permutations per set", f"{r['permutation']['n']:,}", "expression-matched random panel sets"),
+])
+```
+
+::: {.model-note}
+**INFERRED — not a measurement.** No exposed animal was traced, imaged or sequenced in the destination regions. Connectivity comes from unexposed wild-type mice (Allen Mouse Brain Connectivity Atlas) and expression from an unexposed MERFISH atlas (Zhuang ABCA-2). A high score means: *this region receives a large share of the source's projections and, at baseline, expresses the genes that changed in the source above the brain average.* It does not show that the destination changes, that particles or signals travel along the projection, or that any tract is damaged.
+:::
+
+<iframe id="atlas-frame" class="viewer-frame" src="assets/viewer-network/index.html" title="Inferred network viewer: destination regions and fiber tracts" loading="lazy"></iframe>
+
+<script>
+window.addEventListener("message", function(event) {
+  const frame = document.getElementById("atlas-frame");
+  if (frame && event.source === frame.contentWindow && (event.origin === window.location.origin || event.origin === "null") && event.data && event.data.type === "omics-atlas-height") {
+    frame.style.height = Math.min(9000, Math.max(1500, Number(event.data.height) + 30)) + "px";
+  }
+});
+</script>
+
+[Open standalone network viewer](assets/viewer-network/index.html){.btn .btn-outline-primary target="_blank"}
+
+## Method
+
+1. **Gene sets.** For each bulk contrast separately (ACA GSE297423 PM vs PBS; HY GSE145840 PM2.5 vs FA; each hippocampal ozone stratum of E-MTAB-14917; each olfactory-bulb dose of GSE186404) the BH FDR < 0.05 genes are split into up- and down-regulated. Only genes in the 1,122-gene MERFISH panel are used; sets with fewer than three panel genes are not scored.
+2. **Connectivity.** Wild-type (no Cre line) Allen experiments whose primary injection lies in the source region were retrieved from api.brain-map.org. For each experiment, `normalized_projection_volume` of every CCF summary structure is split into ipsilateral and contralateral hemispheres; the mean across experiments is rescaled so that the weights of one source sum to 1.
+3. **Tracts traversed.** All vertices of the Allen streamlines of the same experiments are assigned to the CCF 25 µm annotation; the fraction in each fiber-tract label is averaged across experiments.
+4. **Vulnerability.** For each destination structure, `V = mean over set genes of (mean log₂(1+count) in the structure − whole-brain mean) / whole-brain SD`, from all registered ABCA-2 cells. Its empirical p uses 10,000 random panel sets of the same size and the same composition across ten deciles of whole-brain expression; q values are BH across destinations.
+5. **Combined score.** `combined(source → target) = weight × V`, per hemisphere and in total. The network score `Σ weight × V` has its own permutation p.
+
+```{python}
+display(Markdown(f"Formula as stored: `{r['formula']}`"))
+```
+
+## Gene sets per contrast
+
+```{python}
+show_table(sets.drop(columns=["panel_genes"]).rename(columns={"FDR05_genes": "FDR<0.05 genes", "in_MERFISH_panel": "in MERFISH panel"}), n=30)
+```
+
+## Network scores
+
+```{python}
+view = net[["contrast", "direction", "n_set_genes", "scored", "weighted_vulnerability", "perm_p", "n_targets"]].copy()
+show_table(view.rename(columns={"perm_p": "pvalue", "weighted_vulnerability": "Σ weight × V"}), n=30)
+```
+
+```{python}
+figure("network_inference", "network_heatmap_en", "INFERRED. Combined score (projection weight × gene-set vulnerability) for the 30 destinations with the largest absolute score across scored sets. Dots: vulnerability permutation p < 0.05. Rows are separate contrasts and directions; magnitudes are not comparable across studies.")
+figure("network_inference", "network_tracts_en", "INFERRED. CCF fiber tracts most traversed by Allen wild-type streamlines from each source region (mean fraction of all streamline vertices; n = experiments with streamlines). Not tractography of exposed animals.")
+```
+
+## Top destinations by contrast
+
+```{python}
+edges = read_table("network_inference", "edges.tsv")
+for (c, d), sub in edges.groupby(["contrast", "direction"], sort=False):
+    display(Markdown(f"**{c} · {d}**"))
+    show_table(sub[["target", "weight_ipsi", "weight_contra", "vulnerability_z", "perm_p", "perm_q_BH", "combined_total"]]
+               .rename(columns={"perm_p": "pvalue"}), n=10)
+```
+
+## Donor sensitivity
+
+```{python}
+sens = read_table("network_inference", "donor_sensitivity.tsv")
+show_table(sens, n=60)
+```
+
+The same vulnerability score was recomputed in the other Zhuang donors (ABCA-1, -3, -4). Spearman correlation across destinations and overlap of the top 15 combined destinations indicate whether the ranking depends on a single donor.
+
+## Limitations
+
+```{python}
+display(Markdown("\n".join(f"- {x}" for x in r["limitations"])))
+```
+
+[Edges](downloads/network_inference/edges.tsv) ·
+[Destinations](downloads/network_inference/destinations.tsv) ·
+[Tracts](downloads/network_inference/tracts_by_source.tsv) ·
+[Allen experiments](downloads/network_inference/allen_experiments.tsv) ·
+[Connectivity by target](downloads/network_inference/connectivity_by_target.tsv) ·
+[Permutations](downloads/network_inference/permutations.json) ·
+[Summary](downloads/network_inference/resumen.json) ·
+[Validation](downloads/network_inference/validation.json) ·
+[Code](downloads/code/analyze_network_inference.py)

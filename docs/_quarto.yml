@@ -19,6 +19,7 @@ project:
   - cortex_viewer.qmd
   - hippocampus_viewer.qmd
   - olfactory_viewer.qmd
+  - network_inference.qmd
   - spatial_explorer.qmd
   - spatial_bayes.qmd
   - reproducibility.qmd
@@ -77,6 +78,8 @@ website:
         text: Hippocampus · ozone
       - href: olfactory_viewer.qmd
         text: Olfactory bulb · PM2.5
+      - href: network_inference.qmd
+        text: Inferred networks & tracts · INFERRED
     - href: reproducibility.qmd
       text: Data & code
     - href: defense.qmd
