@@ -4,8 +4,11 @@
   "use strict";
   var D = window.FINDINGS_DATA || {};
   var hasPlotly = typeof window.Plotly !== "undefined";
-  var C = { teal: "#0b6971", rust: "#b65531", gold: "#987126", ink: "#142c35", muted: "#7d8e91", grey: "#c9d2d1", violet: "#6c5fa8" };
-  var FONT = { family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 17, color: C.ink };
+  // Palette: divergent arms for direction (up red / down blue), validated categorical order for
+  // series (blue, orange, aqua; never cycled), recessive grey grid. See findings.css.
+  var C = { up: "#dc3c3d", down: "#1757ac", blue: "#257de0", orange: "#f47230", aqua: "#00b894", violet: "#6a4ce2",
+            ink: "#191919", muted: "#666666", grey: "#c2c2c2", grid: "#e7e7e7", zero: "#8a8a8a", ns: "#d4d4d4" };
+  var FONT = { family: "system-ui, -apple-system, Segoe UI, Helvetica Neue, Arial, sans-serif", size: 17, color: C.ink };
   var CONFIG = { displaylogo: false, responsive: false, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"], toImageButtonOptions: { format: "png", scale: 2 } };
 
   function el(tag, attrs, text) {
@@ -76,7 +79,7 @@
   });
 
   /* ---------------------------------------------------------------- workflow */
-  var KIND = { fuente: "#0b6971", excluido: "#9aa5a7", referencia: "#6c5fa8", proceso: "#987126", modelo: "#b65531", integracion: "#c78a2c", producto: "#103d49" };
+  var KIND = { fuente: "#257de0", excluido: "#a3a3a3", referencia: "#6a4ce2", proceso: "#f2a600", modelo: "#f47230", integracion: "#00b894", producto: "#0e3d7e" };
   var KIND_ES = { fuente: "Fuente de exposición", excluido: "Descartado / sin datos", referencia: "Referencia no expuesta", proceso: "Procesamiento", modelo: "Modelo estadístico", integracion: "Integración inferida", producto: "Producto" };
   function drawWorkflow() {
     var host = document.getElementById("wf-diagram");
@@ -101,15 +104,15 @@
       });
     });
     var defs = svg("defs"), mk = svg("marker", { id: "wf-arrow", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
-    mk.appendChild(svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "#7d9496" })); defs.appendChild(mk); root.insertBefore(defs, root.firstChild);
+    mk.appendChild(svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "#8a8a8a" })); defs.appendChild(mk); root.insertBefore(defs, root.firstChild);
     var gs = {};
     nodes.forEach(function (n) {
       var g = svg("g", { "class": "wf-node", tabindex: "0", role: "button", "aria-label": n.title + ": " + n.sub, transform: "translate(" + n.x + "," + (n.y + OY) + ")" });
-      g.appendChild(svg("rect", { width: W, height: H, rx: 7, fill: n.kind === "excluido" ? "#f1f3f3" : "#ffffff", stroke: KIND[n.kind] }));
+      g.appendChild(svg("rect", { width: W, height: H, rx: 7, fill: n.kind === "excluido" ? "#f3f3f3" : "#ffffff", stroke: KIND[n.kind] }));
       g.appendChild(svg("rect", { width: 7, height: H, rx: 3, fill: KIND[n.kind], stroke: "none" }));
-      var t1 = svg("text", { x: 15, y: 20, "font-size": n.title.length > 21 ? 12.5 : 14.5, "font-weight": 700, fill: "#142c35" }); t1.textContent = n.title;
-      var t2 = svg("text", { x: 15, y: 38, "font-size": n.sub.length > 28 ? 10.5 : 12, fill: "#52636b" }); t2.textContent = n.sub;
-      if (n.kind === "excluido") { t1.setAttribute("text-decoration", "line-through"); t1.setAttribute("fill", "#6c7a7d"); }
+      var t1 = svg("text", { x: 15, y: 20, "font-size": n.title.length > 21 ? 12.5 : 14.5, "font-weight": 700, fill: "#191919" }); t1.textContent = n.title;
+      var t2 = svg("text", { x: 15, y: 38, "font-size": n.sub.length > 28 ? 10.5 : 12, fill: "#555555" }); t2.textContent = n.sub;
+      if (n.kind === "excluido") { t1.setAttribute("text-decoration", "line-through"); t1.setAttribute("fill", "#666666"); }
       g.append(t1, t2);
       g.addEventListener("click", function () { select(n.id); });
       g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); select(n.id); } });
@@ -156,7 +159,8 @@
 
   /* ---------------------------------------------------------------- charts */
   function base(extra) {
-    var l = { font: FONT, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#ffffff", margin: { l: 70, r: 24, t: 30, b: 60 }, hoverlabel: { font: { family: FONT.family, size: 14 } } };
+    var l = { font: FONT, paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#ffffff", margin: { l: 70, r: 24, t: 30, b: 60 }, hoverlabel: { font: { family: FONT.family, size: 14 } }, barcornerradius: 4, bargap: 0.25,
+      xaxis: { gridcolor: C.grid, linecolor: C.grey, zerolinecolor: C.zero }, yaxis: { gridcolor: C.grid, linecolor: C.grey, zerolinecolor: C.zero } };
     Object.keys(extra || {}).forEach(function (k) { l[k] = extra[k]; });
     return l;
   }
@@ -172,9 +176,9 @@
       var o = D.overview.slice().reverse(), lab = o.map(function (r) { return r.l; });
       var hov = o.map(function (r) { return r.l + "<br>n: " + r.n + "<br>↑ " + r.up + " · ↓ " + r.down + " · total " + (r.up + r.down); });
       plot("plot-overview", [
-        { type: "bar", orientation: "h", y: lab, x: o.map(function (r) { return r.up; }), name: "↑ en expuestos", marker: { color: C.rust }, hovertext: hov, hoverinfo: "text" },
-        { type: "bar", orientation: "h", y: lab, x: o.map(function (r) { return r.down; }), name: "↓ en expuestos", marker: { color: C.teal }, hovertext: hov, hoverinfo: "text" }
-      ], base({ barmode: "stack", margin: { l: 300, r: 30, t: 40, b: 60 }, xaxis: { title: { text: "genes / miRNA con FDR < 0,05" }, gridcolor: "#e6ecea" },
+        { type: "bar", orientation: "h", y: lab, x: o.map(function (r) { return r.up; }), name: "↑ en expuestos", marker: { color: C.up, line: { color: "#fff", width: 2 } }, hovertext: hov, hoverinfo: "text" },
+        { type: "bar", orientation: "h", y: lab, x: o.map(function (r) { return r.down; }), name: "↓ en expuestos", marker: { color: C.down, line: { color: "#fff", width: 2 } }, hovertext: hov, hoverinfo: "text" }
+      ], base({ barmode: "stack", margin: { l: 300, r: 30, t: 40, b: 60 }, xaxis: { title: { text: "genes / miRNA con FDR < 0,05" }, gridcolor: C.grid },
         legend: { orientation: "h", x: .5, xanchor: "center", y: 1.08 },
         updatemenus: [{ type: "buttons", direction: "right", x: 1, xanchor: "right", y: -0.12, buttons: [
           { label: "Escala lineal", method: "relayout", args: [{ "xaxis.type": "linear" }] },
@@ -197,42 +201,42 @@
           if (q && v.g[i].toLowerCase() === q) { hit.x.push(v.x[i]); hit.y.push(v.y[i]); hit.t.push(v.g[i]); }
         }
         var traces = [
-          { type: "scattergl", mode: "markers", x: ns.x, y: ns.y, text: ns.t, hoverinfo: "text", name: "FDR ≥ 0,05", marker: { color: C.grey, size: 5 } },
-          { type: "scattergl", mode: "markers", x: s.x, y: s.y, text: s.t, hoverinfo: "text", name: "FDR < 0,05", marker: { color: C.rust, size: 7, opacity: .85 } }
+          { type: "scattergl", mode: "markers", x: ns.x, y: ns.y, text: ns.t, hoverinfo: "text", name: "FDR ≥ 0,05", marker: { color: C.ns, size: 5 } },
+          { type: "scattergl", mode: "markers", x: s.x, y: s.y, text: s.t, hoverinfo: "text", name: "FDR < 0,05", marker: { color: s.x.map(function (x) { return x > 0 ? C.up : C.down; }), size: 8, opacity: .85 } }
         ];
         if (hit.x.length) traces.push({ type: "scatter", mode: "markers+text", x: hit.x, y: hit.y, text: hit.t, textposition: "top center", textfont: { size: 18, color: C.ink }, hoverinfo: "skip", name: "búsqueda", marker: { color: "rgba(0,0,0,0)", size: 20, line: { color: C.ink, width: 2.5 } } });
         info.textContent = v.n_sig + " significativos de " + v.n_total.toLocaleString("es") + " evaluados · " + v.n_shown.toLocaleString("es") + " puntos mostrados" + (q ? (hit.x.length ? " · «" + inp.value + "» encontrado" : " · «" + inp.value + "» no está entre los puntos mostrados") : "");
-        plot("plot-volcano", traces, base({ xaxis: { title: { text: v.xlab }, zeroline: true, zerolinecolor: "#9fb3b4", gridcolor: "#eef2f1" }, yaxis: { title: { text: "−log10 p" }, gridcolor: "#eef2f1" }, legend: { orientation: "h", x: 1, xanchor: "right", y: 1.06 } }));
+        plot("plot-volcano", traces, base({ xaxis: { title: { text: v.xlab }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, yaxis: { title: { text: "−log10 p" }, gridcolor: C.grid }, legend: { orientation: "h", x: 1, xanchor: "right", y: 1.06 } }));
       }
       draw();
     },
     "plot-hy": function () {
       var f = D.forest;
       plot("plot-hy", [{ type: "scatter", mode: "markers", y: f.g, x: f.x, error_x: { type: "data", symmetric: false, array: f.hi.map(function (h, i) { return h - f.x[i]; }), arrayminus: f.x.map(function (x, i) { return x - f.lo[i]; }), color: C.muted, thickness: 1.6 },
-        marker: { size: 12, color: f.x.map(function (x) { return x > 0 ? C.rust : C.teal; }) },
+        marker: { size: 12, color: f.x.map(function (x) { return x > 0 ? C.up : C.down; }) },
         text: f.g.map(function (g, i) { return "<b>" + g + "</b><br>log2FC " + f.x[i] + " [" + f.lo[i] + ", " + f.hi[i] + "]<br>q = " + f.q[i]; }), hoverinfo: "text" }],
-        base({ margin: { l: 140, r: 20, t: 20, b: 60 }, xaxis: { title: { text: "log2FC PM vs FA (IC 95 % puntual)" }, zeroline: true, zerolinecolor: "#52636b", gridcolor: "#eef2f1" }, showlegend: false }));
+        base({ margin: { l: 140, r: 20, t: 20, b: 60 }, xaxis: { title: { text: "log2FC PM vs FA (IC 95 % puntual)" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, showlegend: false }));
     },
     "plot-aca": function () {
       var f = D.aca_top;
       plot("plot-aca", [{ type: "scatter", mode: "markers", y: f.g, x: f.x, error_x: { type: "data", symmetric: false, array: f.hi.map(function (h, i) { return h - f.x[i]; }), arrayminus: f.x.map(function (x, i) { return x - f.lo[i]; }), color: C.muted, thickness: 1.6 },
-        marker: { size: 11, color: f.x.map(function (x) { return x > 0 ? C.rust : C.teal; }) },
+        marker: { size: 11, color: f.x.map(function (x) { return x > 0 ? C.up : C.down; }) },
         text: f.g.map(function (g, i) { return "<b>" + g + "</b><br>log2FC " + f.x[i] + " [" + f.lo[i] + ", " + f.hi[i] + "]<br>q = " + f.q[i]; }), hoverinfo: "text" }],
-        base({ margin: { l: 110, r: 20, t: 10, b: 50 }, xaxis: { title: { text: "log2FC PM vs PBS" }, zeroline: true, zerolinecolor: "#52636b", gridcolor: "#eef2f1" }, showlegend: false }));
+        base({ margin: { l: 110, r: 20, t: 10, b: 50 }, xaxis: { title: { text: "log2FC PM vs PBS" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, showlegend: false }));
     },
     "plot-repro": function () {
       var r = D.repro;
       plot("plot-repro", [
-        { type: "bar", x: r.contrasts, y: r.paper, name: "Publicado", marker: { color: C.gold }, text: r.paper, textposition: "outside" },
-        { type: "bar", x: r.contrasts, y: r.refit, name: "Reajuste", marker: { color: C.teal }, text: r.refit, textposition: "outside" }
-      ], base({ barmode: "group", yaxis: { title: { text: "genes FDR < 0,05 vs PBS" }, gridcolor: "#eef2f1", range: [0, 1450] }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
+        { type: "bar", x: r.contrasts, y: r.paper, name: "Publicado", marker: { color: C.orange }, text: r.paper, textposition: "outside" },
+        { type: "bar", x: r.contrasts, y: r.refit, name: "Reajuste", marker: { color: C.blue }, text: r.refit, textposition: "outside" }
+      ], base({ barmode: "group", yaxis: { title: { text: "genes FDR < 0,05 vs PBS" }, gridcolor: C.grid, range: [0, 1450] }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
     },
     "plot-ozone": function () {
       var o = D.ozone;
       plot("plot-ozone", [
-        { type: "bar", x: o.labels, y: o.up, name: "↑ con O₃", marker: { color: C.rust } },
-        { type: "bar", x: o.labels, y: o.down, name: "↓ con O₃", marker: { color: C.teal } }
-      ], base({ barmode: "stack", yaxis: { title: { text: "genes FDR < 0,05" }, gridcolor: "#eef2f1" }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
+        { type: "bar", x: o.labels, y: o.up, name: "↑ con O₃", marker: { color: C.up, line: { color: "#fff", width: 2 } } },
+        { type: "bar", x: o.labels, y: o.down, name: "↓ con O₃", marker: { color: C.down, line: { color: "#fff", width: 2 } } }
+      ], base({ barmode: "stack", yaxis: { title: { text: "genes FDR < 0,05" }, gridcolor: C.grid }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
     },
     "plot-ryr3": function () {
       var r = D.ryr3, order = ["M3_E3", "M3_E4", "M17_E3", "M17_E4"], lab = { M3_E3: "3 m · APOE3", M3_E4: "3 m · APOE4", M17_E3: "17 m · APOE3", M17_E4: "17 m · APOE4" };
@@ -245,34 +249,34 @@
           var jit = ((i * 37) % 7 - 3) * 0.025;
           xs.push(k + (j ? 0.18 : -0.18) + jit); ys.push(y); tx.push(r.sample[i] + " · " + lab[order[k]] + " · " + (ex === "O3" ? "O₃" : "aire filtrado") + "<br>log2(1+conteo) = " + y);
         });
-        traces.push({ type: "scatter", mode: "markers", x: xs, y: ys, text: tx, hoverinfo: "text", name: ex === "O3" ? "O₃" : "Aire filtrado", marker: { size: 13, color: ex === "O3" ? C.rust : C.teal, line: { color: "#fff", width: 1 } } });
+        traces.push({ type: "scatter", mode: "markers", x: xs, y: ys, text: tx, hoverinfo: "text", name: ex === "O3" ? "O₃" : "Aire filtrado", marker: { size: 13, color: ex === "O3" ? C.orange : C.blue, line: { color: "#fff", width: 1 } } });
         order.forEach(function (g, k) {
           var v = r.y.filter(function (y, i) { return r.exposure[i] === ex && r.age[i] + "_" + r.genotype[i] === g; });
           var m = v.reduce(function (a, b) { return a + b; }, 0) / v.length, x0 = k + (j ? 0.18 : -0.18);
-          shapes.push({ type: "line", x0: x0 - .13, x1: x0 + .13, y0: m, y1: m, line: { color: ex === "O3" ? C.rust : C.teal, width: 3 } });
+          shapes.push({ type: "line", x0: x0 - .13, x1: x0 + .13, y0: m, y1: m, line: { color: ex === "O3" ? C.orange : C.blue, width: 3 } });
         });
       });
-      plot("plot-ryr3", traces, base({ shapes: shapes, xaxis: { tickvals: [0, 1, 2, 3], ticktext: order.map(function (g) { return lab[g]; }), range: [-.6, 3.6] }, yaxis: { title: { text: "Ryr3 · log2(1 + conteo normalizado)" }, gridcolor: "#eef2f1" }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.08 } }));
+      plot("plot-ryr3", traces, base({ shapes: shapes, xaxis: { tickvals: [0, 1, 2, 3], ticktext: order.map(function (g) { return lab[g]; }), range: [-.6, 3.6] }, yaxis: { title: { text: "Ryr3 · log2(1 + conteo normalizado)" }, gridcolor: C.grid }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.08 } }));
     },
     "plot-mob": function () {
-      var m = D.mob, cats = [["ambas", C.ink], ["solo 3 mg/kg", C.teal], ["solo 10 mg/kg", C.rust]];
+      var m = D.mob, cats = [["ambas", C.blue], ["solo 3 mg/kg", C.aqua], ["solo 10 mg/kg", C.orange]];
       plot("plot-mob", cats.map(function (c) {
         var idx = m.c.map(function (v, i) { return v === c[0] ? i : -1; }).filter(function (i) { return i >= 0; });
         return { type: "scatter", mode: "markers", name: "FDR < 0,05 en " + c[0].replace("solo ", "sólo "), x: idx.map(function (i) { return m.x[i]; }), y: idx.map(function (i) { return m.y[i]; }),
           text: idx.map(function (i) { return "<b>" + m.g[i] + "</b><br>3 mg/kg: " + m.x[i] + "<br>10 mg/kg: " + m.y[i]; }), hoverinfo: "text", marker: { size: c[0] === "ambas" ? 12 : 8, color: c[1], opacity: .8 } };
-      }), base({ xaxis: { title: { text: "log2FC 3 mg/kg (lote 1)" }, zeroline: true, zerolinecolor: "#52636b", gridcolor: "#eef2f1" }, yaxis: { title: { text: "log2FC 10 mg/kg (lote 2)" }, zeroline: true, zerolinecolor: "#52636b", gridcolor: "#eef2f1" }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
+      }), base({ xaxis: { title: { text: "log2FC 3 mg/kg (lote 1)" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, yaxis: { title: { text: "log2FC 10 mg/kg (lote 2)" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
     },
     "plot-network": function () {
       var n = D.network;
       plot("plot-network", [
         { type: "scatter", mode: "markers", name: "Nula (media ± 1,96 DE)", y: n.label, x: n.mu, error_x: { type: "data", array: n.sd.map(function (s) { return 1.96 * s; }), color: C.grey, thickness: 6, width: 0 }, marker: { color: C.muted, size: 9 }, hoverinfo: "skip" },
-        { type: "scatter", mode: "markers", name: "Observado", y: n.label, x: n.obs, marker: { color: C.rust, size: 16, symbol: "diamond" }, text: n.label.map(function (l, i) { return l + "<br>observado " + n.obs[i] + "<br>p permutación = " + n.p[i]; }), hoverinfo: "text" }
-      ], base({ margin: { l: 230, r: 20, t: 30, b: 60 }, xaxis: { title: { text: "vulnerabilidad ponderada (unidades z)" }, zeroline: true, zerolinecolor: "#9fb3b4", gridcolor: "#eef2f1" }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
+        { type: "scatter", mode: "markers", name: "Observado", y: n.label, x: n.obs, marker: { color: C.orange, size: 16, symbol: "diamond", line: { color: "#fff", width: 1 } }, text: n.label.map(function (l, i) { return l + "<br>observado " + n.obs[i] + "<br>p permutación = " + n.p[i]; }), hoverinfo: "text" }
+      ], base({ margin: { l: 230, r: 20, t: 30, b: 60 }, xaxis: { title: { text: "vulnerabilidad ponderada (unidades z)" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
     },
     "plot-gse292770": function () {
       var q = D.gse292770;
-      plot("plot-gse292770", [{ type: "bar", x: q.sample, y: q.f, marker: { color: q.sample.map(function (s) { return /^PM/.test(s) ? C.rust : C.teal; }) }, text: q.f.map(function (f) { return f.toFixed(2).replace(".", ","); }), textposition: "outside", hovertemplate: "%{x}<br>fracción asignada %{y}<extra></extra>" }],
-        base({ margin: { l: 70, r: 10, t: 20, b: 110 }, yaxis: { title: { text: "fracción de lecturas asignadas a genes" }, range: [0, .85], gridcolor: "#eef2f1" }, xaxis: { tickangle: -45 }, showlegend: false }));
+      plot("plot-gse292770", [{ type: "bar", x: q.sample, y: q.f, marker: { color: q.sample.map(function (s) { return /^PM/.test(s) ? C.orange : C.blue; }) }, text: q.f.map(function (f) { return f.toFixed(2).replace(".", ","); }), textposition: "outside", hovertemplate: "%{x}<br>fracción asignada %{y}<extra></extra>" }],
+        base({ margin: { l: 70, r: 10, t: 20, b: 110 }, yaxis: { title: { text: "fracción de lecturas asignadas a genes" }, range: [0, .85], gridcolor: C.grid }, xaxis: { tickangle: -45 }, showlegend: false }));
     }
   };
 

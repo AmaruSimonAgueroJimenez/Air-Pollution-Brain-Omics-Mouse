@@ -81,7 +81,7 @@
     "href": "findings.html#volcan",
     "title": "Contaminación del aire y cerebro de ratón",
     "section": "Explorador de efectos (volcán)",
-    "text": "Explorador de efectos (volcán)\n\n Contraste \n Buscar gen \n \n\n\nCada punto es un gen (o miRNA). Rojo: FDR &lt; 0,05. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209); las tablas completas están en results/.\n\nEl explorador permite revisar en vivo cualquier contraste. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono."
+    "text": "Explorador de efectos (volcán)\n\n Contraste \n Buscar gen \n \n\n\nCada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209); las tablas completas están en results/.\n\nEl explorador permite revisar en vivo cualquier contraste. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono."
   },
   {
     "objectID": "findings.html#hipotalamo",
@@ -154,6 +154,27 @@
     "text": "Red de proyecciones inferida: ningún conjunto supera p &lt; 0,05\n04 · Integración · Allen Connectivity [16] × MERFISH [13]\n\nVulnerabilidad ponderada observada (◆) frente a la nula de 10.000 conjuntos aleatorios emparejados (media ± 1,96 DE). p de permutación al pasar el cursor.\n\ncombinado(s→t) = w(s,t) · V(t)\n\nw: fracción de proyección de la región fuente s a la diana t.\nV: expresión basal estandarizada de los genes FDR del contraste en t.\nSólo 5 conjuntos con ≥ 3 genes en el panel; p mínimo = 0,055.\n\ninferido\n\n\n\nLa pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p &lt; 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto."
   },
   {
+    "objectID": "findings.html#destacados-3d-1",
+    "href": "findings.html#destacados-3d-1",
+    "title": "Contaminación del aire y cerebro de ratón",
+    "section": "Modelos 3D destacados · hipotálamo y corteza",
+    "text": "Modelos 3D destacados · hipotálamo y corteza\n04 · Integración · capturas de los visores\n\nHipotálamo · Tll1. Izquierda: conteos MERFISH medidos (37.811 células, donante no expuesto). Derecha: escenario PM₂.₅ = referencia × 2β. Superficies: fórnix, comisura anterior, cápsula interna y otros tractos CCF. medido simulado\nCorteza cingulada · Fosb. 14.582 células de ACA en el cerebro completo, con cuerpo calloso, cíngulo y las 5 trayectorias Allen inyectadas en ACA (ratones no expuestos). medido simulado\n\nPanel izquierdo = medido; derecho = simulado con el efecto bulk uniforme de la región. No indica qué células responden.\n\nEstas capturas provienen de los mismos visores interactivos de la diapositiva «Visores 3D», fijadas con scripts/capture_report_3d.py y usadas también en el informe escrito. En cada par, el panel izquierdo muestra la expresión medida en el atlas MERFISH de un ratón no expuesto y el derecho el escenario simulado, que multiplica cada célula por el efecto bulk regularizado de la región (Tll1 ≈ 0,43×; Fosb ≈ 2×). Los tractos son superficies anatómicas del CCFv3 y las líneas finas son trayectorias de proyección de ratones silvestres del Allen Connectivity Atlas."
+  },
+  {
+    "objectID": "findings.html#destacados-3d-2",
+    "href": "findings.html#destacados-3d-2",
+    "title": "Contaminación del aire y cerebro de ratón",
+    "section": "Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio",
+    "text": "Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio\n04 · Integración · capturas de los visores\n\nHipocampo · O₃ 3 m APOE4 · Epha6. CA1–CA3 y giro dentado (53.028 células) con fimbria/álveo, fórnix y comisuras hipocampales; escenario O₃ simulado (↓). medido simulado\nBulbo olfatorio · 10 mg/kg · Gfap. 78.187 células del bulbo principal con tracto olfatorio lateral y capa del nervio olfatorio; escenario PM₂.₅ simulado (↑). medido simulado\n\nDosis y lote están confundidos en bulbo olfatorio; la concentración en 3 m · APOE4 no es una interacción demostrada.\n\nEpha6 es uno de los genes del panel MERFISH con FDR &lt; 0,05 en el estrato de ozono de 3 meses con APOE4, y disminuye en los expuestos. Gfap, marcador astroglial, sube con la dosis de 10 mg/kg en bulbo olfatorio. En ambos casos el escenario es un multiplicador uniforme sobre la referencia no expuesta: sirve para ver dónde se expresa basalmente el gen, no para afirmar qué células cambiaron."
+  },
+  {
+    "objectID": "findings.html#destacados-3d-3",
+    "href": "findings.html#destacados-3d-3",
+    "title": "Contaminación del aire y cerebro de ratón",
+    "section": "Modelos 3D destacados · red de proyecciones inferida",
+    "text": "Modelos 3D destacados · red de proyecciones inferida\n04 · Integración · capturas de los visores\n\nDesde la corteza cingulada (genes ↑). Destinos coloreados por w·V (rojo positivo, azul negativo) y trayectorias Allen. inferido\nDesde el hipocampo (O₃ 3 m APOE4, genes ↓). Mismo puntaje combinado; sólo 4 genes del conjunto están en el panel. inferido\n\nConectividad de ratones no expuestos × expresión basal de un atlas no expuesto: ningún conjunto alcanza p &lt; 0,05.\n\nLa red combina el volumen de proyección normalizado de experimentos Allen de tipo silvestre con la expresión basal estandarizada de los genes afectados en cada región destino. Es una herramienta para generar hipótesis anatómicas: no mide propagación de la exposición, no es causal y ninguna de las pruebas de permutación es significativa."
+  },
+  {
     "objectID": "findings.html#visores",
     "href": "findings.html#visores",
     "title": "Contaminación del aire y cerebro de ratón",
@@ -193,7 +214,7 @@
     "href": "findings.html#reproducibilidad",
     "title": "Contaminación del aire y cerebro de ratón",
     "section": "Reproducibilidad",
-    "text": "Reproducibilidad\n\n\n# 1. datos (manifiesto + MD5)\npython3 scripts/download_data.py\npython3 scripts/fetch_geo_candidates.py\npython3 scripts/download_spatial_atlas.py\n# 2. análisis\npython3 scripts/run_analysis.py\nRscript scripts/analyze_ozone.R\npython3 scripts/analyze_network_inference.py\n# 3. verificación e informe\npython3 scripts/verify_repository.py\npython3 scripts/render_docs.py\npython3 scripts/build_findings_slides.py --render\n\n\n\n\n\n\nRepositorio\nGitHub · Air-Pollution-Brain-Omics-Mouse\n\n\nInforme\nsitio Quarto (ES)\n\n\nPython\n3.14.3 · PyDESeq2 0.5.4 · pandas 2.3.3 · GSEApy 1.3.1 · Plotly 6.6.0\n\n\nR\nR 4.5.2 · DESeq2 1.50.2 · limma · apeglm\n\n\nCuantificación\nfastp · Salmon 2.5.1 · GENCODE M25\n\n\nRender\nQuarto 1.10 · Reveal.js\n\n\nEstas diapositivas\ncommit base 71caa4c; números leídos de 32 archivos de results/ con SHA-256 en results/findings_slides/manifest.json\n\n\n\n\n\n\n\nTodo el flujo es reproducible desde los repositorios públicos. Las versiones de paquetes están en metadata/analysis_environment.json y requirements-analysis.txt; las sesiones R en results/*/R_session_info.txt. El manifiesto de estas diapositivas registra el hash SHA-256 de cada tabla de resultados leída, de modo que cualquier cambio en los resultados es detectable."
+    "text": "Reproducibilidad\n\n\n# 1. datos (manifiesto + MD5)\npython3 scripts/download_data.py\npython3 scripts/fetch_geo_candidates.py\npython3 scripts/download_spatial_atlas.py\n# 2. análisis\npython3 scripts/run_analysis.py\nRscript scripts/analyze_ozone.R\npython3 scripts/analyze_network_inference.py\n# 3. verificación e informe\npython3 scripts/verify_repository.py\npython3 scripts/render_docs.py\npython3 scripts/build_findings_slides.py --render\n\n\n\n\n\n\nRepositorio\nGitHub · Air-Pollution-Brain-Omics-Mouse\n\n\nInforme\nsitio Quarto (ES)\n\n\nPython\n3.14.3 · PyDESeq2 0.5.4 · pandas 2.3.3 · GSEApy 1.3.1 · Plotly 6.6.0\n\n\nR\nR 4.5.2 · DESeq2 1.50.2 · limma · apeglm\n\n\nCuantificación\nfastp · Salmon 2.5.1 · GENCODE M25\n\n\nRender\nQuarto 1.10 · Reveal.js\n\n\nEstas diapositivas\ncommit base acf96f1; números leídos de 42 archivos de results/ con SHA-256 en results/findings_slides/manifest.json\n\n\n\n\n\n\n\nTodo el flujo es reproducible desde los repositorios públicos. Las versiones de paquetes están en metadata/analysis_environment.json y requirements-analysis.txt; las sesiones R en results/*/R_session_info.txt. El manifiesto de estas diapositivas registra el hash SHA-256 de cada tabla de resultados leída, de modo que cualquier cambio en los resultados es detectable."
   },
   {
     "objectID": "findings.html#bibliografia",
@@ -698,6 +719,13 @@
     "title": "Contaminación atmosférica y cerebro del ratón",
     "section": "Presentación de hallazgos principales",
     "text": "Presentación de hallazgos principales\nDiapositivas interactivas que resumen los hallazgos principales del proyecto: resultados medidos en animales expuestos a PM2.5 y ozono, reproducciones de los artículos originales y resultados inferidos a partir de atlas y conectividad. Cada cifra se lee de los archivos de results/ y las etiquetas de color separan los tres niveles de evidencia. Disponible solo en español.\nAbrir la presentación de hallazgos (slides interactivas)"
+  },
+  {
+    "objectID": "index.html#informe-detallado-de-resultados",
+    "href": "index.html#informe-detallado-de-resultados",
+    "title": "Contaminación atmosférica y cerebro del ratón",
+    "section": "Informe detallado de resultados",
+    "text": "Informe detallado de resultados\nInforme escrito (diciembre de 2026) con los métodos, los resultados de cada tejido y exposición, las reproducciones de los artículos originales, la red inferida y capturas de los visores 3D. Todas las figuras son propias del proyecto; las cifras se leen de los archivos de results/ y el apéndice lista los archivos fuente con su SHA-256.\nInforme detallado de resultados (PDF) Versión HTML"
   },
   {
     "objectID": "index.html#presentación-para-defensa",

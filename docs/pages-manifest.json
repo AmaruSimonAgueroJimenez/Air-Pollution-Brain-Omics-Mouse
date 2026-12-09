@@ -10,8 +10,8 @@
     },
     {
       "path": "advanced_results.html",
-      "bytes": 74653,
-      "sha256": "f55a2306f3cbb8c93a531cd162e90a6744d602b56461f4ffbbdbafa02e349265"
+      "bytes": 75031,
+      "sha256": "20be0104248ceb0d0ef965cc013442883847a5a3ca999203f7f3e10118f72cf6"
     },
     {
       "path": "assets/defense-slides/defense.css",
@@ -2540,13 +2540,58 @@
     },
     {
       "path": "assets/findings-slides/findings.css",
-      "bytes": 10075,
-      "sha256": "625be1a0b11cd2b357a02211f45ac39919aac39497824cf22460d02692dd28f2"
+      "bytes": 12561,
+      "sha256": "a6238559ecd3c5211681ed7b5a048fed6ead351be2913ea23ba91b0b04131117"
     },
     {
       "path": "assets/findings-slides/findings.js",
-      "bytes": 23790,
-      "sha256": "9bd51f8ae9b834785453595656549b3b5d08fdbee1d7d439aa5ec87777827893"
+      "bytes": 24449,
+      "sha256": "610b7ce971156787de038128fa6f698cf932384a5a57ae2a308bb479c1113ec8"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_01_hipotalamo_Tll1_tractos.jpg",
+      "bytes": 113653,
+      "sha256": "d974d3e637483881de8ece06d361602f6129f89aa9d7505317f6971391f9a8ab"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_02_hipotalamo_Tll1_cerebro_completo.jpg",
+      "bytes": 129510,
+      "sha256": "51c628ba15c39854a426461a7264625a9a2e2c6882b3950f4d247ab946224687"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_03_corteza_Fosb_tractos.jpg",
+      "bytes": 97113,
+      "sha256": "6ff3eed9f8d5b6f4507bae60dac996d560046830af7c8decacb33373f261728b"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_04_corteza_Fosb_conectividad_cerebro.jpg",
+      "bytes": 115704,
+      "sha256": "cfe5fdbb9e68e7f484f9599724c5feb4f2bfb293b74a77f68f7076b848152088"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.jpg",
+      "bytes": 137273,
+      "sha256": "b01535593d27eff56a7e055ad776f85445d341798ecc60e45d0489a6e16fe233"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_06_bulbo_10mgkg_Gfap_LOT.jpg",
+      "bytes": 132569,
+      "sha256": "af7013ab7b7baf3dcc6dfc7c9fd7e134150b3ba360fa35cef32ebbe5d79c909b"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_07_red_ACA_up.jpg",
+      "bytes": 99033,
+      "sha256": "422e9284076b57423771854a25ae67b2bf0ac7498605e78d13435c4caec18eab"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_08_red_HIP_M3E4_down.jpg",
+      "bytes": 93508,
+      "sha256": "8d3a27cb85a81ae954cf289720582842ef182a8db6107792c391fe19d12fc60d"
+    },
+    {
+      "path": "assets/findings-slides/img/3d_09_bulbo_10mgkg_Gfap_cerebro.jpg",
+      "bytes": 89113,
+      "sha256": "26a235bfeaa08a8ed157fa84e6d279854b7901018f6647e38e99c872e9b4d997"
     },
     {
       "path": "assets/report.css",
@@ -25380,13 +25425,13 @@
     },
     {
       "path": "cortex.html",
-      "bytes": 83626,
-      "sha256": "fd9445ab05ca8a72f54d393ba40f2cf89c0792f011c61800ccf1a031a9590f4f"
+      "bytes": 84004,
+      "sha256": "60d98f54fa69b5c354119973fedc18f17348926c65fb487c136d7088703d2500"
     },
     {
       "path": "cortex_viewer.html",
-      "bytes": 57996,
-      "sha256": "47e1a0337f72346e501401eb9142c9eecff9d704938bdcade7f89e7ab7e18069"
+      "bytes": 58374,
+      "sha256": "1f333313757f99252d2c86d39ebda6d537acce3b0ab7911c8d339bba8e61b2ef"
     },
     {
       "path": "defense.html",
@@ -25650,8 +25695,8 @@
     },
     {
       "path": "downloads/code/build_findings_slides.py",
-      "bytes": 83474,
-      "sha256": "e926dcbbd2518ad1648ddfc7c2eb690b4eb59779099d30fed447b4cc91088508"
+      "bytes": 88662,
+      "sha256": "8fd049be1e55813bc8b00fa8db067731b405045a4a3355fd7728e82aaf63329f"
     },
     {
       "path": "downloads/code/build_gene_annotation_assets.py",
@@ -25674,6 +25719,11 @@
       "sha256": "041bcef0a596a25e630e15cd9a4fac1de5673a82b6614e47487dc03ed05d169a"
     },
     {
+      "path": "downloads/code/build_results_report.py",
+      "bytes": 88190,
+      "sha256": "a7127769792918311bb84465b67c6b4f566bb569a1c96168caec43e59cb3bf41"
+    },
+    {
       "path": "downloads/code/build_spatial_sections.py",
       "bytes": 37569,
       "sha256": "1ac97ca054ad728a03f0f55e01c5fc3f4243ac8c9d95bf59de0fb57019848c15"
@@ -25682,6 +25732,11 @@
       "path": "downloads/code/build_spatial_viewer.py",
       "bytes": 14318,
       "sha256": "a63bee45a79daf14037f60ebe7a8c22c4cdf7349fd24d5687445c00475bb7379"
+    },
+    {
+      "path": "downloads/code/capture_report_3d.py",
+      "bytes": 13769,
+      "sha256": "5edc69e6afa76858aed86d6aee58f1c00e83e826cef893c24f8dba6bdabe30bf"
     },
     {
       "path": "downloads/code/defense_explanatory_content.py",
@@ -26425,8 +26480,8 @@
     },
     {
       "path": "downloads/findings_slides/manifest.json",
-      "bytes": 8532,
-      "sha256": "c0345ae22c6e7611443124209ed8a06df938f8d72ac062d003ad9ef4d7b9a7c6"
+      "bytes": 10489,
+      "sha256": "907b2534ec1200cd99b7031b69af1c904e2b1a9509e81de66755e38e884751b3"
     },
     {
       "path": "downloads/gene_priorities/annotations.json",
@@ -28365,8 +28420,8 @@
     },
     {
       "path": "downloads/report-source.zip",
-      "bytes": 658796,
-      "sha256": "3bb7e2ea05e4d85a4d09b350a6122f9c031be2b7b7ff6444a341294de631f9c7"
+      "bytes": 661407,
+      "sha256": "bff61f62a20417b3880ea97db9d53bd07d9131c977948cc27d3d9068f8789618"
     },
     {
       "path": "downloads/report_validation/browser_checks.json",
@@ -28381,7 +28436,7 @@
     {
       "path": "downloads/report_validation/compiled_report_checks.json",
       "bytes": 614,
-      "sha256": "2cad9424d67eeed55184c0e473a27b18e2d2b1b2cbd0d5bf4d1dd9542444ddcf"
+      "sha256": "557452558beba7ad7aa9823bfefd547126a5cd355f2ed0a66b54c4ca998b23e7"
     },
     {
       "path": "downloads/report_validation/experimental_design_review.json",
@@ -28421,7 +28476,7 @@
     {
       "path": "downloads/report_validation/published_report_checks.json",
       "bytes": 608,
-      "sha256": "15abc7ffd93c437ef562beacb7f8f37697cf8c9aefac8e519dcba5d457010bdb"
+      "sha256": "fed2113a665e58955e0dc9f191da3a9b0d6ce85af7346a7a0ce0864b15b2ab19"
     },
     {
       "path": "downloads/report_validation/significant_gene_panel_match.json",
@@ -28970,23 +29025,23 @@
     },
     {
       "path": "enrichment.html",
-      "bytes": 140136,
-      "sha256": "f4372f014e8fa6ecf5e74d38534dcc8aa60dcbc311c7e9e29c8b76d17718a055"
+      "bytes": 140514,
+      "sha256": "90861c437ee43b85576d2448aea84c02fc62074b4438760b92bf00daf7797d78"
     },
     {
       "path": "es/advanced_results.html",
-      "bytes": 76738,
-      "sha256": "23ae112e973d6c9fa8b9daca952492d05497d0433fc7adeb7fb26cdd6bdedb80"
+      "bytes": 77120,
+      "sha256": "af4b4a2c8447b5649aa0d8fa6f1eb225510b5e472344033960870ec454cc6e02"
     },
     {
       "path": "es/cortex.html",
-      "bytes": 87013,
-      "sha256": "745690bf3dd21dc3a4935482a17bdde68ad106d5c40d5e0d64f485a7b2e26346"
+      "bytes": 87395,
+      "sha256": "d9acc10c56a57d52fa33948b4cb57abb513767c0b981ba796dd62a7893ab1bc8"
     },
     {
       "path": "es/cortex_viewer.html",
-      "bytes": 58810,
-      "sha256": "065e3a736520becebf59a4f05494819c7d3781d5a7049597f24bf4cd2785b2d0"
+      "bytes": 59192,
+      "sha256": "81fcfb9ba52e9dfcdfed84c8a1e3cb3263d5eab598eb5ce11a96b858b106ce39"
     },
     {
       "path": "es/defense.html",
@@ -28995,73 +29050,73 @@
     },
     {
       "path": "es/enrichment.html",
-      "bytes": 150038,
-      "sha256": "0c667c9a2fefb3d0c70156c3dd394eeab27fe8518cb4280aabfabe8d274fc1f8"
+      "bytes": 150420,
+      "sha256": "2710dc0e286e06fa1d001d17b33b05495ee499a7c87da2e9f2bbc00d0d76eaf1"
     },
     {
       "path": "es/findings.html",
-      "bytes": 9534722,
-      "sha256": "73728787c3230476a93a2ada5fa558414ae2fbc95a96c41e86af493df718d36d"
+      "bytes": 10466317,
+      "sha256": "6367ea153e30ed00eda3dcf2febd513d2b190a43c5c4806f0fc880a77c239853"
     },
     {
       "path": "es/gene_profiles.html",
-      "bytes": 100611,
-      "sha256": "dddc34bfe9771f911ec92fdf7e8654e297e6324611a491db22e31f8808c8a025"
+      "bytes": 100993,
+      "sha256": "e727fa1e7b5921e13a6a2ddf8ac67b99901bf536981855d6e05bd94c7d3625ec"
     },
     {
       "path": "es/hippocampus_viewer.html",
-      "bytes": 48374,
-      "sha256": "f3fac7df00975dde5e70f08cb1c560150fdeb7ca4f20b3341a0ea4baaa95cc5f"
+      "bytes": 48756,
+      "sha256": "4cfe4b290052c41c5101840b0b5955743cf373c10f35cc4427d9ca7347f82424"
     },
     {
       "path": "es/index.html",
-      "bytes": 76313,
-      "sha256": "1839404ca67fdd7d5fd45a6182d5e661425b36023216fb4105f72ae9e17c41ee"
+      "bytes": 78834,
+      "sha256": "fbbda7b4ea53cf1b15c3a143a07d66cfe6b421f022e2b443b7a5d8d7782747ea"
     },
     {
       "path": "es/introduction.html",
-      "bytes": 58143,
-      "sha256": "c3993689da96a05dcc279a3b5261368ca6bbb883fefd1ff7b4b7077ae00f19a2"
+      "bytes": 58525,
+      "sha256": "7d0ad0c73a874b48622727e091b4a800b406e864fcd450b08fdc64ead6b021c7"
     },
     {
       "path": "es/methods.html",
-      "bytes": 109880,
-      "sha256": "25f2891127e62c079fc6346bb2d6f9003f1cbe6859ecad5a890102e53942abbe"
+      "bytes": 110262,
+      "sha256": "6ec8f99a4a5c8b04d0e0e47bbee85a8a0666952e619ffe49d8c92adcf65d4ede"
     },
     {
       "path": "es/mirna.html",
-      "bytes": 98027,
-      "sha256": "d1d357c7a7f644ba8310fb5ea93285459ddeb150865a624f6aded6883aab4248"
+      "bytes": 98409,
+      "sha256": "4ab1acaa2ff949bb59e4b906bc279a0989803f9859bf5779b2f43d6db6d2f3b6"
     },
     {
       "path": "es/network_inference.html",
-      "bytes": 81100,
-      "sha256": "3d92cd5d7bef71e2527b367777d3ec78a386e53ab2d9c63968146d9239936721"
+      "bytes": 81482,
+      "sha256": "6c2a75bca58e8ea9bc4443149db800ee055676915d29bc31a43f56a62c1d37e3"
     },
     {
       "path": "es/olfactory_viewer.html",
-      "bytes": 54408,
-      "sha256": "2b81ea6a0e82d794d65157e5889e9d69e8050bab40ba43d298c377dea6502ec6"
+      "bytes": 54790,
+      "sha256": "77aa8347c2fb3129596305e5a8beaa6f5024c27dac86ca4e448554d0b7a2136f"
     },
     {
       "path": "es/ozone.html",
-      "bytes": 146220,
-      "sha256": "78e5aa2cbfb4046c6dec34bccd47706f0fa492d6741f62570e22e949e0d36369"
+      "bytes": 146602,
+      "sha256": "aa0abbd9fb5604a3361c7471d340bd24c01b5452d534e0d6bfd59db2f64ee50d"
     },
     {
       "path": "es/replication.html",
-      "bytes": 86932,
-      "sha256": "d1f0559e2d377eeebc4bef42b4341849d7f4e7cc8f1fc3c39ccd1aa1c88377a5"
+      "bytes": 87314,
+      "sha256": "ce7bcb34ef48062159fdb3c86f5aafedd9be058fc060fa33547a62758530da8c"
     },
     {
       "path": "es/reproducibility.html",
-      "bytes": 140990,
-      "sha256": "80f6b78c2cda059af37f39c5412eead925b53bcc4c9df9cc77430e3bc5de037f"
+      "bytes": 141372,
+      "sha256": "002bddeda3598f66a03641032d59f39b7e6253f7057917c1857198908beda86f"
     },
     {
       "path": "es/results.html",
-      "bytes": 87317,
-      "sha256": "a2a0287ca3b86b5c228350eea2f9a192a8996568b672c18bc9775630f780b5fa"
+      "bytes": 87699,
+      "sha256": "610df10c6fb878c76e7a7b330d622c917f9315dfee5a5fb075e90eab70bb5e0a"
     },
     {
       "path": "es/robots.txt",
@@ -29070,8 +29125,8 @@
     },
     {
       "path": "es/search.json",
-      "bytes": 522560,
-      "sha256": "5b0b189ff40d8593e4cac6956087a57cfe528b38ac1c5842d8120af6ba98d654"
+      "bytes": 527131,
+      "sha256": "2a06c28f5079fb5f975a55b0fdde733abbcdd23799572930f8625b605d47ed7f"
     },
     {
       "path": "es/site_libs/bootstrap/bootstrap-5dd942ac47374bdb5320a9bbd29a7aa4.min.css",
@@ -29486,87 +29541,237 @@
     {
       "path": "es/sitemap.xml",
       "bytes": 3939,
-      "sha256": "689a9091236959865aca032dbe037efda294f88709d177c71e6596dbb73fa2f1"
+      "sha256": "6836b257f458023c450f95d1ae358fd3311f221c948da264b9a5fee9978cb80d"
     },
     {
       "path": "es/spatial_bayes.html",
-      "bytes": 123972,
-      "sha256": "5d73ae562738fcc993a0bf3e3225f66fb14a44f53e1e81570e017689e84fd5b6"
+      "bytes": 124354,
+      "sha256": "4d875bb07e2f9e38787b7aafaeda09225098a77f3087bc36fdbc59eea1bf40e7"
     },
     {
       "path": "es/spatial_explorer.html",
-      "bytes": 68474,
-      "sha256": "3e626f3876cf89a0e0a0cd12dbb9d79a7f1eb5c9131ecefdb0c45ac7d7b7ab7c"
+      "bytes": 68856,
+      "sha256": "e8901042c037e35bc3ca55eecbd83493feecbe6a6100c30768c56c5a91c24408"
     },
     {
       "path": "es/spatial_reference.html",
-      "bytes": 70779,
-      "sha256": "8b7d48216468238d2dcc30d937514034420c18012ca0f454642062f874c47def"
+      "bytes": 71161,
+      "sha256": "ef63988d0c1d77a8ab109622a890f7d8909814e702b1dfadfde9cd0020899d29"
     },
     {
       "path": "es/viewer.html",
-      "bytes": 55934,
-      "sha256": "32da44e02693dee9188bea62f3f5bb14829f68fc1363b9c5e811cdd4d083b793"
+      "bytes": 56316,
+      "sha256": "a631dc13141e9281e3d3ba5daebda0549ded105fc938886a72ee1a76ddec908e"
     },
     {
       "path": "gene_profiles.html",
-      "bytes": 99117,
-      "sha256": "d252ab5cd6ce04ddddd9d54a0ecfa91f0e6f4992a995f545e489a6020fffe1a1"
+      "bytes": 99495,
+      "sha256": "a291d62e9f931fb00939bc9c70d2e3a7d8cba9189c72e23696275375de09aa42"
     },
     {
       "path": "hippocampus_viewer.html",
-      "bytes": 47790,
-      "sha256": "28b0860e4ed1fea34f4a9dfaf75adad6bcefba342df55668fa634572a9f9cb96"
+      "bytes": 48168,
+      "sha256": "15f97b4330fa17994fe5d72b0eb166fff2e067c28c8deca43199df9b6a2a6803"
     },
     {
       "path": "index.html",
-      "bytes": 73777,
-      "sha256": "3614e0b794de99b1da8f03de1c8a47ec2ec90f6ca8ee54336a015f41ff5c08ec"
+      "bytes": 76015,
+      "sha256": "810812d5c5561f5cd665a692670e86bbff62436432120270432a33b36e25093e"
     },
     {
       "path": "introduction.html",
-      "bytes": 56153,
-      "sha256": "a7b1368da7365081e2468a98cf57b0a09a8cfef98b15dfa3b2130cde0f4cc3e6"
+      "bytes": 56531,
+      "sha256": "c1e9042db8cb8d421e0705317328d155c8bf62ad0f62b036bce41e4bd8e2f149"
     },
     {
       "path": "methods.html",
-      "bytes": 103015,
-      "sha256": "f20099dc7234a42d0b6d77c0e83c0a83649a7b53a198aa19cc24fc9f588eeaa1"
+      "bytes": 103393,
+      "sha256": "2161d7a2098e5ad4eacf011fc92e497fd9592856b3d117ef479be34e83c307b2"
     },
     {
       "path": "mirna.html",
-      "bytes": 93644,
-      "sha256": "8eaf05ce46835e8db7c1373e8b396474a024beb706462f8cca93d67ad1ac1987"
+      "bytes": 94022,
+      "sha256": "e6f222505df6a0a4f6b5212eb26a3ede133df240b644f862f387956ce7d8ee9d"
     },
     {
       "path": "network_inference.html",
-      "bytes": 78347,
-      "sha256": "e24f21a03693fe011d4a8ff20533e71c383a7c8a2b1665896dff72c64c02c6b1"
+      "bytes": 78725,
+      "sha256": "24287e11218f0d6e86bb268143bdb26e8bdb20aad5fb86b9bd721f7ff0131dfa"
     },
     {
       "path": "olfactory_viewer.html",
-      "bytes": 53294,
-      "sha256": "9f3b78b76a1b6a47f41e54b8115717b8ff8240afd23f0a9627c43507068f49be"
+      "bytes": 53672,
+      "sha256": "b43e3430b98750b72c617dba3c45a8a134e0f2047be8920974dfbb63450247cb"
     },
     {
       "path": "ozone.html",
-      "bytes": 138097,
-      "sha256": "90d8f15890622ef849c4061500cc62c79dea22cf0499be257c404b6cda166c9c"
+      "bytes": 138475,
+      "sha256": "473111f409be0c412b4ff7d04a1b1178a4f88f8e4cb6e37d4e0d055ee17d38f9"
     },
     {
       "path": "replication.html",
-      "bytes": 85682,
-      "sha256": "40ae9811961d1dda4bea53cad767c1b7f0e9f93a740d108b8950ef2ecf4c44cf"
+      "bytes": 86060,
+      "sha256": "8fd3d973b05f07272f881a264ae930f979952807f102192fc6bed4fe4f89d2ac"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_01_hipotalamo_Tll1_tractos.png",
+      "bytes": 279050,
+      "sha256": "77178219c711d455c3e8e1a8290496b84a805632e864b5875f7a79afc885ecfc"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_02_hipotalamo_Tll1_cerebro_completo.png",
+      "bytes": 359186,
+      "sha256": "d32d816dd0e9e518dd6c41c676a344cac891b0cc68651d6990dc65e0fb139018"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_03_corteza_Fosb_tractos.png",
+      "bytes": 255248,
+      "sha256": "7c5b2c3aa5b13a07ebf6395f297571556f5dbfef36ab68a028585d80ecd0dd20"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_04_corteza_Fosb_conectividad_cerebro.png",
+      "bytes": 347679,
+      "sha256": "bf8fb0f8166ac4024f7833ddca2afbae945fff4d0effad73479950e876225d0f"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
+      "bytes": 496872,
+      "sha256": "f550806c73df01c3de5352f400ee26fdfca848eb2e6d0ea2946cd067713e58d1"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_06_bulbo_10mgkg_Gfap_LOT.png",
+      "bytes": 557012,
+      "sha256": "0a14f6503aad0272821aff93a0cf0a73dcadf1fc607a4e9cb8db449acf726674"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_07_red_ACA_up.png",
+      "bytes": 323256,
+      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_08_red_HIP_M3E4_down.png",
+      "bytes": 306539,
+      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
+      "bytes": 313556,
+      "sha256": "ccd9d6cbaa3e9bed916b8fc3b27732a883b1a543bd7528c6592321937e453fe0"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/captures_3d.json",
+      "bytes": 10201,
+      "sha256": "7a3b630db88320a03ff6169be75315d181fe693e6c1f7eada534fbd9a48e403b"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/fig_GSE292770_asignacion.png",
+      "bytes": 66627,
+      "sha256": "c364673239ff9b3b2571f308d3e5dc34a5e5a0f681276c66167f1a9222ab2aec"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/fig_hipotalamo_leave_one_out.png",
+      "bytes": 77961,
+      "sha256": "a29f644dae7a32f85dff766565c8dc4f2ce220069f96c7d80a9636f3c5668285"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/fig_panorama_FDR.png",
+      "bytes": 122007,
+      "sha256": "bc5702dd2f2f619f88a8ab7ee8a48329a5d38013902d8158dc4550300439a218"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/fig_red_permutaciones.png",
+      "bytes": 67542,
+      "sha256": "f44a2e89749b097e167b951505883bdb9a196579d0fac559e7de2e81b45aea4a"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/aca_ora.png",
+      "bytes": 265784,
+      "sha256": "6579004f6a8dd1add74e4664d2ce33c80cfbcb4765cd62d5c6e7e3cb36c65d34"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/aca_volcano.png",
+      "bytes": 195110,
+      "sha256": "9d6b48c73a78013666ff843ecf64f835198b9e199c99f669b9fb3e8498261a57"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/hy_volcano.png",
+      "bytes": 151549,
+      "sha256": "cacec2f8c73e12c1493c99a00f22d43dd220aa189872b99745e0b209e827dcd2"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/mir_volcano_pm1.png",
+      "bytes": 142093,
+      "sha256": "bfd7cab70e04f2b069adb19820970ce7f379a1b4187e9e6a2f9fe48013405037"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/mob10_volcano.png",
+      "bytes": 162016,
+      "sha256": "58df9c5853dbb6a63f92ac66b3fbb4de637c173973f914cf5f593a129797594c"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/o3_interaccion.png",
+      "bytes": 707455,
+      "sha256": "4affa832251b6808c87b0574cbd8df1b51f6be5f29253ac8a29799993226cb32"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/o3_volcano.png",
+      "bytes": 486014,
+      "sha256": "3a2ed4a34459394dac34ae10bbc9a216a0ee144a1b685b2681a4259dd7b4c8b7"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/red_heatmap.png",
+      "bytes": 136937,
+      "sha256": "5b893158a62c2fcb89ea1020d0d7092463f7a885b840d2b48dc388e3ccb59682"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/rep_cortex.png",
+      "bytes": 115678,
+      "sha256": "df8e9c938c020b6c86a6d6167e6099c7d9b982dd02c8c01e2600663c573fc945"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/tll1_substructure.png",
+      "bytes": 175606,
+      "sha256": "037e8e81e570634415302f0782ac9edda1cbf94b58d755798c3139299583391b"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/resultados/workflow_es.png",
+      "bytes": 352672,
+      "sha256": "21806dd798bd668df0695f39a86062cb682e194500b8cadf6a42a95fead97a14"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/fuentes_sha256.json",
+      "bytes": 12233,
+      "sha256": "95618e70f8a2752c990f89cb396bdc4239de71f83333aa24df237819a7965a98"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/informe.css",
+      "bytes": 3376,
+      "sha256": "cfc5a421724906230f218c5246e30a81d603f71d888cb004909e31996d74f4da"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/informe.html",
+      "bytes": 8757818,
+      "sha256": "4d7c049c69ba21dfe848dc0cc531e90976a6163f1f8d9de7ca386abbbe9f4931"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/informe.md",
+      "bytes": 67777,
+      "sha256": "3acb28bd887b886724c59667cde2ea565672d00106ae7af2072974c0679a85b8"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/informe.pdf",
+      "bytes": 7532188,
+      "sha256": "48804f02dac4a2712ea968a80add43b5655ff83944135dceb8e96d635a4d7dd7"
     },
     {
       "path": "reproducibility.html",
-      "bytes": 129010,
-      "sha256": "7361636d2891b8ea629fe248f8779a5bab99432e7ee876ca4a488b0bea82dee3"
+      "bytes": 129388,
+      "sha256": "55d3347fe1b799b0502fa572c1161ebf496994d92c3e3e9ff1a72aeb4a1d6684"
     },
     {
       "path": "results.html",
-      "bytes": 84260,
-      "sha256": "e01717c5e15d01bbe97d87d7771c8682b1d91257af49ec4dd7ccd7d896e816c3"
+      "bytes": 84638,
+      "sha256": "0aa840b1fc158f7f4aa2580cf8dd0b8377d17718c984bafdf8c8911df81ffe34"
     },
     {
       "path": "robots.txt",
@@ -29575,8 +29780,8 @@
     },
     {
       "path": "search.json",
-      "bytes": 444404,
-      "sha256": "340555899e6539bb9d5ecd25df3fc85b7bff3cfee43239be5553ead9cd4da63a"
+      "bytes": 444946,
+      "sha256": "7d4ca78a19cf43a610960102a3335271231b430687648a1649b57fa5c7f1812c"
     },
     {
       "path": "site_libs/bootstrap/bootstrap-5dd942ac47374bdb5320a9bbd29a7aa4.min.css",
@@ -29991,30 +30196,30 @@
     {
       "path": "sitemap.xml",
       "bytes": 3705,
-      "sha256": "aba7bd7b412704715a56e1cba4859bbf13913a089ac85fda58e40f2a5d4af275"
+      "sha256": "90f8081f76c73699b307eccecc44ec7001a35607f9340acc4c8902982116d631"
     },
     {
       "path": "spatial_bayes.html",
-      "bytes": 120249,
-      "sha256": "ce57ae6520771ff48ef0b6d7df0c5ff0cddd1af2b45bdfc9577001a8d728147f"
+      "bytes": 120627,
+      "sha256": "25facdf322f0d198b0240dc47bf1578b260cff04989ba4dfdbee5ceb4ca3f5ec"
     },
     {
       "path": "spatial_explorer.html",
-      "bytes": 67117,
-      "sha256": "8bcb5b4c7ee051abfcaa0e6a1d2fbb3c2c611e319268e3ff1c2b532b253c9fff"
+      "bytes": 67495,
+      "sha256": "e83fa0d37014b4527bec25b5c95e9fdd974b36031fb6a84f70d966989d7fc40c"
     },
     {
       "path": "spatial_reference.html",
-      "bytes": 68310,
-      "sha256": "4d5be2fa4219b8a4450442bd2648c906518fdc8bf6a6ed75d973d464cebe45e0"
+      "bytes": 68688,
+      "sha256": "063f1436e78af14b5449121b3e741e8840b0f29d2af1d58cc1ec9f154f1b26a5"
     },
     {
       "path": "viewer.html",
-      "bytes": 54399,
-      "sha256": "75c8ec243bd0896cfe7509ba9d3459989e9057ca20408de568d40b6f471b01ed"
+      "bytes": 54777,
+      "sha256": "6e92273961ee58113acef74633f0c6540655d23d551ac8d6667e045eee7c1f52"
     }
   ],
-  "total_bytes": 668561727,
+  "total_bytes": 693487012,
   "excludes": [
     "original FASTQ/H5AD",
     "reference genomes",

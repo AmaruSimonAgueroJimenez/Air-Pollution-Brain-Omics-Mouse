@@ -1,0 +1,310 @@
+{
+  "built": "9 de diciembre de 2026",
+  "generator": "scripts/build_results_report.py",
+  "files": [
+    {
+      "path": "metadata/analysis_environment.json",
+      "sha256": "b025341387a2520a1e667bc7a2d9add6e03f9f76e4d2ba2ee5dac6e1d61278c8"
+    },
+    {
+      "path": "metadata/datasets.json",
+      "sha256": "1aa52db6940e1745f993466310e68c18c535bf1958de4dd0ef168c56d479df57"
+    },
+    {
+      "path": "metadata/download_receipts.csv",
+      "sha256": "af8e5ef7c19f354091511d042fa1654e17e7ee5088d0db745e5b6cbe0df88f76"
+    },
+    {
+      "path": "metadata/geo_candidates_2026-12_manifest.csv",
+      "sha256": "ce9e5d75f5ea4207801a9c9bd601d646dd702b0e92d961f8757d579172dcf029"
+    },
+    {
+      "path": "metadata/spatial_atlas/download_receipts.json",
+      "sha256": "55707f5cdd0fbfe9d7ea60d05872e3ef34d3c61994f9d977205f7d0a6c29a521"
+    },
+    {
+      "path": "papers/bibliography.bib",
+      "sha256": "e538821db90ac73e3caf95858a8a23360df90a8b015e95e6bdf67f5037e5eab3"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_01_hipotalamo_Tll1_tractos.png",
+      "sha256": "77178219c711d455c3e8e1a8290496b84a805632e864b5875f7a79afc885ecfc"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_02_hipotalamo_Tll1_cerebro_completo.png",
+      "sha256": "d32d816dd0e9e518dd6c41c676a344cac891b0cc68651d6990dc65e0fb139018"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_03_corteza_Fosb_tractos.png",
+      "sha256": "7c5b2c3aa5b13a07ebf6395f297571556f5dbfef36ab68a028585d80ecd0dd20"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_04_corteza_Fosb_conectividad_cerebro.png",
+      "sha256": "bf8fb0f8166ac4024f7833ddca2afbae945fff4d0effad73479950e876225d0f"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
+      "sha256": "f550806c73df01c3de5352f400ee26fdfca848eb2e6d0ea2946cd067713e58d1"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_06_bulbo_10mgkg_Gfap_LOT.png",
+      "sha256": "0a14f6503aad0272821aff93a0cf0a73dcadf1fc607a4e9cb8db449acf726674"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_07_red_ACA_up.png",
+      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_08_red_HIP_M3E4_down.png",
+      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
+      "sha256": "ccd9d6cbaa3e9bed916b8fc3b27732a883b1a543bd7528c6592321937e453fe0"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/captures_3d.json",
+      "sha256": "7a3b630db88320a03ff6169be75315d181fe693e6c1f7eada534fbd9a48e403b"
+    },
+    {
+      "path": "results/advanced_omics/age_response_FDR_genes.tsv",
+      "sha256": "85d479f29d601e166eea464a865fa6df68b8bd5d44bfad4db3d8721608540718"
+    },
+    {
+      "path": "results/advanced_omics/figures/ozone_interaction_evidence_es.png",
+      "sha256": "4affa832251b6808c87b0574cbd8df1b51f6be5f29253ac8a29799993226cb32"
+    },
+    {
+      "path": "results/advanced_omics/summary.json",
+      "sha256": "0e82fe3ca922b3a12af4a562d9ec25dda27f4cfd19d31032f49d459466858623"
+    },
+    {
+      "path": "results/cortex/DE_PM_vs_PBS.tsv",
+      "sha256": "83f4a885a8ff58b69203f7f035dda49ef06eae747089a3f521ad736e44aedc4a"
+    },
+    {
+      "path": "results/cortex/figures/volcano.png",
+      "sha256": "9d6b48c73a78013666ff843ecf64f835198b9e199c99f669b9fb3e8498261a57"
+    },
+    {
+      "path": "results/cortex/methods.json",
+      "sha256": "f8ec32c548dee5cbd174577b4138e417992b3e06553029040d0da63881ef2ba1"
+    },
+    {
+      "path": "results/cortex/summary.json",
+      "sha256": "6a47f9951cafdf466d660ccae1b164a1f1ad52d5b3f1032b28c32bd8d7c901f8"
+    },
+    {
+      "path": "results/defense_slides/figures/context_workflow_es.png",
+      "sha256": "21806dd798bd668df0695f39a86062cb682e194500b8cadf6a42a95fead97a14"
+    },
+    {
+      "path": "results/defense_slides/figures/rep_cortex_reproduction_es.png",
+      "sha256": "df8e9c938c020b6c86a6d6167e6099c7d9b982dd02c8c01e2600663c573fc945"
+    },
+    {
+      "path": "results/enrichment/cortex/ORA_down_significant.tsv",
+      "sha256": "5ffeae3ebe16b7a8eefdc2ea839d0584a10993b59114006d4a94eb3b823924d8"
+    },
+    {
+      "path": "results/enrichment/cortex/ORA_up_significant.tsv",
+      "sha256": "bf585097a9997bed89ea540700a8b001c5949f6eebb32987c6173a0e667d062b"
+    },
+    {
+      "path": "results/enrichment/cortex/figures/ORA_significant_terms.png",
+      "sha256": "6579004f6a8dd1add74e4664d2ce33c80cfbcb4765cd62d5c6e7e3cb36c65d34"
+    },
+    {
+      "path": "results/enrichment/methods.json",
+      "sha256": "ee297bae65a7e68b58dd189a028f5fb63734d1fda4b233e8bdced134a9d5adcf"
+    },
+    {
+      "path": "results/enrichment/ozone_M3_E4/GSEA_significant.tsv",
+      "sha256": "89b26f2fbeecbae037c04fc81dd7730ba9b9094470b854a9d8e051191f05bbae"
+    },
+    {
+      "path": "results/enrichment/summary_counts.tsv",
+      "sha256": "0f1e5f0ec91d1c6c9a1bd5fa0631c20c843d90504f1a72d146d67b33d6001c70"
+    },
+    {
+      "path": "results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv",
+      "sha256": "38cc48124ef11e2ca318cc5b4f67167a6a9889c6df9036e4c42e7ed373903ab1"
+    },
+    {
+      "path": "results/hippocampus_prenatal_pm/summary.json",
+      "sha256": "c22db1164c33ebf5cfbbfe8fd9042ca205e612d9c7aa654ba4f7e5de74a276fb"
+    },
+    {
+      "path": "results/hypothalamus/differential_expression.tsv",
+      "sha256": "4c6809b0b2abe171c9e4eb0b3d5488a73b3e0a8cd8d97ffe1f362b06a4b30806"
+    },
+    {
+      "path": "results/hypothalamus/figures/volcano.png",
+      "sha256": "cacec2f8c73e12c1493c99a00f22d43dd220aa189872b99745e0b209e827dcd2"
+    },
+    {
+      "path": "results/hypothalamus/independent_deseq2_check/summary.json",
+      "sha256": "15efb56d553c450eeab847c1f7e5abd00ff3c31f4dc678f896ac4d71d716883b"
+    },
+    {
+      "path": "results/hypothalamus/leave_one_out_summary.tsv",
+      "sha256": "bf81f9acaa948f58e0ee7c4e63ce883c5a8942e6cf4fb9c05c47940d55e5c16d"
+    },
+    {
+      "path": "results/hypothalamus/methods.json",
+      "sha256": "5a75ca6162770d4fbdd1fb876e65d851f29a8dc07cf6307e7ac8391fe6eaa913"
+    },
+    {
+      "path": "results/hypothalamus/summary.json",
+      "sha256": "b08e6f7acf761990ca69226ad7e6d753c2b62088b05d8dac4f53bbba6621e211"
+    },
+    {
+      "path": "results/mirna/DE_PM1_vs_Control.tsv",
+      "sha256": "08a7bcebc3e34c55616b5f8b63f7725955ac65cac075731c44205a7893f535d1"
+    },
+    {
+      "path": "results/mirna/DE_PM5_vs_Control.tsv",
+      "sha256": "2b7e62b138eb2eaf75a92009ce67eb8520af1545d9cabb42b397d3b7520ee30d"
+    },
+    {
+      "path": "results/mirna/figures/volcano_PM1_vs_Control.png",
+      "sha256": "bfd7cab70e04f2b069adb19820970ce7f379a1b4187e9e6a2f9fe48013405037"
+    },
+    {
+      "path": "results/mirna/methods.json",
+      "sha256": "cb2e00d096952518c8398ee5ba82f5fa9e67fa6dc92ced7ee753de70ce2a07fe"
+    },
+    {
+      "path": "results/mirna/summary.json",
+      "sha256": "ab0668eae99bd11ab505a681e686243012a5e81c533641e0a1e3835207d328e8"
+    },
+    {
+      "path": "results/network_inference/donor_sensitivity.tsv",
+      "sha256": "6367663d3ab8147045d05f0e96027ecc4bca40ad73061f2e2070617cddef2b34"
+    },
+    {
+      "path": "results/network_inference/figures/network_heatmap_es.png",
+      "sha256": "5b893158a62c2fcb89ea1020d0d7092463f7a885b840d2b48dc388e3ccb59682"
+    },
+    {
+      "path": "results/network_inference/network_scores.tsv",
+      "sha256": "7d087eff220b0e94c397660eafd7280cabf2e5dbfedace8c94a6d3b18c75c58f"
+    },
+    {
+      "path": "results/network_inference/resumen.json",
+      "sha256": "65933c76cce01ca70634b246741a485329b0259ce697f634285c1835c626f71b"
+    },
+    {
+      "path": "results/network_inference/streamline_experiments.tsv",
+      "sha256": "47b5b939d03e4ec3b9f78aae0fe191f4909f885d093859efab039f8c8513f92c"
+    },
+    {
+      "path": "results/olfactory_bulb/PM10_vs_Ctrl_batch2/DE.tsv",
+      "sha256": "8dc6c6e97abd88a9a9b1814fffad771c7c017f623c89a4fdd479d9ef2e11b2a7"
+    },
+    {
+      "path": "results/olfactory_bulb/PM10_vs_Ctrl_batch2/R_DESeq2_check.json",
+      "sha256": "f77cd0e258161394072c993faff54dc00130129505bf0ee4c2ce9b0795054209"
+    },
+    {
+      "path": "results/olfactory_bulb/PM10_vs_Ctrl_batch2/figures/volcano.png",
+      "sha256": "58df9c5853dbb6a63f92ac66b3fbb4de637c173973f914cf5f593a129797594c"
+    },
+    {
+      "path": "results/olfactory_bulb/PM3_vs_Ctrl_batch1/DE.tsv",
+      "sha256": "5054cbe19ad508a7fe65cfb7f127bdcbb2b5318bdf207dcad12090fcbf7cc130"
+    },
+    {
+      "path": "results/olfactory_bulb/PM3_vs_Ctrl_batch1/R_DESeq2_check.json",
+      "sha256": "8115d933981a518acc816e8fc7991c39f67e0a1689ed9c0442effacaf1891099"
+    },
+    {
+      "path": "results/olfactory_bulb/summary.json",
+      "sha256": "955341656349b3f9bc10c2a76a7b3b9ec4202d4b4a9edb784b33505ef174f151"
+    },
+    {
+      "path": "results/ozone/R_session_info.txt",
+      "sha256": "15e870a07ee9de162e137cca7922af6bbb45cda01b510bdeab02f75f3b80e2ec"
+    },
+    {
+      "path": "results/ozone/de_M17_E3_O3_vs_FA.csv",
+      "sha256": "aa8702919f49c643379b0fa149ef81f0e0abb099322bc7d853a93de0eeb639cc"
+    },
+    {
+      "path": "results/ozone/de_M17_E4_O3_vs_FA.csv",
+      "sha256": "59f3c30a82eed64be5c977c93077e4cf475c6cf42e56129e62ad97f056ad0519"
+    },
+    {
+      "path": "results/ozone/de_M3_E3_O3_vs_FA.csv",
+      "sha256": "919e87d5d56502dce9c844a29a4a58d550af4dc805c1cc5db4509cdf2d1cdb5a"
+    },
+    {
+      "path": "results/ozone/de_M3_E4_O3_vs_FA.csv",
+      "sha256": "903b0afe260773492c050603d627396956b4b1552302b32bb6dad36ea9be591b"
+    },
+    {
+      "path": "results/ozone/de_global_ozone_LRT.csv",
+      "sha256": "c8b4ba69f88a7a76e8e5b941ec932781f530e1dc6c51b3945e24007e717bd340"
+    },
+    {
+      "path": "results/ozone/figures/volcano.png",
+      "sha256": "3a2ed4a34459394dac34ae10bbc9a216a0ee144a1b685b2681a4259dd7b4c8b7"
+    },
+    {
+      "path": "results/ozone/methods.json",
+      "sha256": "9342736da89229ce19bcfc06e58596066493e789be424b66df1b76afe246466a"
+    },
+    {
+      "path": "results/ozone/quantification_qc.csv",
+      "sha256": "1244a260e9306113893cec21e1a60f754d948edf9e9c1407cd71bb599388a943"
+    },
+    {
+      "path": "results/ozone/summary.json",
+      "sha256": "4c0892ce4327ab2dfa1fed43457454715549dbd38739a73f707cadbfd7812888"
+    },
+    {
+      "path": "results/replication_mirna_ozone/summary.json",
+      "sha256": "e868120240467c19222208578a226029365fcf385e5cd8d681827b80daabfc15"
+    },
+    {
+      "path": "results/replication_pm/summary.json",
+      "sha256": "e7a3ec9fba5ef292c6a294c9a42205f8388d5326e6986cf8c4cc4fbd57b268e6"
+    },
+    {
+      "path": "results/spatial_bayes/summary.json",
+      "sha256": "952c30daac2e0d9ea97c9e2c469d19d89f9c20ec85063e31d43ab62898790131"
+    },
+    {
+      "path": "results/spatial_cortex/summary.json",
+      "sha256": "05bbb34320bbcf1f75db93cae5b1d7b02a2a55498441d79db1a749d27a824581"
+    },
+    {
+      "path": "results/spatial_detection_bayes/summary.json",
+      "sha256": "c6ee2a9098c84e031388dd53fd5d7090c2b420df18703a269b848c5cc1ae2538"
+    },
+    {
+      "path": "results/spatial_hippocampus/summary.json",
+      "sha256": "5b2dbbaeebccedca1486fb7d69b1193472b945bcea5118a908eb108ca061593d"
+    },
+    {
+      "path": "results/spatial_olfactory/summary.json",
+      "sha256": "2d7ccedd123af418472e3370e22312edde484958a8e264328f4ec3efa680ae41"
+    },
+    {
+      "path": "results/spatial_reference/figures/Tll1_detection_by_substructure.png",
+      "sha256": "037e8e81e570634415302f0782ac9edda1cbf94b58d755798c3139299583391b"
+    },
+    {
+      "path": "results/spatial_reference/summary.json",
+      "sha256": "bffca597d99617bba3b6628c990b88ba5575f4a957acc437fb62b75a3fc49f0c"
+    },
+    {
+      "path": "results/spatial_tracts/summary.json",
+      "sha256": "87e293e722b06a73145b5ce3cecf21e7e9d7e7b389159ebab0bd5f91ab9fe023"
+    },
+    {
+      "path": "results/spatial_viewer/summary.json",
+      "sha256": "b44a3825becb2e5a44f47554fc6cd9577142bebbd9c77368c9578e1f2cf252dd"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ project:
   resources:
   - assets/**
   - downloads/**
+  - reports/**
 website:
   title: Air pollution · brain omics
   description: A reproducible reanalysis of public mouse brain omics, with a measured spatial reference and an explicit
@@ -88,6 +89,10 @@ website:
         text: Main findings (Spanish, interactive)
       - href: defense.qmd
         text: Defense presentation
+      - href: reports/informe_resultados_2026-12/informe.pdf
+        text: Detailed results report (Spanish, PDF)
+      - href: reports/informe_resultados_2026-12/informe.html
+        text: Detailed results report (Spanish, HTML)
     right:
     - href: es/index.html
       text: Español

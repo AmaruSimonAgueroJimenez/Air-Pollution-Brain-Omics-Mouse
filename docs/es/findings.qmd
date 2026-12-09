@@ -31,7 +31,7 @@ format:
     link-external-newwindow: true
     show-notes: false
     title-slide-attributes:
-      data-background-color: "#103d49"
+      data-background-color: "#0e3d7e"
     include-after-body:
       text: |
         <script src="../assets/viewer/plotly.min.js"></script>
@@ -100,7 +100,7 @@ El contexto es deliberadamente breve. La evidencia epidemiológica (Comisión La
 Las tres preguntas corresponden a tres niveles de evidencia. La primera usa los animales expuestos de cada estudio (bulk RNA-seq o microarrays). La segunda recalcula resultados publicados con los mismos animales: confirma el cálculo, no replica la biología. La tercera combina resultados bulk con un atlas espacial de un donante no expuesto y con conectividad de ratones no expuestos: sirve para orientar hipótesis anatómicas, no para medir respuesta celular a la exposición.
 :::
 
-## Datos y workflow {#sec-datos .section-slide data-background-color="#103d49"}
+## Datos y workflow {#sec-datos .section-slide data-background-color="#0e3d7e"}
 
 ```{=html}
 <p class="fx-section-sub">De los repositorios públicos a cada número de esta presentación</p>
@@ -194,7 +194,7 @@ Las referencias espaciales provienen del Allen Institute y se usan bajo sus tér
 Todos los contrastes son expuesto frente a control dentro del mismo estudio y lote. La corrección BH se aplica por familia de pruebas (cada contraste por separado); no se declara un FDR conjunto entre contrastes. En bulbo olfatorio cada dosis se compara sólo con los controles de su lote. En ozono el modelo factorial completo permite contrastes por estrato y pruebas de interacción. Los efectos que se muestran en los gráficos son las estimaciones MLE; la regularización apeGLM se usa como resumen robusto, no para decidir significancia.
 :::
 
-## Hallazgos principales {#sec-hallazgos .section-slide data-background-color="#103d49"}
+## Hallazgos principales {#sec-hallazgos .section-slide data-background-color="#0e3d7e"}
 
 ```{=html}
 <p class="fx-section-sub">Región por región, con su tamaño muestral y sus límites</p>
@@ -225,7 +225,7 @@ El número de genes significativos depende del tamaño muestral, la profundidad,
  <span id="volcano-info" class="fx-info"></span>
 </div>
 <div class="fx-plot" id="plot-volcano" style="height:640px"></div>
-<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo: FDR &lt; 0,05. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209); las tablas completas están en <code>results/</code>.</p>
+<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla 20261209); las tablas completas están en <code>results/</code>.</p>
 ```
 
 ::: {.notes}
@@ -454,6 +454,51 @@ Los tractos se extraen del volumen de anotación CCFv3 2020 a 25 µm y se muestr
 La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.
 :::
 
+## Modelos 3D destacados · hipotálamo y corteza {#destacados-3d-1 .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
+<div class="fx-shots">
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_01_hipotalamo_Tll1_tractos.jpg" alt="Hipotálamo · &lt;i&gt;Tll1&lt;/i&gt;." loading="lazy"><figcaption><b>Hipotálamo · <i>Tll1</i>.</b> Izquierda: conteos MERFISH medidos (37.811 células, donante no expuesto). Derecha: escenario PM₂.₅ = referencia × 2<sup>β</sup>. Superficies: fórnix, comisura anterior, cápsula interna y otros tractos CCF. <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_04_corteza_Fosb_conectividad_cerebro.jpg" alt="Corteza cingulada · &lt;i&gt;Fosb&lt;/i&gt;." loading="lazy"><figcaption><b>Corteza cingulada · <i>Fosb</i>.</b> 14.582 células de ACA en el cerebro completo, con cuerpo calloso, cíngulo y las 5 trayectorias Allen inyectadas en ACA (ratones no expuestos). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
+</div>
+<p class="fx-foot">Panel izquierdo = medido; derecho = simulado con el efecto bulk uniforme de la región. No indica qué células responden.</p>
+```
+
+::: {.notes}
+Estas capturas provienen de los mismos visores interactivos de la diapositiva «Visores 3D», fijadas con scripts/capture_report_3d.py y usadas también en el informe escrito. En cada par, el panel izquierdo muestra la expresión medida en el atlas MERFISH de un ratón no expuesto y el derecho el escenario simulado, que multiplica cada célula por el efecto bulk regularizado de la región (Tll1 ≈ 0,43×; Fosb ≈ 2×). Los tractos son superficies anatómicas del CCFv3 y las líneas finas son trayectorias de proyección de ratones silvestres del Allen Connectivity Atlas.
+:::
+
+## Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio {#destacados-3d-2 .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
+<div class="fx-shots">
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.jpg" alt="Hipocampo · O₃ 3 m APOE4 · &lt;i&gt;Epha6&lt;/i&gt;." loading="lazy"><figcaption><b>Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i>.</b> CA1–CA3 y giro dentado (53.028 células) con fimbria/álveo, fórnix y comisuras hipocampales; escenario O₃ simulado (↓). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_06_bulbo_10mgkg_Gfap_LOT.jpg" alt="Bulbo olfatorio · 10 mg/kg · &lt;i&gt;Gfap&lt;/i&gt;." loading="lazy"><figcaption><b>Bulbo olfatorio · 10 mg/kg · <i>Gfap</i>.</b> 78.187 células del bulbo principal con tracto olfatorio lateral y capa del nervio olfatorio; escenario PM₂.₅ simulado (↑). <span class="tag t-measured">medido</span> <span class="tag t-inferred">simulado</span></figcaption></figure>
+</div>
+<p class="fx-foot">Dosis y lote están confundidos en bulbo olfatorio; la concentración en 3 m · APOE4 no es una interacción demostrada.</p>
+```
+
+::: {.notes}
+Epha6 es uno de los genes del panel MERFISH con FDR < 0,05 en el estrato de ozono de 3 meses con APOE4, y disminuye en los expuestos. Gfap, marcador astroglial, sube con la dosis de 10 mg/kg en bulbo olfatorio. En ambos casos el escenario es un multiplicador uniforme sobre la referencia no expuesta: sirve para ver dónde se expresa basalmente el gen, no para afirmar qué células cambiaron.
+:::
+
+## Modelos 3D destacados · red de proyecciones inferida {#destacados-3d-3 .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow">04 · Integración · capturas de los visores</div>
+<div class="fx-shots two">
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_07_red_ACA_up.jpg" alt="Desde la corteza cingulada (genes ↑)." loading="lazy"><figcaption><b>Desde la corteza cingulada (genes ↑).</b> Destinos coloreados por w·V (rojo positivo, azul negativo) y trayectorias Allen. <span class="tag t-inferred">inferido</span></figcaption></figure>
+<figure class="fx-shot"><img src="../assets/findings-slides/img/3d_08_red_HIP_M3E4_down.jpg" alt="Desde el hipocampo (O₃ 3 m APOE4, genes ↓)." loading="lazy"><figcaption><b>Desde el hipocampo (O₃ 3 m APOE4, genes ↓).</b> Mismo puntaje combinado; sólo 4 genes del conjunto están en el panel. <span class="tag t-inferred">inferido</span></figcaption></figure>
+</div>
+<p class="fx-foot warn">Conectividad de ratones no expuestos × expresión basal de un atlas no expuesto: ningún conjunto alcanza p &lt; 0,05.</p>
+```
+
+::: {.notes}
+La red combina el volumen de proyección normalizado de experimentos Allen de tipo silvestre con la expresión basal estandarizada de los genes afectados en cada región destino. Es una herramienta para generar hipótesis anatómicas: no mide propagación de la exposición, no es causal y ninguna de las pruebas de permutación es significativa.
+:::
+
 ## Visores 3D {#visores .fx-wide }
 
 ```{=html}
@@ -473,7 +518,7 @@ La pregunta es si las dianas a las que proyecta cada región expresan, de forma 
 Los visores se cargan sólo cuando esta diapositiva está activa, para no consumir memoria. Cada pestaña abre un visor distinto: hipotálamo, corteza cingulada, hipocampo con los cuatro estratos de ozono, bulbo olfatorio con las dos dosis, y la red de proyecciones inferida. Si el navegador bloquea archivos locales, servir la carpeta docs con «python3 -m http.server» y abrir localhost. Recordar al público que lo que se ve es la referencia no expuesta y un escenario ilustrativo.
 :::
 
-## Interpretación {#sec-interpretacion .section-slide data-background-color="#103d49"}
+## Interpretación {#sec-interpretacion .section-slide data-background-color="#0e3d7e"}
 
 ```{=html}
 <p class="fx-section-sub">Mensajes, límites y reproducibilidad</p>
@@ -561,7 +606,7 @@ python3 scripts/build_findings_slides.py --render</code></pre>
 <tr><td>R</td><td>R 4.5.2 · DESeq2 1.50.2 · limma · apeglm</td></tr>
 <tr><td>Cuantificación</td><td>fastp · Salmon 2.5.1 · GENCODE M25</td></tr>
 <tr><td>Render</td><td>Quarto 1.10 · Reveal.js</td></tr>
-<tr><td>Estas diapositivas</td><td>commit base <code>71caa4c</code>; números leídos de 32 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
+<tr><td>Estas diapositivas</td><td>commit base <code>acf96f1</code>; números leídos de 42 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
 </tbody></table>
 </div>
 </div>

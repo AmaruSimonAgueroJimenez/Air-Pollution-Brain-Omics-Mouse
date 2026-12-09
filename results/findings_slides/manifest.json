@@ -1,7 +1,7 @@
 {
   "built": "2026-12-09",
   "language": "es",
-  "slides": 30,
+  "slides": 33,
   "slide_ids": [
     "title-slide",
     "guia",
@@ -26,6 +26,9 @@
     "espacial",
     "tractos",
     "red",
+    "destacados-3d-1",
+    "destacados-3d-2",
+    "destacados-3d-3",
     "visores",
     "sec-interpretacion",
     "mensajes",
@@ -181,6 +184,46 @@
       "sha256": "895af86caf12d221cd2cbd2c6300b5c46020006db993ecfef0c9c207b4a6481a"
     },
     {
+      "path": "reports/informe_resultados_2026-12/figures/3d_01_hipotalamo_Tll1_tractos.png",
+      "sha256": "77178219c711d455c3e8e1a8290496b84a805632e864b5875f7a79afc885ecfc"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_02_hipotalamo_Tll1_cerebro_completo.png",
+      "sha256": "d32d816dd0e9e518dd6c41c676a344cac891b0cc68651d6990dc65e0fb139018"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_03_corteza_Fosb_tractos.png",
+      "sha256": "7c5b2c3aa5b13a07ebf6395f297571556f5dbfef36ab68a028585d80ecd0dd20"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_04_corteza_Fosb_conectividad_cerebro.png",
+      "sha256": "bf8fb0f8166ac4024f7833ddca2afbae945fff4d0effad73479950e876225d0f"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png",
+      "sha256": "f550806c73df01c3de5352f400ee26fdfca848eb2e6d0ea2946cd067713e58d1"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_06_bulbo_10mgkg_Gfap_LOT.png",
+      "sha256": "0a14f6503aad0272821aff93a0cf0a73dcadf1fc607a4e9cb8db449acf726674"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_07_red_ACA_up.png",
+      "sha256": "8400beecfc45dc338dcb85dfc4cd0358795cd02abd4a223d183e9f0ddc9e8600"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_08_red_HIP_M3E4_down.png",
+      "sha256": "697cefddcd4ae29d75996fe44f9b541796c2ce6053cf4a5c2506aa075fe8b377"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png",
+      "sha256": "ccd9d6cbaa3e9bed916b8fc3b27732a883b1a543bd7528c6592321937e453fe0"
+    },
+    {
+      "path": "reports/informe_resultados_2026-12/figures/captures_3d.json",
+      "sha256": "7a3b630db88320a03ff6169be75315d181fe693e6c1f7eada534fbd9a48e403b"
+    },
+    {
       "path": "results/advanced_omics/summary.json",
       "sha256": "0e82fe3ca922b3a12af4a562d9ec25dda27f4cfd19d31032f49d459466858623"
     },
@@ -302,5 +345,5 @@
     }
   ],
   "scientific_models_refitted": false,
-  "base_commit": "71caa4c"
+  "base_commit": "acf96f1"
 }

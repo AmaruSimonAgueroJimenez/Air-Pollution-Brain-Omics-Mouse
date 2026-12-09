@@ -469,7 +469,7 @@ def build(S):
 
     # 4 ----------------------------------------------------------------
     slide("sec-datos", "Datos y workflow", f"""<p class="fx-section-sub">De los repositorios públicos a cada número de esta presentación</p>""",
-          "Sección: origen de los datos y flujo de procesamiento.", cls="section-slide", attrs='data-background-color="#103d49"')
+          "Sección: origen de los datos y flujo de procesamiento.", cls="section-slide", attrs='data-background-color="#0e3d7e"')
 
     # 5 workflow -------------------------------------------------------
     S["workflow"] = workflow(S)
@@ -541,7 +541,7 @@ def build(S):
 
     # 10 section --------------------------------------------------------
     slide("sec-hallazgos", "Hallazgos principales", """<p class="fx-section-sub">Región por región, con su tamaño muestral y sus límites</p>""",
-          "Sección: resultados.", cls="section-slide", attrs='data-background-color="#103d49"')
+          "Sección: resultados.", cls="section-slide", attrs='data-background-color="#0e3d7e"')
 
     # 11 overview --------------------------------------------------------
     slide("panorama", "Panorama: genes con FDR < 0,05 por contraste", f"""
@@ -558,7 +558,7 @@ def build(S):
  <span id="volcano-info" class="fx-info"></span>
 </div>
 <div class="fx-plot" id="plot-volcano" style="height:640px"></div>
-<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo: FDR &lt; 0,05. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla {SEED}); las tablas completas están en <code>results/</code>.</p>
+<p class="fx-cap">Cada punto es un gen (o miRNA). Rojo / azul: FDR &lt; 0,05 más alto / más bajo en expuestos; gris: no significativo. Se muestran todos los significativos, los 400 no significativos con menor p y una muestra aleatoria fija del resto (semilla {SEED}); las tablas completas están en <code>results/</code>.</p>
 """, """El explorador permite revisar en vivo cualquier contraste. El submuestreo de genes no significativos es sólo para que el archivo sea liviano; los genes significativos se muestran todos. En miRNA el eje X es una diferencia de medias en la señal publicada, no un log2FC, porque la escala depositada no está documentada como log2. Una sugerencia para la discusión: buscar Hspa5 en corteza, Npas4 en bulbo olfatorio y Ryr3 en los estratos de ozono.""")
 
     # 13 hypothalamus ---------------------------------------------------
@@ -738,6 +738,42 @@ def build(S):
 </div>
 """, """La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.""")
 
+    # 23a-c highlighted 3D captures ------------------------------------------
+    cap = S["captures"]
+
+    def shot(name, title, text, tags):
+        x = cap[name]
+        return (f'<figure class="fx-shot"><img src="{x["img"]}" alt="{html.escape(title)}" loading="lazy">'
+                f'<figcaption><b>{title}</b> {text} {tags}</figcaption></figure>')
+
+    M = '<span class="tag t-measured">medido</span>'
+    SIM = '<span class="tag t-inferred">simulado</span>'
+    INF = '<span class="tag t-inferred">inferido</span>'
+    slide("destacados-3d-1", "Modelos 3D destacados · hipotálamo y corteza", f"""
+{eyebrow("04 · Integración · capturas de los visores")}
+<div class="fx-shots">
+{shot("3d_01_hipotalamo_Tll1_tractos", "Hipotálamo · <i>Tll1</i>.", f"Izquierda: conteos MERFISH medidos ({fmt(S['sp_hy'])} células, donante no expuesto). Derecha: escenario PM₂.₅ = referencia × 2<sup>β</sup>. Superficies: fórnix, comisura anterior, cápsula interna y otros tractos CCF.", M + " " + SIM)}
+{shot("3d_04_corteza_Fosb_conectividad_cerebro", "Corteza cingulada · <i>Fosb</i>.", f"{fmt(S['sp_aca'])} células de ACA en el cerebro completo, con cuerpo calloso, cíngulo y las {S['exp_aca']} trayectorias Allen inyectadas en ACA (ratones no expuestos).", M + " " + SIM)}
+</div>
+<p class="fx-foot">Panel izquierdo = medido; derecho = simulado con el efecto bulk uniforme de la región. No indica qué células responden.</p>
+""", """Estas capturas provienen de los mismos visores interactivos de la diapositiva «Visores 3D», fijadas con scripts/capture_report_3d.py y usadas también en el informe escrito. En cada par, el panel izquierdo muestra la expresión medida en el atlas MERFISH de un ratón no expuesto y el derecho el escenario simulado, que multiplica cada célula por el efecto bulk regularizado de la región (Tll1 ≈ 0,43×; Fosb ≈ 2×). Los tractos son superficies anatómicas del CCFv3 y las líneas finas son trayectorias de proyección de ratones silvestres del Allen Connectivity Atlas.""", cls="fx-wide")
+    slide("destacados-3d-2", "Modelos 3D destacados · hipocampo (O₃) y bulbo olfatorio", f"""
+{eyebrow("04 · Integración · capturas de los visores")}
+<div class="fx-shots">
+{shot("3d_05_hipocampo_O3_M3E4_Epha6_fimbria", "Hipocampo · O₃ 3 m APOE4 · <i>Epha6</i>.", f"CA1–CA3 y giro dentado ({fmt(S['sp_hip'])} células) con fimbria/álveo, fórnix y comisuras hipocampales; escenario O₃ simulado (↓).", M + " " + SIM)}
+{shot("3d_06_bulbo_10mgkg_Gfap_LOT", "Bulbo olfatorio · 10 mg/kg · <i>Gfap</i>.", f"{fmt(S['sp_mob'])} células del bulbo principal con tracto olfatorio lateral y capa del nervio olfatorio; escenario PM₂.₅ simulado (↑).", M + " " + SIM)}
+</div>
+<p class="fx-foot">Dosis y lote están confundidos en bulbo olfatorio; la concentración en 3 m · APOE4 no es una interacción demostrada.</p>
+""", """Epha6 es uno de los genes del panel MERFISH con FDR < 0,05 en el estrato de ozono de 3 meses con APOE4, y disminuye en los expuestos. Gfap, marcador astroglial, sube con la dosis de 10 mg/kg en bulbo olfatorio. En ambos casos el escenario es un multiplicador uniforme sobre la referencia no expuesta: sirve para ver dónde se expresa basalmente el gen, no para afirmar qué células cambiaron.""", cls="fx-wide")
+    slide("destacados-3d-3", "Modelos 3D destacados · red de proyecciones inferida", f"""
+{eyebrow("04 · Integración · capturas de los visores")}
+<div class="fx-shots two">
+{shot("3d_07_red_ACA_up", "Desde la corteza cingulada (genes ↑).", "Destinos coloreados por w·V (rojo positivo, azul negativo) y trayectorias Allen.", INF)}
+{shot("3d_08_red_HIP_M3E4_down", "Desde el hipocampo (O₃ 3 m APOE4, genes ↓).", "Mismo puntaje combinado; sólo 4 genes del conjunto están en el panel.", INF)}
+</div>
+<p class="fx-foot warn">Conectividad de ratones no expuestos × expresión basal de un atlas no expuesto: ningún conjunto alcanza p &lt; 0,05.</p>
+""", """La red combina el volumen de proyección normalizado de experimentos Allen de tipo silvestre con la expresión basal estandarizada de los genes afectados en cada región destino. Es una herramienta para generar hipótesis anatómicas: no mide propagación de la exposición, no es causal y ninguna de las pruebas de permutación es significativa.""", cls="fx-wide")
+
     # 23 viewers ---------------------------------------------------------
     slide("visores", "Visores 3D", f"""
 <div class="vw-tabs" role="tablist">
@@ -754,7 +790,7 @@ def build(S):
 
     # 24 section ---------------------------------------------------------
     slide("sec-interpretacion", "Interpretación", """<p class="fx-section-sub">Mensajes, límites y reproducibilidad</p>""",
-          "Sección: interpretación.", cls="section-slide", attrs='data-background-color="#103d49"')
+          "Sección: interpretación.", cls="section-slide", attrs='data-background-color="#0e3d7e"')
 
     # 25 key messages ----------------------------------------------------
     slide("mensajes", "Mensajes clave", f"""
@@ -869,7 +905,7 @@ format:
     link-external-newwindow: true
     show-notes: false
     title-slide-attributes:
-      data-background-color: "#103d49"
+      data-background-color: "#0e3d7e"
     include-after-body:
       text: |
         <script src="../assets/viewer/plotly.min.js"></script>
@@ -891,6 +927,25 @@ execute:
     path = DOCS / "es/findings.qmd"
     path.write_text("\n".join(chunks))
     return path
+
+
+def captures():
+    """Downscaled copies of the report's 3D captures (scripts/capture_report_3d.py) for the deck."""
+    from PIL import Image
+    man = J("reports/informe_resultados_2026-12/figures/captures_3d.json")
+    img_dir = ASSETS / "img"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for x in man["captures"]:
+        src = ROOT / x["file"]
+        SOURCES.add(x["file"])
+        im = Image.open(src).convert("RGB")
+        if im.width > 1800:
+            im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
+        dst = img_dir / (x["name"] + ".jpg")
+        im.save(dst, quality=88, optimize=True)
+        out[x["name"]] = dict(img=f"../assets/findings-slides/img/{dst.name}", nature=x["nature"])
+    return out
 
 
 def stats():
@@ -948,6 +1003,7 @@ def stats():
     S["manifest_gb"] = pd.to_numeric(man["bytes"], errors="coerce").sum() / 1e9
     S["env"] = J("metadata/analysis_environment.json")
     S["rep"] = J("results/replication_pm/summary.json")["cortex"]
+    S["captures"] = captures()
     S["commit"] = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
     return S
 
