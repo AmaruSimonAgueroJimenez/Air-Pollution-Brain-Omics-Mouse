@@ -1,31 +1,21 @@
 {
   "built": "2026-12-09",
   "language": "es",
-  "slides": 41,
+  "slides": 50,
   "slide_ids": [
     "title-slide",
     "guia",
-    "contexto",
+    "evidencia-riesgo",
+    "evidencia-tejido",
+    "evidencia-mecanismos",
+    "evidencia-brecha",
+    "sec-pregunta",
     "pregunta",
-    "sec-datos",
+    "objetivos",
+    "sec-metodo",
     "workflow",
     "estudios",
-    "descartados",
     "referencias-espaciales",
-    "metodos",
-    "sec-hallazgos",
-    "panorama",
-    "volcan",
-    "hipotalamo",
-    "corteza",
-    "reproduccion",
-    "mirna",
-    "ozono",
-    "ryr3",
-    "bulbo",
-    "espacial",
-    "tractos",
-    "red",
     "sec-modelos",
     "modelos-ruta",
     "modelos-1-datos",
@@ -35,151 +25,235 @@
     "modelos-5-tractos",
     "modelos-6-conectividad",
     "modelos-7-red",
+    "sec-resultados",
+    "panorama",
+    "volcan",
+    "hipotalamo",
+    "corteza",
+    "mirna",
+    "ozono",
+    "ryr3",
+    "bulbo",
+    "reproduccion",
+    "espacial",
+    "tractos",
+    "red",
+    "descartados",
     "visores",
-    "sec-interpretacion",
+    "sec-conclusiones",
+    "conclusion-objetivos",
     "mensajes",
+    "sec-limitaciones",
     "limitaciones",
     "no-concluir",
+    "sec-proyecciones",
     "proyecciones",
     "experimento-ideal",
+    "sec-apendice",
     "reproducibilidad",
-    "bibliografia"
+    "bibliografia",
+    "bibliografia-2"
   ],
   "references": [
     {
       "n": 1,
+      "key": "GBD2020",
+      "doi": "https://doi.org/10.1016/S0140-6736(20)30752-2"
+    },
+    {
+      "n": 2,
       "key": "Livingston2020",
       "doi": "https://doi.org/10.1016/S0140-6736(20)30367-6"
     },
     {
-      "n": 2,
-      "key": "Block2009",
-      "doi": "https://doi.org/10.1016/j.tins.2009.05.009"
-    },
-    {
       "n": 3,
-      "key": "Oberdorster2004",
-      "doi": "https://doi.org/10.1080/08958370490439597"
+      "key": "Livingston2024",
+      "doi": "https://doi.org/10.1016/S0140-6736(24)01296-0"
     },
     {
       "n": 4,
+      "key": "Chen2017",
+      "doi": "https://doi.org/10.1016/S0140-6736(16)32399-6"
+    },
+    {
+      "n": 5,
+      "key": "Cacciottolo2017",
+      "doi": "https://doi.org/10.1038/tp.2016.280"
+    },
+    {
+      "n": 6,
+      "key": "Peters2019",
+      "doi": "https://doi.org/10.3233/JAD-180631"
+    },
+    {
+      "n": 7,
+      "key": "Power2016",
+      "doi": "https://doi.org/10.1016/j.neuro.2016.06.004"
+    },
+    {
+      "n": 8,
+      "key": "Calderon2008",
+      "doi": "https://doi.org/10.1177/0192623307313011"
+    },
+    {
+      "n": 9,
+      "key": "Maher2016",
+      "doi": "https://doi.org/10.1073/pnas.1605941113"
+    },
+    {
+      "n": 10,
+      "key": "Woodward2017",
+      "doi": "https://doi.org/10.1016/j.neurobiolaging.2017.01.007"
+    },
+    {
+      "n": 11,
+      "key": "RivasArancibia2010",
+      "doi": "https://doi.org/10.1093/toxsci/kfp252"
+    },
+    {
+      "n": 12,
       "key": "Rajagopalan2020",
       "doi": "https://doi.org/10.1172/JCI137315"
     },
     {
-      "n": 5,
+      "n": 13,
       "key": "Zhang2025",
       "doi": "https://doi.org/10.1126/science.adu4132"
     },
     {
-      "n": 6,
+      "n": 14,
       "key": "Ku2017",
       "doi": "https://doi.org/10.1186/s12989-017-0215-3"
     },
     {
-      "n": 7,
+      "n": 15,
       "key": "Nakamya2025",
       "doi": "https://doi.org/10.3390/ijms26062407"
     },
     {
-      "n": 8,
+      "n": 16,
       "key": "Wei2024",
       "doi": "https://doi.org/10.1021/acs.est.3c08506"
     },
     {
-      "n": 9,
-      "key": "Zenodo2025",
-      "doi": "https://doi.org/10.5281/zenodo.15374632"
+      "n": 17,
+      "key": "Block2009",
+      "doi": "https://doi.org/10.1016/j.tins.2009.05.009"
     },
     {
-      "n": 10,
-      "key": "Eom2026",
-      "doi": "https://doi.org/10.1016/j.envint.2026.110270"
+      "n": 18,
+      "key": "Jayaraj2017",
+      "doi": "https://doi.org/10.1007/s40572-017-0142-3"
     },
     {
-      "n": 11,
-      "key": "Yan2020",
-      "doi": "https://doi.org/10.1016/j.envint.2020.105659"
+      "n": 19,
+      "key": "Hahad2020",
+      "doi": "https://doi.org/10.3390/ijms21124306"
     },
     {
-      "n": 12,
-      "key": "Li2026",
-      "doi": "https://doi.org/10.1016/j.neuro.2026.103527"
+      "n": 20,
+      "key": "Oberdorster2004",
+      "doi": "https://doi.org/10.1080/08958370490439597"
     },
     {
-      "n": 13,
+      "n": 21,
+      "key": "Oppenheim2013",
+      "doi": "https://doi.org/10.1186/1743-8977-10-62"
+    },
+    {
+      "n": 22,
       "key": "Zhang2023",
       "doi": "https://doi.org/10.1038/s41586-023-06808-9"
     },
     {
-      "n": 14,
+      "n": 23,
       "key": "Yao2023",
       "doi": "https://doi.org/10.1038/s41586-023-06812-z"
     },
     {
-      "n": 15,
+      "n": 24,
       "key": "Wang2020",
       "doi": "https://doi.org/10.1016/j.cell.2020.04.007"
     },
     {
-      "n": 16,
+      "n": 25,
       "key": "Oh2014",
       "doi": "https://doi.org/10.1038/nature13186"
     },
     {
-      "n": 17,
-      "key": "Chen2018",
-      "doi": "https://doi.org/10.1093/bioinformatics/bty560"
-    },
-    {
-      "n": 18,
-      "key": "Patro2017",
-      "doi": "https://doi.org/10.1038/nmeth.4197"
-    },
-    {
-      "n": 19,
-      "key": "Soneson2015",
-      "doi": "https://doi.org/10.12688/f1000research.7563.2"
-    },
-    {
-      "n": 20,
+      "n": 26,
       "key": "Love2014",
       "doi": "https://doi.org/10.1186/s13059-014-0550-8"
     },
     {
-      "n": 21,
+      "n": 27,
       "key": "Muzellec2023",
       "doi": "https://doi.org/10.1093/bioinformatics/btad547"
     },
     {
-      "n": 22,
+      "n": 28,
       "key": "Benjamini1995",
       "doi": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
     },
     {
-      "n": 23,
-      "key": "Zhu2019",
-      "doi": "https://doi.org/10.1093/bioinformatics/bty895"
+      "n": 29,
+      "key": "Chen2018",
+      "doi": "https://doi.org/10.1093/bioinformatics/bty560"
     },
     {
-      "n": 24,
+      "n": 30,
+      "key": "Patro2017",
+      "doi": "https://doi.org/10.1038/nmeth.4197"
+    },
+    {
+      "n": 31,
+      "key": "Soneson2015",
+      "doi": "https://doi.org/10.12688/f1000research.7563.2"
+    },
+    {
+      "n": 32,
       "key": "Ritchie2015",
       "doi": "https://doi.org/10.1093/nar/gkv007"
     },
     {
-      "n": 25,
+      "n": 33,
+      "key": "Zenodo2025",
+      "doi": "https://doi.org/10.5281/zenodo.15374632"
+    },
+    {
+      "n": 34,
+      "key": "Zhu2019",
+      "doi": "https://doi.org/10.1093/bioinformatics/bty895"
+    },
+    {
+      "n": 35,
       "key": "Ashburner2000",
       "doi": "https://doi.org/10.1038/75556"
     },
     {
-      "n": 26,
+      "n": 36,
       "key": "Subramanian2005",
       "doi": "https://doi.org/10.1073/pnas.0506580102"
     },
     {
-      "n": 27,
+      "n": 37,
       "key": "Fang2023",
       "doi": "https://doi.org/10.1093/bioinformatics/btac757"
+    },
+    {
+      "n": 38,
+      "key": "Eom2026",
+      "doi": "https://doi.org/10.1016/j.envint.2026.110270"
+    },
+    {
+      "n": 39,
+      "key": "Yan2020",
+      "doi": "https://doi.org/10.1016/j.envint.2020.105659"
+    },
+    {
+      "n": 40,
+      "key": "Li2026",
+      "doi": "https://doi.org/10.1016/j.neuro.2026.103527"
     }
   ],
   "source_files": [
@@ -361,5 +435,5 @@
     }
   ],
   "scientific_models_refitted": false,
-  "base_commit": "b3db512"
+  "base_commit": "06670a9"
 }
