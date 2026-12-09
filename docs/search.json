@@ -749,6 +749,27 @@
     "text": "Reproducibility and source tables\nModel summary · Implementation/data validation · Reproducible model and figures · Full reproducibility chapter."
   },
   {
+    "objectID": "olfactory_viewer.html",
+    "href": "olfactory_viewer.html",
+    "title": "3D olfactory bulb viewer · PM2.5",
+    "section": "",
+    "text": "Registered MOB cells78,187All MOB layers · Zhuang-ABCA-2 male\n\n\nMeasured panel genes1,1221,111 matched by Ensembl ID\n\n\nFDR hits · 3 mg/kg423 PM vs 4 control · batch 1st\n\n\nFDR hits · 10 mg/kg1433 PM vs 3 control · batch 2nd\nHippocampus viewer · ozone Gene products and functions\nOpen standalone olfactory bulb viewer"
+  },
+  {
+    "objectID": "olfactory_viewer.html#bulk-rna-seq-results-by-dose",
+    "href": "olfactory_viewer.html#bulk-rna-seq-results-by-dose",
+    "title": "3D olfactory bulb viewer · PM2.5",
+    "section": "Bulk RNA-seq results by dose",
+    "text": "Bulk RNA-seq results by dose\nSource: GEO GSE186404, male C57BL/6 mice, 7–8 weeks old, PM2.5 every three days for 28 days (3 or 10 mg/kg), depositor gene counts (HISAT2, mm10). Analysis: PyDESeq2 Wald test within each batch, BH FDR &lt; 0.05; an independent R DESeq2 fit reproduces the calls. Publication: Wei et al., Environ Sci Technol 2024 (PMID 38436231).\n\n\n\n\n\n\n\nContrast\n\n\nn control / PM\n\n\nGenes tested\n\n\nFDR &lt; 0.05\n\n\nHigher in PM\n\n\nLower in PM\n\n\nIn MERFISH panel\n\n\n\n\n\n\nPM2.5 3 mg/kg vs control (batch 1st)\n\n\n4 / 3\n\n\n17161\n\n\n42\n\n\n25\n\n\n17\n\n\nNpas4, Ccnd2, Aqp1\n\n\n\n\nPM2.5 10 mg/kg vs control (batch 2nd)\n\n\n3 / 3\n\n\n17222\n\n\n143\n\n\n112\n\n\n31\n\n\nNpas4, Gfap, A2m, Egr2, Hrh3, Cxcl5, Lmo2, Kcnh8, Lama3, Lcp1, Lpl, Sla, Nov, Wisp1, Ctss, Ptprc, Crhr1, Ctsc, Cp, Fosb, Crym, Serpina3n\n\n\n\n\n\n\n\nTop-ranked genes — 3 mg/kg: Npas4, Atp6ap1, Rab7, Ccl12, Ier2, Il4ra, Sarm1, Hif3a, Bcl3, Btg2, C3, Osmr. 10 mg/kg: Icam1, Plin4, Ccl12, Acer2, Cxcl10, Npas4, Gfap, Fos, Nr4a1, Slc2a1, Tmem252, Lrg1.\n\n\n\n\n\n\n\nVolcano plot, PM2.5 3 mg/kg versus batch-matched controls. Orange triangles: BH-adjusted p &lt; 0.05. SVG · PDF\n\n\n\n\n\n\n\nVolcano plot, PM2.5 10 mg/kg versus batch-matched controls. Orange triangles: BH-adjusted p &lt; 0.05. SVG · PDF"
+  },
+  {
+    "objectID": "olfactory_viewer.html#anatomical-and-statistical-scope",
+    "href": "olfactory_viewer.html#anatomical-and-statistical-scope",
+    "title": "3D olfactory bulb viewer · PM2.5",
+    "section": "Anatomical and statistical scope",
+    "text": "Anatomical and statistical scope\nThe mask is CCF division OLF, structure MOB, with all its layers in one registered hemisphere. The bulk dissection was the whole olfactory bulb, which also contains the accessory bulb; the projection is restricted to MOB. The central scene multiplies each reference cell by 2^(shrunken log₂FC); alternative scenarios use the unshrunken coefficient ± 1.96 SE. No cell-type-specific effect, cell loss or migration is estimated.\nDifferential expression · 3 mg/kg · Differential expression · 10 mg/kg · Registered MOB cells · Panel coverage · Model and validation · Analysis code · Viewer builder"
+  },
+  {
     "objectID": "cortex_viewer.html",
     "href": "cortex_viewer.html",
     "title": "3D cortex viewer and priority genes",
@@ -1426,6 +1447,27 @@
     "title": "3D viewers · hypothalamus and cortex",
     "section": "Static and data alternatives",
     "text": "Static and data alternatives\n\n\n\n\n\nTll1 measured MERFISH reference and uniform regional PM2.5 simulation. The same 37,811 registered cells are shown, with measured zeros faint and positive measured counts emphasized in both views. The multiplier is derived from the shrunken seven-animal bulk contrast, not a measured exposure effect in those cells. SVG · PDF\n\n\n\n\n\nRegistered cells and original identifiers\nMeasured panel and eligible bulk effects\nSpatial model and provenance\nSpatial input checks\nReproducible viewer builder\n\nThe whole-brain surface is anatomical context. No expression is mirrored into the other hemisphere, and no PM2.5 effect is assigned outside the hypothalamus. The model preserves cell abundance and geometry and cannot identify cell loss, migration, or cell-specific vulnerability. See the statistical and spatial Methods and hypothalamic sensitivity analysis."
+  },
+  {
+    "objectID": "hippocampus_viewer.html",
+    "href": "hippocampus_viewer.html",
+    "title": "3D hippocampus viewer · ozone",
+    "section": "",
+    "text": "Registered hippocampal cells53,028CA1, CA2, CA3 and DG · Zhuang-ABCA-2 male\n\n\nMeasured panel genes1,1221,008 matched to the ozone fit\n\n\nOzone strata43 filtered-air vs 3 O₃ libraries each\n\n\nMeasured FDR hits · default stratum6Starting age 3 months · APOE4\nOzone RNA-seq analysis Olfactory bulb viewer · PM2.5 Gene products and functions\nOpen standalone hippocampus viewer"
+  },
+  {
+    "objectID": "hippocampus_viewer.html#strata-and-measured-hits",
+    "href": "hippocampus_viewer.html#strata-and-measured-hits",
+    "title": "3D hippocampus viewer · ozone",
+    "section": "Strata and measured hits",
+    "text": "Strata and measured hits\n\n\n\nStarting age 3 months · APOE3: 0 genes with BH q &lt; 0.05 in the full fit; 0 of them are in the MERFISH panel.\nStarting age 3 months · APOE4: 399 genes with BH q &lt; 0.05 in the full fit; 6 of them are in the MERFISH panel (Epha6, Ntsr2, Id2, Ar, Fbn2, D7Ertd443e).\nStarting age 17 months · APOE3: 2 genes with BH q &lt; 0.05 in the full fit; 0 of them are in the MERFISH panel.\nStarting age 17 months · APOE4: 3 genes with BH q &lt; 0.05 in the full fit; 1 of them are in the MERFISH panel (Mme).\n\n\n\nA stratum with no hits does not demonstrate absence of response: each stratum has three animals per group. The hippocampal miRNA study (GSE93967) is not projected because miRNAs are absent from the MERFISH panel."
+  },
+  {
+    "objectID": "hippocampus_viewer.html#anatomical-and-statistical-scope",
+    "href": "hippocampus_viewer.html#anatomical-and-statistical-scope",
+    "title": "3D hippocampus viewer · ozone",
+    "section": "Anatomical and statistical scope",
+    "text": "Anatomical and statistical scope\nThe mask is CCF division HPF restricted to CA1, CA2, CA3 and DG in one registered hemisphere. Effects are matched by unversioned Ensembl identifier. The central scene multiplies each reference cell by 2^(shrunken log₂FC); alternative scenarios use the unshrunken coefficient ± 1.96 SE at group level. No cell-type-specific effect, cell loss or migration is estimated.\nRegistered hippocampal cells · Panel coverage · Anatomical definition and model · Reproducible extraction"
   },
   {
     "objectID": "spatial_explorer.html",

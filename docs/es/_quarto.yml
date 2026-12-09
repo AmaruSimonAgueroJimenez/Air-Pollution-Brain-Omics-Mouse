@@ -17,6 +17,8 @@ project:
   - gene_profiles.qmd
   - viewer.qmd
   - cortex_viewer.qmd
+  - hippocampus_viewer.qmd
+  - olfactory_viewer.qmd
   - spatial_explorer.qmd
   - spatial_bayes.qmd
   - reproducibility.qmd
@@ -68,6 +70,10 @@ website:
         text: Hipotálamo y selección regional
       - href: cortex_viewer.qmd
         text: Corteza cingulada anterior
+      - href: hippocampus_viewer.qmd
+        text: Hipocampo · ozono
+      - href: olfactory_viewer.qmd
+        text: Bulbo olfatorio · PM2.5
     - href: reproducibility.qmd
       text: Datos y código
     - href: defense.qmd

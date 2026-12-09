@@ -1,0 +1,232 @@
+{
+  "created_at": "2026-12-09T00:34:28.914626+00:00",
+  "annotation_volume": "data/reference_atlases/Zhuang_2023/image_volumes/Allen-CCF-2020/20250331/annotation_25.nii.gz",
+  "annotation_sha256": "0de601785508340bfebb6d7a4ec724570651e94c0ae263294ba079d75a1102ef",
+  "lookup": "data/reference_atlases/Zhuang_2023/metadata/Allen-CCF-2020/20230630/views/parcellation_to_parcellation_term_membership_acronym.csv",
+  "tracts": [
+    {
+      "key": "cc",
+      "acronyms": [
+        "cc"
+      ],
+      "name_en": "Corpus callosum",
+      "regions": [
+        "ACA",
+        "HIP"
+      ],
+      "voxels_25um": 543709,
+      "volume_mm3": 8.4955,
+      "surface_step_mm": 0.07500000000000001
+    },
+    {
+      "key": "cing",
+      "acronyms": [
+        "cing"
+      ],
+      "name_en": "Cingulum bundle",
+      "regions": [
+        "ACA",
+        "HIP"
+      ],
+      "voxels_25um": 80922,
+      "volume_mm3": 1.2644,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "fornix",
+      "acronyms": [
+        "fx",
+        "df"
+      ],
+      "name_en": "Fornix (column and dorsal fornix)",
+      "regions": [
+        "HY",
+        "HIP"
+      ],
+      "voxels_25um": 19613,
+      "volume_mm3": 0.3065,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "fimbria",
+      "acronyms": [
+        "fi",
+        "alv"
+      ],
+      "name_en": "Fimbria and alveus",
+      "regions": [
+        "HIP"
+      ],
+      "voxels_25um": 186763,
+      "volume_mm3": 2.9182,
+      "surface_step_mm": 0.07500000000000001
+    },
+    {
+      "key": "hc",
+      "acronyms": [
+        "dhc",
+        "vhc"
+      ],
+      "name_en": "Hippocampal commissures",
+      "regions": [
+        "HIP"
+      ],
+      "voxels_25um": 65207,
+      "volume_mm3": 1.0189,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "ac",
+      "acronyms": [
+        "aco",
+        "act"
+      ],
+      "name_en": "Anterior commissure",
+      "regions": [
+        "ACA",
+        "HY",
+        "MOB"
+      ],
+      "voxels_25um": 61025,
+      "volume_mm3": 0.9535,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "lot",
+      "acronyms": [
+        "lot",
+        "lotd"
+      ],
+      "name_en": "Lateral olfactory tract",
+      "regions": [
+        "MOB"
+      ],
+      "voxels_25um": 64550,
+      "volume_mm3": 1.0086,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "onl",
+      "acronyms": [
+        "onl"
+      ],
+      "name_en": "Olfactory nerve layer",
+      "regions": [
+        "MOB"
+      ],
+      "voxels_25um": 265144,
+      "volume_mm3": 4.1429,
+      "surface_step_mm": 0.07500000000000001
+    },
+    {
+      "key": "int",
+      "acronyms": [
+        "int"
+      ],
+      "name_en": "Internal capsule",
+      "regions": [
+        "HY"
+      ],
+      "voxels_25um": 152172,
+      "volume_mm3": 2.3777,
+      "surface_step_mm": 0.07500000000000001
+    },
+    {
+      "key": "cpd",
+      "acronyms": [
+        "cpd"
+      ],
+      "name_en": "Cerebral peduncle",
+      "regions": [
+        "HY"
+      ],
+      "voxels_25um": 56468,
+      "volume_mm3": 0.8823,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "mfb",
+      "acronyms": [
+        "mfb"
+      ],
+      "name_en": "Medial forebrain bundle",
+      "regions": [
+        "HY"
+      ],
+      "voxels_25um": 3186,
+      "volume_mm3": 0.0498,
+      "surface_step_mm": 0.025
+    },
+    {
+      "key": "st",
+      "acronyms": [
+        "st"
+      ],
+      "name_en": "Stria terminalis",
+      "regions": [
+        "HY",
+        "HIP"
+      ],
+      "voxels_25um": 23628,
+      "volume_mm3": 0.3692,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "mtt",
+      "acronyms": [
+        "mtt"
+      ],
+      "name_en": "Mammillothalamic tract",
+      "regions": [
+        "HY"
+      ],
+      "voxels_25um": 8278,
+      "volume_mm3": 0.1293,
+      "surface_step_mm": 0.025
+    },
+    {
+      "key": "optic",
+      "acronyms": [
+        "och",
+        "opt"
+      ],
+      "name_en": "Optic chiasm and tract",
+      "regions": [
+        "HY"
+      ],
+      "voxels_25um": 64382,
+      "volume_mm3": 1.006,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "sm",
+      "acronyms": [
+        "sm"
+      ],
+      "name_en": "Stria medullaris",
+      "regions": [],
+      "voxels_25um": 17293,
+      "volume_mm3": 0.2702,
+      "surface_step_mm": 0.05
+    },
+    {
+      "key": "fr",
+      "acronyms": [
+        "fr"
+      ],
+      "name_en": "Fasciculus retroflexus",
+      "regions": [],
+      "voxels_25um": 10681,
+      "volume_mm3": 0.1669,
+      "surface_step_mm": 0.025
+    }
+  ],
+  "asset_bytes": 7235525,
+  "method": "Binary CCF label mask, one closing iteration, 1x/2x/3x decimation by tract size, Gaussian sigma 0.7 voxel, marching cubes at 0.35",
+  "interpretation": "Anatomical location of named fiber tracts in the average CCF template; not tractography, not connectivity strength, not an exposure measurement",
+  "limitations": [
+    "Surfaces are smoothed and simplified for interactive display",
+    "Both hemispheres are drawn although the MERFISH reference cells cover one registered hemisphere",
+    "The CCF fiber-tract labels do not encode fiber orientation or axonal projections between regions"
+  ]
+}

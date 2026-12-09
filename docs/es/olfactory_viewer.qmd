@@ -1,0 +1,74 @@
+---
+title: "Visor 3D de bulbo olfatorio · PM2.5"
+subtitle: "Referencia medida del bulbo olfatorio principal y dos escenarios de dosis de PM2.5 con controles del mismo lote (GSE186404)"
+page-layout: full
+toc: false
+---
+
+```{python}
+import pandas as pd
+from IPython.display import Markdown, display
+from _report_utils import summary, metric_cards, figure, read_table, show_table
+v = summary("spatial_olfactory")
+bulk = summary("olfactory_bulb")
+by = {c["contrast"]: c for c in bulk["contrasts"]}
+metric_cards([
+    ("Células MOB registradas", f"{v['cells']:,}", "Todas las capas del MOB · Zhuang-ABCA-2 macho"),
+    ("Genes medidos del panel", f"{v['measured_genes']:,}", f"{v['genes_matched_to_bulk_fit']:,} emparejados por ID Ensembl"),
+    ("Hallazgos FDR · 3 mg/kg", f"{by['PM3_vs_Ctrl_batch1']['FDR05_genes']}", "3 PM frente a 4 control · lote 1st"),
+    ("Hallazgos FDR · 10 mg/kg", f"{by['PM10_vs_Ctrl_batch2']['FDR05_genes']}", "3 PM frente a 3 control · lote 2nd"),
+])
+```
+
+[Visor de hipocampo · ozono](hippocampus_viewer.qmd){.btn .btn-outline-secondary}
+[Productos y funciones génicas](gene_profiles.qmd){.btn .btn-primary}
+
+::: {.model-note}
+**Dos escenarios de dosis separados.** GSE186404 secuenció cada dosis en su propio lote con sus propios controles. Por eso cada dosis se compara solo con los controles de su lote; las dosis no se agrupan y no deben leerse como una relación dosis-respuesta, porque dosis y lote no pueden separarse. El donante del atlas no es un control emparejado de estos animales.
+:::
+
+<iframe id="atlas-frame" class="viewer-frame" src="../assets/viewer-olfactory/index-es.html" title="Bulbo olfatorio principal medido y expresión regional simulada con PM2.5" loading="lazy"></iframe>
+
+<script>
+window.addEventListener("message", function(event) {
+  const frame = document.getElementById("atlas-frame");
+  if (frame && event.source === frame.contentWindow && (event.origin === window.location.origin || event.origin === "null") && event.data && event.data.type === "omics-atlas-height") {
+    frame.style.height = Math.min(9000, Math.max(1750, Number(event.data.height) + 30)) + "px";
+  }
+});
+</script>
+
+[Abrir el visor independiente de bulbo olfatorio](../assets/viewer-olfactory/index-es.html){.btn .btn-outline-primary target="_blank"}
+
+## Resultados de RNA-seq de tejido completo por dosis
+
+Fuente: GEO GSE186404, ratones C57BL/6 machos de 7–8 semanas, PM2.5 cada tres días durante 28 días (3 o 10 mg/kg), conteos génicos del depositante (HISAT2, mm10). Análisis: prueba de Wald de PyDESeq2 dentro de cada lote, FDR de BH < 0,05; un ajuste independiente con DESeq2 en R reproduce los hallazgos. Publicación: Wei et al., *Environ Sci Technol* 2024 (PMID 38436231).
+
+```{python}
+rows = []
+for c, label in zip(bulk["contrasts"], ["PM2.5 3 mg/kg frente a control (lote 1st)", "PM2.5 10 mg/kg frente a control (lote 2nd)"]):
+    rows.append({"Contraste": label, "n control / PM": f"{c['n_control']} / {c['n_PM']}",
+                 "Genes evaluados": c["genes_retained"], "FDR < 0,05": c["FDR05_genes"],
+                 "Mayores en PM": c["FDR05_higher_in_PM"], "Menores en PM": c["FDR05_lower_in_PM"],
+                 "En el panel MERFISH": ", ".join(g["gene"] for g in c["FDR05_in_MERFISH_panel"]) or "—"})
+show_table(pd.DataFrame(rows))
+display(Markdown("Genes mejor clasificados — **3 mg/kg**: " + ", ".join(by["PM3_vs_Ctrl_batch1"]["top_FDR05_genes"][:12])
+                 + ". **10 mg/kg**: " + ", ".join(by["PM10_vs_Ctrl_batch2"]["top_FDR05_genes"][:12]) + "."))
+```
+
+```{python}
+for key, label in [("PM3_vs_Ctrl_batch1", "3 mg/kg"), ("PM10_vs_Ctrl_batch2", "10 mg/kg")]:
+    figure(f"olfactory_bulb/{key}", "volcano", f"Gráfico de volcán, PM2.5 {label} frente a controles del mismo lote. Triángulos naranjas: p ajustado por BH < 0,05.")
+```
+
+## Alcance anatómico y estadístico
+
+La máscara corresponde a la división OLF del CCF, estructura MOB, con todas sus capas en un hemisferio registrado. La disección regional fue el bulbo olfatorio completo, que también contiene el bulbo accesorio; la proyección se restringe al MOB. La escena central multiplica cada célula de referencia por 2^(log₂FC regularizado); los escenarios alternativos usan el coeficiente sin regularizar ± 1,96 EE. No se estiman efectos específicos de tipos celulares, pérdida ni migración celular.
+
+[Expresión diferencial · 3 mg/kg](../downloads/olfactory_bulb/PM3_vs_Ctrl_batch1/DE.tsv) ·
+[Expresión diferencial · 10 mg/kg](../downloads/olfactory_bulb/PM10_vs_Ctrl_batch2/DE.tsv) ·
+[Células MOB registradas](../downloads/spatial_olfactory/registered_olfactory_bulb_cells.tsv.gz) ·
+[Cobertura del panel](../downloads/spatial_olfactory/gene_panel_coverage.tsv) ·
+[Modelo y validación](../downloads/spatial_olfactory/summary.json) ·
+[Código del análisis](../downloads/code/analyze_pm_candidates.py) ·
+[Constructor del visor](../downloads/code/build_olfactory_spatial_viewer.py)

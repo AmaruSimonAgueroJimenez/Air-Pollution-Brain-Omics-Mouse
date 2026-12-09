@@ -1,0 +1,39 @@
+{
+  "created_at_UTC": "2026-12-09T00:31:54.198652+00:00",
+  "source": "data/GSE292770/processed",
+  "samples": [
+    "Vehicle_rep1",
+    "Vehicle_rep2",
+    "Vehicle_rep3",
+    "Vehicle_rep4",
+    "Vehicle_rep5",
+    "PM_rep1",
+    "PM_rep2",
+    "PM_rep3",
+    "PM_rep4",
+    "PM_rep5",
+    "PM_rep6"
+  ],
+  "design": "~batch + condition",
+  "contrast": [
+    "condition",
+    "PM",
+    "Control"
+  ],
+  "LFC_coefficient": "condition[T.PM]",
+  "gene_identifiers": "gene symbol (HTSeq table supplies symbols only); no collapse or aggregation",
+  "prefilter": "At least 10 counts in at least 5 selected samples (smallest group size)",
+  "normalization": "DESeq2 median-of-ratios size factors",
+  "differential_expression": "PyDESeq2 negative-binomial GLM, two-sided Wald test, BH FDR, alpha=0.05, independent and Cook's filtering",
+  "effect_size_shrinkage": "PyDESeq2 lfc_shrink (apeGLM-style prior); unshrunken MLE statistics preserved",
+  "random_seed": 20261208,
+  "workers": 4,
+  "software": {
+    "pydeseq2": "0.5.4",
+    "numpy": "2.4.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "scikit-learn": "1.8.0"
+  }
+}

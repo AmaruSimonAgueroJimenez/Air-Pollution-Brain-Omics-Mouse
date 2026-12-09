@@ -1,0 +1,262 @@
+{
+  "dataset": "GSE186404",
+  "tissue": "olfactory bulb",
+  "pollutant": "PM2.5 3 or 10 mg/kg every 3 days for 28 days (administration route not stated in GEO)",
+  "contrasts": [
+    {
+      "dataset": "GSE186404",
+      "tissue": "olfactory bulb",
+      "contrast": "PM3_vs_Ctrl_batch1",
+      "label": "PM2.5 3 mg/kg vs control (batch 1st)",
+      "design": "~condition",
+      "n_control": 4,
+      "n_PM": 3,
+      "genes_input": 34745,
+      "genes_retained": 17161,
+      "genes_with_adjusted_pvalue": 16487,
+      "FDR05_genes": 42,
+      "FDR05_higher_in_PM": 25,
+      "FDR05_lower_in_PM": 17,
+      "FDR05_abs_shrunken_log2FC_ge_1": 10,
+      "top_FDR05_genes": [
+        "Npas4",
+        "Atp6ap1",
+        "Rab7",
+        "Ccl12",
+        "Ier2",
+        "Il4ra",
+        "Sarm1",
+        "Hif3a",
+        "Bcl3",
+        "Btg2",
+        "C3",
+        "Osmr",
+        "Lrg1",
+        "Galnt15",
+        "Glrx2",
+        "Ccnd1",
+        "Acer2",
+        "Clcn6",
+        "Atf5",
+        "Il1r1",
+        "Ccr5",
+        "Gm13054",
+        "Fcgr3",
+        "Plin4",
+        "Tomm40l"
+      ],
+      "FDR05_in_MERFISH_panel": [
+        {
+          "gene_id": "ENSMUSG00000045903",
+          "gene": "Npas4",
+          "log2FoldChange": -1.438443372713126,
+          "padj": 2.508205558624204e-32
+        },
+        {
+          "gene_id": "ENSMUSG00000000184",
+          "gene": "Ccnd2",
+          "log2FoldChange": -0.4610848241685491,
+          "padj": 0.017170678250309847
+        },
+        {
+          "gene_id": "ENSMUSG00000004655",
+          "gene": "Aqp1",
+          "log2FoldChange": 0.44125616214717567,
+          "padj": 0.017170678250309847
+        }
+      ],
+      "library_size_range": [
+        13032834,
+        14665696
+      ],
+      "PCA_PC1_percent": 23.499713363464966,
+      "PCA_PC2_percent": 17.514131996030287,
+      "samples_excluded_by_analysis": []
+    },
+    {
+      "dataset": "GSE186404",
+      "tissue": "olfactory bulb",
+      "contrast": "PM10_vs_Ctrl_batch2",
+      "label": "PM2.5 10 mg/kg vs control (batch 2nd)",
+      "design": "~condition",
+      "n_control": 3,
+      "n_PM": 3,
+      "genes_input": 34745,
+      "genes_retained": 17222,
+      "genes_with_adjusted_pvalue": 17220,
+      "FDR05_genes": 143,
+      "FDR05_higher_in_PM": 112,
+      "FDR05_lower_in_PM": 31,
+      "FDR05_abs_shrunken_log2FC_ge_1": 87,
+      "top_FDR05_genes": [
+        "Icam1",
+        "Plin4",
+        "Ccl12",
+        "Acer2",
+        "Cxcl10",
+        "Npas4",
+        "Gfap",
+        "Fos",
+        "Nr4a1",
+        "Slc2a1",
+        "Tmem252",
+        "Lrg1",
+        "Mertk",
+        "A2m",
+        "Hif3a",
+        "C5ar1",
+        "Gbp2",
+        "1700016P03Rik",
+        "Fcgr2b",
+        "Osmr",
+        "Lcn2",
+        "Vwf",
+        "Galnt15",
+        "Rhcg",
+        "Zfp865"
+      ],
+      "FDR05_in_MERFISH_panel": [
+        {
+          "gene_id": "ENSMUSG00000045903",
+          "gene": "Npas4",
+          "log2FoldChange": -1.862499932679873,
+          "padj": 1.9348843119903853e-10
+        },
+        {
+          "gene_id": "ENSMUSG00000020932",
+          "gene": "Gfap",
+          "log2FoldChange": 1.352584679305314,
+          "padj": 2.4964794129241484e-10
+        },
+        {
+          "gene_id": "ENSMUSG00000030111",
+          "gene": "A2m",
+          "log2FoldChange": 1.9324257317175744,
+          "padj": 1.4062092702688363e-06
+        },
+        {
+          "gene_id": "ENSMUSG00000037868",
+          "gene": "Egr2",
+          "log2FoldChange": -1.8139078869470373,
+          "padj": 0.00021121790827736367
+        },
+        {
+          "gene_id": "ENSMUSG00000039059",
+          "gene": "Hrh3",
+          "log2FoldChange": 0.7777184653663776,
+          "padj": 0.0003070666937209072
+        },
+        {
+          "gene_id": "ENSMUSG00000029371",
+          "gene": "Cxcl5",
+          "log2FoldChange": 2.254187733738385,
+          "padj": 0.0006283534448443599
+        },
+        {
+          "gene_id": "ENSMUSG00000032698",
+          "gene": "Lmo2",
+          "log2FoldChange": -1.3399135729450844,
+          "padj": 0.001533055300169055
+        },
+        {
+          "gene_id": "ENSMUSG00000035580",
+          "gene": "Kcnh8",
+          "log2FoldChange": -0.9373595875277155,
+          "padj": 0.0020807747449364793
+        },
+        {
+          "gene_id": "ENSMUSG00000024421",
+          "gene": "Lama3",
+          "log2FoldChange": -1.1192716085896597,
+          "padj": 0.003979844751623598
+        },
+        {
+          "gene_id": "ENSMUSG00000021998",
+          "gene": "Lcp1",
+          "log2FoldChange": 1.0291508749818596,
+          "padj": 0.004504400046286081
+        },
+        {
+          "gene_id": "ENSMUSG00000015568",
+          "gene": "Lpl",
+          "log2FoldChange": 1.838004939758939,
+          "padj": 0.005656660560457389
+        },
+        {
+          "gene_id": "ENSMUSG00000022372",
+          "gene": "Sla",
+          "log2FoldChange": 1.2107370552576242,
+          "padj": 0.006110091197206773
+        },
+        {
+          "gene_id": "ENSMUSG00000037362",
+          "gene": "Nov",
+          "log2FoldChange": 1.2820180645264148,
+          "padj": 0.014748625929222964
+        },
+        {
+          "gene_id": "ENSMUSG00000005124",
+          "gene": "Wisp1",
+          "log2FoldChange": -0.853478860140429,
+          "padj": 0.014988522706633681
+        },
+        {
+          "gene_id": "ENSMUSG00000038642",
+          "gene": "Ctss",
+          "log2FoldChange": 0.6803460429100607,
+          "padj": 0.014988522706633681
+        },
+        {
+          "gene_id": "ENSMUSG00000026395",
+          "gene": "Ptprc",
+          "log2FoldChange": 1.1403683225669055,
+          "padj": 0.014988522706633681
+        },
+        {
+          "gene_id": "ENSMUSG00000018634",
+          "gene": "Crhr1",
+          "log2FoldChange": -0.48947072465998637,
+          "padj": 0.015479288416451803
+        },
+        {
+          "gene_id": "ENSMUSG00000030560",
+          "gene": "Ctsc",
+          "log2FoldChange": 1.370526803246714,
+          "padj": 0.015900414627263302
+        },
+        {
+          "gene_id": "ENSMUSG00000003617",
+          "gene": "Cp",
+          "log2FoldChange": 1.2227343603344925,
+          "padj": 0.021591649692720982
+        },
+        {
+          "gene_id": "ENSMUSG00000003545",
+          "gene": "Fosb",
+          "log2FoldChange": -0.9362755589544631,
+          "padj": 0.024592105803847096
+        },
+        {
+          "gene_id": "ENSMUSG00000030905",
+          "gene": "Crym",
+          "log2FoldChange": 1.6286070884253039,
+          "padj": 0.029025274886615122
+        },
+        {
+          "gene_id": "ENSMUSG00000021091",
+          "gene": "Serpina3n",
+          "log2FoldChange": 2.2201205814711367,
+          "padj": 0.03292768739696101
+        }
+      ],
+      "library_size_range": [
+        15387870,
+        26989267
+      ],
+      "PCA_PC1_percent": 39.40203217957792,
+      "PCA_PC2_percent": 20.90503599994689,
+      "samples_excluded_by_analysis": []
+    }
+  ],
+  "note": "Contrasts are separate fits and are not pooled or compared with each other."
+}

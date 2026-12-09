@@ -1,0 +1,74 @@
+---
+title: "3D olfactory bulb viewer · PM2.5"
+subtitle: "Measured main olfactory bulb reference and two batch-matched PM2.5 dose scenarios (GSE186404)"
+page-layout: full
+toc: false
+---
+
+```{python}
+import pandas as pd
+from IPython.display import Markdown, display
+from _report_utils import summary, metric_cards, figure, read_table, show_table
+v = summary("spatial_olfactory")
+bulk = summary("olfactory_bulb")
+by = {c["contrast"]: c for c in bulk["contrasts"]}
+metric_cards([
+    ("Registered MOB cells", f"{v['cells']:,}", "All MOB layers · Zhuang-ABCA-2 male"),
+    ("Measured panel genes", f"{v['measured_genes']:,}", f"{v['genes_matched_to_bulk_fit']:,} matched by Ensembl ID"),
+    ("FDR hits · 3 mg/kg", f"{by['PM3_vs_Ctrl_batch1']['FDR05_genes']}", "3 PM vs 4 control · batch 1st"),
+    ("FDR hits · 10 mg/kg", f"{by['PM10_vs_Ctrl_batch2']['FDR05_genes']}", "3 PM vs 3 control · batch 2nd"),
+])
+```
+
+[Hippocampus viewer · ozone](hippocampus_viewer.qmd){.btn .btn-outline-secondary}
+[Gene products and functions](gene_profiles.qmd){.btn .btn-primary}
+
+::: {.model-note}
+**Two separate dose scenarios.** GSE186404 sequenced each dose in its own batch with its own controls. Each dose is therefore compared only with the controls of its batch; doses are not pooled and must not be read as a dose–response, because dose and batch cannot be separated. The atlas donor is not a matched control for these animals.
+:::
+
+<iframe id="atlas-frame" class="viewer-frame" src="assets/viewer-olfactory/index.html" title="Measured main olfactory bulb and simulated regional PM2.5 expression" loading="lazy"></iframe>
+
+<script>
+window.addEventListener("message", function(event) {
+  const frame = document.getElementById("atlas-frame");
+  if (frame && event.source === frame.contentWindow && (event.origin === window.location.origin || event.origin === "null") && event.data && event.data.type === "omics-atlas-height") {
+    frame.style.height = Math.min(9000, Math.max(1750, Number(event.data.height) + 30)) + "px";
+  }
+});
+</script>
+
+[Open standalone olfactory bulb viewer](assets/viewer-olfactory/index.html){.btn .btn-outline-primary target="_blank"}
+
+## Bulk RNA-seq results by dose
+
+Source: GEO GSE186404, male C57BL/6 mice, 7–8 weeks old, PM2.5 every three days for 28 days (3 or 10 mg/kg), depositor gene counts (HISAT2, mm10). Analysis: PyDESeq2 Wald test within each batch, BH FDR < 0.05; an independent R DESeq2 fit reproduces the calls. Publication: Wei et al., *Environ Sci Technol* 2024 (PMID 38436231).
+
+```{python}
+rows = []
+for c in bulk["contrasts"]:
+    rows.append({"Contrast": c["label"], "n control / PM": f"{c['n_control']} / {c['n_PM']}",
+                 "Genes tested": c["genes_retained"], "FDR < 0.05": c["FDR05_genes"],
+                 "Higher in PM": c["FDR05_higher_in_PM"], "Lower in PM": c["FDR05_lower_in_PM"],
+                 "In MERFISH panel": ", ".join(g["gene"] for g in c["FDR05_in_MERFISH_panel"]) or "—"})
+show_table(pd.DataFrame(rows))
+display(Markdown("Top-ranked genes — **3 mg/kg**: " + ", ".join(by["PM3_vs_Ctrl_batch1"]["top_FDR05_genes"][:12])
+                 + ". **10 mg/kg**: " + ", ".join(by["PM10_vs_Ctrl_batch2"]["top_FDR05_genes"][:12]) + "."))
+```
+
+```{python}
+for key, label in [("PM3_vs_Ctrl_batch1", "3 mg/kg"), ("PM10_vs_Ctrl_batch2", "10 mg/kg")]:
+    figure(f"olfactory_bulb/{key}", "volcano", f"Volcano plot, PM2.5 {label} versus batch-matched controls. Orange triangles: BH-adjusted p < 0.05.")
+```
+
+## Anatomical and statistical scope
+
+The mask is CCF division OLF, structure MOB, with all its layers in one registered hemisphere. The bulk dissection was the whole olfactory bulb, which also contains the accessory bulb; the projection is restricted to MOB. The central scene multiplies each reference cell by 2^(shrunken log₂FC); alternative scenarios use the unshrunken coefficient ± 1.96 SE. No cell-type-specific effect, cell loss or migration is estimated.
+
+[Differential expression · 3 mg/kg](downloads/olfactory_bulb/PM3_vs_Ctrl_batch1/DE.tsv) ·
+[Differential expression · 10 mg/kg](downloads/olfactory_bulb/PM10_vs_Ctrl_batch2/DE.tsv) ·
+[Registered MOB cells](downloads/spatial_olfactory/registered_olfactory_bulb_cells.tsv.gz) ·
+[Panel coverage](downloads/spatial_olfactory/gene_panel_coverage.tsv) ·
+[Model and validation](downloads/spatial_olfactory/summary.json) ·
+[Analysis code](downloads/code/analyze_pm_candidates.py) ·
+[Viewer builder](downloads/code/build_olfactory_spatial_viewer.py)

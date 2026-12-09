@@ -1,0 +1,3507 @@
+{
+  "dataset": "GSE292770",
+  "tissue": "hippocampus (adult offspring)",
+  "pollutant": "PM 200 ug/kg intranasal to dams on gestational days 9, 12 and 15",
+  "contrasts": [
+    {
+      "dataset": "GSE292770",
+      "tissue": "hippocampus (adult offspring)",
+      "contrast": "PM_vs_Vehicle",
+      "label": "Prenatal PM vs saline (batch-adjusted)",
+      "design": "~batch + condition",
+      "n_control": 5,
+      "n_PM": 6,
+      "genes_input": 24421,
+      "genes_retained": 14919,
+      "genes_with_adjusted_pvalue": 14916,
+      "FDR05_genes": 10356,
+      "FDR05_higher_in_PM": 5091,
+      "FDR05_lower_in_PM": 5265,
+      "FDR05_abs_shrunken_log2FC_ge_1": 4002,
+      "top_FDR05_genes": [
+        "Hnrnpa2b1",
+        "Tcp11l1",
+        "4932438A13Rik",
+        "Cdr1",
+        "Nf1",
+        "Psd",
+        "Apc",
+        "Hist1h1e",
+        "Tulp4",
+        "Myo9a",
+        "Sacs",
+        "Fmn1",
+        "Scn1b",
+        "Fat1",
+        "Jmjd1c",
+        "5330434G04Rik",
+        "Fkbp8",
+        "Tet1",
+        "Ube3a",
+        "Coro1a",
+        "Zhx3",
+        "Fat3",
+        "Cdkl5",
+        "Atf7ip",
+        "Gm608"
+      ],
+      "FDR05_in_MERFISH_panel": [
+        {
+          "gene_id": "Fat1",
+          "gene": "Fat1",
+          "log2FoldChange": -2.357160911359785,
+          "padj": 3.5227926221598855e-140
+        },
+        {
+          "gene_id": "Coro1a",
+          "gene": "Coro1a",
+          "log2FoldChange": 2.1106136492530116,
+          "padj": 2.9059558932050246e-133
+        },
+        {
+          "gene_id": "Erbb4",
+          "gene": "Erbb4",
+          "log2FoldChange": -4.261449992978618,
+          "padj": 3.0001559259106147e-106
+        },
+        {
+          "gene_id": "Nfia",
+          "gene": "Nfia",
+          "log2FoldChange": -1.5999323770092846,
+          "padj": 4.695741268922758e-104
+        },
+        {
+          "gene_id": "Epha6",
+          "gene": "Epha6",
+          "log2FoldChange": -2.6507316834024857,
+          "padj": 2.1915835539782007e-93
+        },
+        {
+          "gene_id": "Reln",
+          "gene": "Reln",
+          "log2FoldChange": -1.671784519693245,
+          "padj": 7.394502003052282e-90
+        },
+        {
+          "gene_id": "Zeb2",
+          "gene": "Zeb2",
+          "log2FoldChange": -1.9219261064247695,
+          "padj": 2.387705760784648e-89
+        },
+        {
+          "gene_id": "Zfhx4",
+          "gene": "Zfhx4",
+          "log2FoldChange": -2.264659063731024,
+          "padj": 8.51127603215017e-87
+        },
+        {
+          "gene_id": "Sema6a",
+          "gene": "Sema6a",
+          "log2FoldChange": -1.5559315021967566,
+          "padj": 3.088730742504663e-86
+        },
+        {
+          "gene_id": "Aff2",
+          "gene": "Aff2",
+          "log2FoldChange": -3.39346193809415,
+          "padj": 3.3829599109029387e-81
+        },
+        {
+          "gene_id": "Vcan",
+          "gene": "Vcan",
+          "log2FoldChange": -1.7180480950320611,
+          "padj": 6.813615889630429e-80
+        },
+        {
+          "gene_id": "Il1rap",
+          "gene": "Il1rap",
+          "log2FoldChange": -1.4076638274997115,
+          "padj": 1.832487982043914e-79
+        },
+        {
+          "gene_id": "Mfge8",
+          "gene": "Mfge8",
+          "log2FoldChange": 1.2754997356258457,
+          "padj": 1.627899610151722e-77
+        },
+        {
+          "gene_id": "Ttn",
+          "gene": "Ttn",
+          "log2FoldChange": -3.3630865053570207,
+          "padj": 1.4794601888911477e-59
+        },
+        {
+          "gene_id": "Gli3",
+          "gene": "Gli3",
+          "log2FoldChange": -1.9170292093002805,
+          "padj": 8.106725879558901e-57
+        },
+        {
+          "gene_id": "Tead1",
+          "gene": "Tead1",
+          "log2FoldChange": -2.1193421683788416,
+          "padj": 2.504847218985114e-54
+        },
+        {
+          "gene_id": "Trpc5",
+          "gene": "Trpc5",
+          "log2FoldChange": -2.5654519556012487,
+          "padj": 9.57846234517304e-52
+        },
+        {
+          "gene_id": "Trpc4",
+          "gene": "Trpc4",
+          "log2FoldChange": -1.5257843463629979,
+          "padj": 1.3444632418364292e-51
+        },
+        {
+          "gene_id": "Itga4",
+          "gene": "Itga4",
+          "log2FoldChange": -1.8881503167203384,
+          "padj": 9.205270467400976e-51
+        },
+        {
+          "gene_id": "Sytl5",
+          "gene": "Sytl5",
+          "log2FoldChange": -2.6226426720302887,
+          "padj": 1.9160241408354424e-49
+        },
+        {
+          "gene_id": "St18",
+          "gene": "St18",
+          "log2FoldChange": -1.4580252539476073,
+          "padj": 3.5896593432921376e-49
+        },
+        {
+          "gene_id": "Nr2f1",
+          "gene": "Nr2f1",
+          "log2FoldChange": 1.1864809436205155,
+          "padj": 5.70678162024198e-49
+        },
+        {
+          "gene_id": "Creb5",
+          "gene": "Creb5",
+          "log2FoldChange": -3.4952227264847773,
+          "padj": 3.343902353638293e-48
+        },
+        {
+          "gene_id": "Prox1",
+          "gene": "Prox1",
+          "log2FoldChange": -1.9515166405117668,
+          "padj": 5.731949674104616e-47
+        },
+        {
+          "gene_id": "Shisa6",
+          "gene": "Shisa6",
+          "log2FoldChange": -2.0558871566232675,
+          "padj": 2.0738158362125546e-45
+        },
+        {
+          "gene_id": "Adra1a",
+          "gene": "Adra1a",
+          "log2FoldChange": -2.5565334830056328,
+          "padj": 6.101829299113797e-45
+        },
+        {
+          "gene_id": "Htr2a",
+          "gene": "Htr2a",
+          "log2FoldChange": -2.679456748618742,
+          "padj": 2.541771858196959e-44
+        },
+        {
+          "gene_id": "Plcxd3",
+          "gene": "Plcxd3",
+          "log2FoldChange": -3.7433451514532363,
+          "padj": 1.6018497502282314e-43
+        },
+        {
+          "gene_id": "Lrrc10b",
+          "gene": "Lrrc10b",
+          "log2FoldChange": 1.4525867536376307,
+          "padj": 5.118113523620627e-42
+        },
+        {
+          "gene_id": "Tcf7l2",
+          "gene": "Tcf7l2",
+          "log2FoldChange": -1.5877609800697599,
+          "padj": 3.539569393578092e-41
+        },
+        {
+          "gene_id": "Egfr",
+          "gene": "Egfr",
+          "log2FoldChange": -2.020547808676143,
+          "padj": 7.186847746438859e-41
+        },
+        {
+          "gene_id": "Mab21l1",
+          "gene": "Mab21l1",
+          "log2FoldChange": -3.5102986652007844,
+          "padj": 4.631361099634659e-40
+        },
+        {
+          "gene_id": "Cldn5",
+          "gene": "Cldn5",
+          "log2FoldChange": 1.915752614511762,
+          "padj": 1.9552500001743984e-39
+        },
+        {
+          "gene_id": "Grm1",
+          "gene": "Grm1",
+          "log2FoldChange": -1.2519728236580916,
+          "padj": 2.2114400051263922e-39
+        },
+        {
+          "gene_id": "Nbl1",
+          "gene": "Nbl1",
+          "log2FoldChange": 1.2995282044579763,
+          "padj": 8.292535470909578e-39
+        },
+        {
+          "gene_id": "Chrm2",
+          "gene": "Chrm2",
+          "log2FoldChange": -3.5022581213721393,
+          "padj": 3.453090359962672e-38
+        },
+        {
+          "gene_id": "Rorb",
+          "gene": "Rorb",
+          "log2FoldChange": -1.7070195112234248,
+          "padj": 3.825472798581981e-37
+        },
+        {
+          "gene_id": "Npas3",
+          "gene": "Npas3",
+          "log2FoldChange": -1.4468861114481508,
+          "padj": 1.8674428948878805e-36
+        },
+        {
+          "gene_id": "Aldh1l1",
+          "gene": "Aldh1l1",
+          "log2FoldChange": 1.3494310715489801,
+          "padj": 1.1040463140279202e-35
+        },
+        {
+          "gene_id": "Trps1",
+          "gene": "Trps1",
+          "log2FoldChange": -1.7620133094793045,
+          "padj": 8.476159915002979e-35
+        },
+        {
+          "gene_id": "Oprm1",
+          "gene": "Oprm1",
+          "log2FoldChange": -4.681736259659748,
+          "padj": 1.366855534742004e-34
+        },
+        {
+          "gene_id": "Timm50",
+          "gene": "Timm50",
+          "log2FoldChange": 1.48984670631176,
+          "padj": 7.47236104651872e-34
+        },
+        {
+          "gene_id": "Chrna7",
+          "gene": "Chrna7",
+          "log2FoldChange": -2.07924764372699,
+          "padj": 2.119460145562094e-33
+        },
+        {
+          "gene_id": "Trhde",
+          "gene": "Trhde",
+          "log2FoldChange": -1.311614280726022,
+          "padj": 7.008110257471802e-33
+        },
+        {
+          "gene_id": "Syt10",
+          "gene": "Syt10",
+          "log2FoldChange": -2.3871743837900787,
+          "padj": 8.216683388838722e-33
+        },
+        {
+          "gene_id": "Serpine2",
+          "gene": "Serpine2",
+          "log2FoldChange": 1.2194818258007762,
+          "padj": 1.726115168349199e-32
+        },
+        {
+          "gene_id": "Rnh1",
+          "gene": "Rnh1",
+          "log2FoldChange": 1.4452470839267635,
+          "padj": 2.153767343312641e-32
+        },
+        {
+          "gene_id": "Htr1f",
+          "gene": "Htr1f",
+          "log2FoldChange": -2.81555317664958,
+          "padj": 1.289111326342666e-31
+        },
+        {
+          "gene_id": "Pla2g7",
+          "gene": "Pla2g7",
+          "log2FoldChange": 1.660108322789843,
+          "padj": 5.505216341004031e-31
+        },
+        {
+          "gene_id": "Gpr37l1",
+          "gene": "Gpr37l1",
+          "log2FoldChange": 0.8933500215959486,
+          "padj": 6.396693036362497e-31
+        },
+        {
+          "gene_id": "Pde5a",
+          "gene": "Pde5a",
+          "log2FoldChange": -1.3345675094473537,
+          "padj": 6.516493376337386e-31
+        },
+        {
+          "gene_id": "Glis3",
+          "gene": "Glis3",
+          "log2FoldChange": -2.153771868806325,
+          "padj": 7.627128309834598e-31
+        },
+        {
+          "gene_id": "Fat4",
+          "gene": "Fat4",
+          "log2FoldChange": -1.973286521139649,
+          "padj": 4.1729936991220756e-30
+        },
+        {
+          "gene_id": "Acsbg1",
+          "gene": "Acsbg1",
+          "log2FoldChange": 1.3460783605467321,
+          "padj": 2.561191089130473e-29
+        },
+        {
+          "gene_id": "Zfp536",
+          "gene": "Zfp536",
+          "log2FoldChange": -1.6681155033588808,
+          "padj": 4.05745762911077e-28
+        },
+        {
+          "gene_id": "Gsta4",
+          "gene": "Gsta4",
+          "log2FoldChange": 1.0377373209235192,
+          "padj": 1.8403328887939543e-27
+        },
+        {
+          "gene_id": "Zfp831",
+          "gene": "Zfp831",
+          "log2FoldChange": -1.1078488867418599,
+          "padj": 2.3808107095008185e-27
+        },
+        {
+          "gene_id": "Zfpm2",
+          "gene": "Zfpm2",
+          "log2FoldChange": -1.2874599707402599,
+          "padj": 2.9617645843437306e-27
+        },
+        {
+          "gene_id": "Slit3",
+          "gene": "Slit3",
+          "log2FoldChange": -1.8872897618943483,
+          "padj": 6.924758523813662e-27
+        },
+        {
+          "gene_id": "Sema5a",
+          "gene": "Sema5a",
+          "log2FoldChange": -1.2109802290316052,
+          "padj": 3.6662515808691836e-26
+        },
+        {
+          "gene_id": "Dnah9",
+          "gene": "Dnah9",
+          "log2FoldChange": -1.8154484326714986,
+          "padj": 4.708608803495506e-26
+        },
+        {
+          "gene_id": "Iqgap2",
+          "gene": "Iqgap2",
+          "log2FoldChange": -1.075444175275244,
+          "padj": 6.054223273066522e-26
+        },
+        {
+          "gene_id": "Cxcl14",
+          "gene": "Cxcl14",
+          "log2FoldChange": 1.0541459705879066,
+          "padj": 1.1942657404074773e-25
+        },
+        {
+          "gene_id": "Kcnk9",
+          "gene": "Kcnk9",
+          "log2FoldChange": -2.257311475344313,
+          "padj": 1.2706054483232949e-25
+        },
+        {
+          "gene_id": "Frem2",
+          "gene": "Frem2",
+          "log2FoldChange": -1.63082476634715,
+          "padj": 2.866512695764946e-25
+        },
+        {
+          "gene_id": "Etv1",
+          "gene": "Etv1",
+          "log2FoldChange": -1.6371334759022742,
+          "padj": 6.159988452510859e-25
+        },
+        {
+          "gene_id": "Klk8",
+          "gene": "Klk8",
+          "log2FoldChange": 1.4349051149716083,
+          "padj": 7.15261938240179e-25
+        },
+        {
+          "gene_id": "Slc9a3r1",
+          "gene": "Slc9a3r1",
+          "log2FoldChange": 1.0310017527951743,
+          "padj": 9.282231159484826e-25
+        },
+        {
+          "gene_id": "Inhba",
+          "gene": "Inhba",
+          "log2FoldChange": -2.0101680543760736,
+          "padj": 1.1082520240147612e-24
+        },
+        {
+          "gene_id": "Sox1",
+          "gene": "Sox1",
+          "log2FoldChange": -0.9328226180149726,
+          "padj": 1.1849485742152894e-24
+        },
+        {
+          "gene_id": "Kcnj4",
+          "gene": "Kcnj4",
+          "log2FoldChange": 1.4360099986636334,
+          "padj": 2.9825087343813865e-24
+        },
+        {
+          "gene_id": "Epha3",
+          "gene": "Epha3",
+          "log2FoldChange": -1.4921660292483068,
+          "padj": 3.5819131847305456e-24
+        },
+        {
+          "gene_id": "Rmst",
+          "gene": "Rmst",
+          "log2FoldChange": -2.9806054813295684,
+          "padj": 4.466870565920913e-24
+        },
+        {
+          "gene_id": "Parm1",
+          "gene": "Parm1",
+          "log2FoldChange": -1.8833796594941379,
+          "padj": 7.277356407861548e-24
+        },
+        {
+          "gene_id": "Ndnf",
+          "gene": "Ndnf",
+          "log2FoldChange": -1.348614105502916,
+          "padj": 8.951151699175692e-24
+        },
+        {
+          "gene_id": "Lmo1",
+          "gene": "Lmo1",
+          "log2FoldChange": 1.0452715414850289,
+          "padj": 9.803955776348584e-24
+        },
+        {
+          "gene_id": "Cntnap3",
+          "gene": "Cntnap3",
+          "log2FoldChange": -1.805268450916357,
+          "padj": 1.933864920126237e-23
+        },
+        {
+          "gene_id": "Sox5",
+          "gene": "Sox5",
+          "log2FoldChange": -1.2035798111303282,
+          "padj": 2.6127394932782362e-23
+        },
+        {
+          "gene_id": "Efna5",
+          "gene": "Efna5",
+          "log2FoldChange": -1.5789759950273736,
+          "padj": 3.088497475011108e-23
+        },
+        {
+          "gene_id": "Lmo2",
+          "gene": "Lmo2",
+          "log2FoldChange": 1.2100897661378553,
+          "padj": 7.319702904526828e-23
+        },
+        {
+          "gene_id": "Eya1",
+          "gene": "Eya1",
+          "log2FoldChange": -0.9917656287592903,
+          "padj": 8.53932579937138e-23
+        },
+        {
+          "gene_id": "Nfib",
+          "gene": "Nfib",
+          "log2FoldChange": -0.9054187044661154,
+          "padj": 8.584494479578783e-23
+        },
+        {
+          "gene_id": "B9d2",
+          "gene": "B9d2",
+          "log2FoldChange": 1.5839672278454773,
+          "padj": 1.8131846024112953e-22
+        },
+        {
+          "gene_id": "Onecut2",
+          "gene": "Onecut2",
+          "log2FoldChange": -1.8523556869485533,
+          "padj": 5.378136986647298e-22
+        },
+        {
+          "gene_id": "Gabbr2",
+          "gene": "Gabbr2",
+          "log2FoldChange": -1.3381102820270445,
+          "padj": 9.805442143983815e-22
+        },
+        {
+          "gene_id": "Bcl11a",
+          "gene": "Bcl11a",
+          "log2FoldChange": -0.9984212571306108,
+          "padj": 1.0167327096875492e-21
+        },
+        {
+          "gene_id": "Epha4",
+          "gene": "Epha4",
+          "log2FoldChange": -1.0179789066985385,
+          "padj": 1.102477198307022e-21
+        },
+        {
+          "gene_id": "Dnah11",
+          "gene": "Dnah11",
+          "log2FoldChange": -3.2634327274000507,
+          "padj": 1.9690381261570143e-21
+        },
+        {
+          "gene_id": "Ndst4",
+          "gene": "Ndst4",
+          "log2FoldChange": -2.2223222617941056,
+          "padj": 1.0512380649010283e-20
+        },
+        {
+          "gene_id": "Fras1",
+          "gene": "Fras1",
+          "log2FoldChange": -1.8664566131969595,
+          "padj": 1.1480171544216009e-20
+        },
+        {
+          "gene_id": "Adamtsl1",
+          "gene": "Adamtsl1",
+          "log2FoldChange": -1.2551922046296786,
+          "padj": 1.8041072789581032e-20
+        },
+        {
+          "gene_id": "Hmcn1",
+          "gene": "Hmcn1",
+          "log2FoldChange": -1.784429125618642,
+          "padj": 1.926340563757131e-20
+        },
+        {
+          "gene_id": "Necab1",
+          "gene": "Necab1",
+          "log2FoldChange": -1.3325230148444631,
+          "padj": 5.99911518510396e-20
+        },
+        {
+          "gene_id": "4921534H16Rik",
+          "gene": "4921534H16Rik",
+          "log2FoldChange": -5.613143971432346,
+          "padj": 6.9195122986963e-20
+        },
+        {
+          "gene_id": "Zfp521",
+          "gene": "Zfp521",
+          "log2FoldChange": -1.4435021814459557,
+          "padj": 7.142311097862086e-20
+        },
+        {
+          "gene_id": "Tnfaip8l3",
+          "gene": "Tnfaip8l3",
+          "log2FoldChange": -2.1890603005491807,
+          "padj": 9.319361259946937e-20
+        },
+        {
+          "gene_id": "Chrm3",
+          "gene": "Chrm3",
+          "log2FoldChange": -1.0146059989980754,
+          "padj": 1.3282712263839047e-19
+        },
+        {
+          "gene_id": "Samd5",
+          "gene": "Samd5",
+          "log2FoldChange": -2.1374598458834595,
+          "padj": 1.3708449589801052e-19
+        },
+        {
+          "gene_id": "Grpr",
+          "gene": "Grpr",
+          "log2FoldChange": -3.3665706231958046,
+          "padj": 2.1045690674375887e-19
+        },
+        {
+          "gene_id": "Maged2",
+          "gene": "Maged2",
+          "log2FoldChange": 1.1211196095373979,
+          "padj": 4.641960102677437e-19
+        },
+        {
+          "gene_id": "Thrsp",
+          "gene": "Thrsp",
+          "log2FoldChange": 1.7913372355581922,
+          "padj": 1.2382083873365634e-18
+        },
+        {
+          "gene_id": "Htr4",
+          "gene": "Htr4",
+          "log2FoldChange": -1.4293936957903985,
+          "padj": 3.832328344091393e-18
+        },
+        {
+          "gene_id": "Sox6",
+          "gene": "Sox6",
+          "log2FoldChange": -1.439041817899078,
+          "padj": 4.5796429196828184e-18
+        },
+        {
+          "gene_id": "St8sia6",
+          "gene": "St8sia6",
+          "log2FoldChange": -2.009836324790529,
+          "padj": 4.995391005084637e-18
+        },
+        {
+          "gene_id": "Ntng1",
+          "gene": "Ntng1",
+          "log2FoldChange": -1.101930580702528,
+          "padj": 5.79840334538922e-18
+        },
+        {
+          "gene_id": "Slc38a1",
+          "gene": "Slc38a1",
+          "log2FoldChange": -0.9101109790474414,
+          "padj": 6.069964232925345e-18
+        },
+        {
+          "gene_id": "Adh5",
+          "gene": "Adh5",
+          "log2FoldChange": 1.3837132139777832,
+          "padj": 8.316962430330899e-18
+        },
+        {
+          "gene_id": "Ror1",
+          "gene": "Ror1",
+          "log2FoldChange": -2.4625046006251825,
+          "padj": 1.1672761476031379e-17
+        },
+        {
+          "gene_id": "Krt9",
+          "gene": "Krt9",
+          "log2FoldChange": 1.7389206090062326,
+          "padj": 1.1935021364805152e-17
+        },
+        {
+          "gene_id": "Dlx6os1",
+          "gene": "Dlx6os1",
+          "log2FoldChange": -1.40672163698553,
+          "padj": 1.8182021956709886e-17
+        },
+        {
+          "gene_id": "Bcl11b",
+          "gene": "Bcl11b",
+          "log2FoldChange": -1.1121147350699558,
+          "padj": 3.054407446885725e-17
+        },
+        {
+          "gene_id": "Cobll1",
+          "gene": "Cobll1",
+          "log2FoldChange": -1.1168394278213283,
+          "padj": 5.2062963246370187e-17
+        },
+        {
+          "gene_id": "Pappa",
+          "gene": "Pappa",
+          "log2FoldChange": -2.3827995746418806,
+          "padj": 9.690093456496012e-17
+        },
+        {
+          "gene_id": "C130074G19Rik",
+          "gene": "C130074G19Rik",
+          "log2FoldChange": 1.5326367417576872,
+          "padj": 1.0550442627548577e-16
+        },
+        {
+          "gene_id": "Grik1",
+          "gene": "Grik1",
+          "log2FoldChange": -1.1162326840973829,
+          "padj": 1.1996379086081965e-16
+        },
+        {
+          "gene_id": "Grhpr",
+          "gene": "Grhpr",
+          "log2FoldChange": 1.122394013839092,
+          "padj": 1.5127774040012773e-16
+        },
+        {
+          "gene_id": "Sv2c",
+          "gene": "Sv2c",
+          "log2FoldChange": -1.9256653002347173,
+          "padj": 1.5274620879857757e-16
+        },
+        {
+          "gene_id": "Gad2",
+          "gene": "Gad2",
+          "log2FoldChange": -1.1863669265956704,
+          "padj": 2.6767069951685015e-16
+        },
+        {
+          "gene_id": "Cdh6",
+          "gene": "Cdh6",
+          "log2FoldChange": -2.207188997011994,
+          "padj": 2.7535959066739913e-16
+        },
+        {
+          "gene_id": "Nek10",
+          "gene": "Nek10",
+          "log2FoldChange": -1.8603091529015259,
+          "padj": 2.8632040210472967e-16
+        },
+        {
+          "gene_id": "Grm3",
+          "gene": "Grm3",
+          "log2FoldChange": -1.3181660627478515,
+          "padj": 3.002143108218258e-16
+        },
+        {
+          "gene_id": "Pcsk5",
+          "gene": "Pcsk5",
+          "log2FoldChange": -1.1655211739465978,
+          "padj": 4.0714305323955314e-16
+        },
+        {
+          "gene_id": "Slit2",
+          "gene": "Slit2",
+          "log2FoldChange": -1.9104964582138761,
+          "padj": 4.1472391114176384e-16
+        },
+        {
+          "gene_id": "Pde11a",
+          "gene": "Pde11a",
+          "log2FoldChange": -2.1316474684194495,
+          "padj": 7.828383508295554e-16
+        },
+        {
+          "gene_id": "Maf",
+          "gene": "Maf",
+          "log2FoldChange": -1.0808930390408527,
+          "padj": 8.228735530490539e-16
+        },
+        {
+          "gene_id": "Met",
+          "gene": "Met",
+          "log2FoldChange": -1.891536673028732,
+          "padj": 9.303474945227398e-16
+        },
+        {
+          "gene_id": "Adgrv1",
+          "gene": "Adgrv1",
+          "log2FoldChange": -1.8095835233950224,
+          "padj": 1.999487102695617e-15
+        },
+        {
+          "gene_id": "Mrpl16",
+          "gene": "Mrpl16",
+          "log2FoldChange": 1.0345904999809388,
+          "padj": 2.1627448827731656e-15
+        },
+        {
+          "gene_id": "Tnc",
+          "gene": "Tnc",
+          "log2FoldChange": -1.3225553634176916,
+          "padj": 2.7262430550323466e-15
+        },
+        {
+          "gene_id": "Yif1b",
+          "gene": "Yif1b",
+          "log2FoldChange": 0.9161328878751992,
+          "padj": 2.9773769530773835e-15
+        },
+        {
+          "gene_id": "Itga2",
+          "gene": "Itga2",
+          "log2FoldChange": -4.71992770420779,
+          "padj": 9.845616088316909e-15
+        },
+        {
+          "gene_id": "Gpr26",
+          "gene": "Gpr26",
+          "log2FoldChange": -1.4090562846195585,
+          "padj": 1.2560029455676624e-14
+        },
+        {
+          "gene_id": "Zbbx",
+          "gene": "Zbbx",
+          "log2FoldChange": -3.325982479423846,
+          "padj": 1.4705635159039427e-14
+        },
+        {
+          "gene_id": "Egfem1",
+          "gene": "Egfem1",
+          "log2FoldChange": -0.8840973064558261,
+          "padj": 1.7321425629730998e-14
+        },
+        {
+          "gene_id": "Slc24a4",
+          "gene": "Slc24a4",
+          "log2FoldChange": -1.31928280613593,
+          "padj": 3.374863643227682e-14
+        },
+        {
+          "gene_id": "C1ql2",
+          "gene": "C1ql2",
+          "log2FoldChange": 1.0850053048851638,
+          "padj": 3.662614084760366e-14
+        },
+        {
+          "gene_id": "Foxo1",
+          "gene": "Foxo1",
+          "log2FoldChange": -0.7664691691218677,
+          "padj": 6.096777498129084e-14
+        },
+        {
+          "gene_id": "Ptpn14",
+          "gene": "Ptpn14",
+          "log2FoldChange": -1.2294485032682811,
+          "padj": 6.899426977836772e-14
+        },
+        {
+          "gene_id": "Zim1",
+          "gene": "Zim1",
+          "log2FoldChange": -1.7031815478519337,
+          "padj": 7.627222707177104e-14
+        },
+        {
+          "gene_id": "Lhx2",
+          "gene": "Lhx2",
+          "log2FoldChange": 0.4870152147821827,
+          "padj": 8.002807252280886e-14
+        },
+        {
+          "gene_id": "Egr3",
+          "gene": "Egr3",
+          "log2FoldChange": -0.6033368073974381,
+          "padj": 8.030582110343746e-14
+        },
+        {
+          "gene_id": "Crym",
+          "gene": "Crym",
+          "log2FoldChange": 1.3080062865573365,
+          "padj": 1.1720308281263107e-13
+        },
+        {
+          "gene_id": "Satb2",
+          "gene": "Satb2",
+          "log2FoldChange": -1.7629173985587638,
+          "padj": 1.6455237721556025e-13
+        },
+        {
+          "gene_id": "Esrrg",
+          "gene": "Esrrg",
+          "log2FoldChange": -1.0732339874571635,
+          "padj": 1.8721833113858737e-13
+        },
+        {
+          "gene_id": "Bmp3",
+          "gene": "Bmp3",
+          "log2FoldChange": -2.019342213572733,
+          "padj": 2.5312589622995554e-13
+        },
+        {
+          "gene_id": "Neurod6",
+          "gene": "Neurod6",
+          "log2FoldChange": -0.6979736718409942,
+          "padj": 3.7098189263709486e-13
+        },
+        {
+          "gene_id": "Homer3",
+          "gene": "Homer3",
+          "log2FoldChange": 1.2735071808452583,
+          "padj": 4.277472339229758e-13
+        },
+        {
+          "gene_id": "Plce1",
+          "gene": "Plce1",
+          "log2FoldChange": -1.013811495274671,
+          "padj": 4.3795769470061845e-13
+        },
+        {
+          "gene_id": "Grm8",
+          "gene": "Grm8",
+          "log2FoldChange": -1.5563284198922755,
+          "padj": 5.936644585366017e-13
+        },
+        {
+          "gene_id": "St6galnac5",
+          "gene": "St6galnac5",
+          "log2FoldChange": -0.7055476640249118,
+          "padj": 6.316621891738363e-13
+        },
+        {
+          "gene_id": "Dpf3",
+          "gene": "Dpf3",
+          "log2FoldChange": -1.1956815877735223,
+          "padj": 6.625169272504578e-13
+        },
+        {
+          "gene_id": "Hhip",
+          "gene": "Hhip",
+          "log2FoldChange": -1.3077682504554486,
+          "padj": 1.3280551722923603e-12
+        },
+        {
+          "gene_id": "Abi3bp",
+          "gene": "Abi3bp",
+          "log2FoldChange": -1.905710117002388,
+          "padj": 1.5281131819808703e-12
+        },
+        {
+          "gene_id": "Synpr",
+          "gene": "Synpr",
+          "log2FoldChange": 1.029322004776123,
+          "padj": 1.5760447444581071e-12
+        },
+        {
+          "gene_id": "Rcn1",
+          "gene": "Rcn1",
+          "log2FoldChange": 1.2745613556465847,
+          "padj": 1.6459440514429837e-12
+        },
+        {
+          "gene_id": "Zbtb16",
+          "gene": "Zbtb16",
+          "log2FoldChange": -1.5218826730462989,
+          "padj": 1.7133481546770166e-12
+        },
+        {
+          "gene_id": "Sox11",
+          "gene": "Sox11",
+          "log2FoldChange": -1.0787576646764523,
+          "padj": 1.7493366783408684e-12
+        },
+        {
+          "gene_id": "Crispld1",
+          "gene": "Crispld1",
+          "log2FoldChange": -1.1919619295583193,
+          "padj": 1.9325635506689096e-12
+        },
+        {
+          "gene_id": "Fign",
+          "gene": "Fign",
+          "log2FoldChange": -1.7146489898648898,
+          "padj": 2.2313588361938673e-12
+        },
+        {
+          "gene_id": "Acta2",
+          "gene": "Acta2",
+          "log2FoldChange": 1.7927456579085985,
+          "padj": 2.235071162025656e-12
+        },
+        {
+          "gene_id": "Mab21l2",
+          "gene": "Mab21l2",
+          "log2FoldChange": -4.23536473475784,
+          "padj": 2.7370524953328593e-12
+        },
+        {
+          "gene_id": "Itih3",
+          "gene": "Itih3",
+          "log2FoldChange": 0.8846242151558863,
+          "padj": 3.1469105242725713e-12
+        },
+        {
+          "gene_id": "Tbcc",
+          "gene": "Tbcc",
+          "log2FoldChange": 1.0725677063701125,
+          "padj": 3.494579805064129e-12
+        },
+        {
+          "gene_id": "Tmem176a",
+          "gene": "Tmem176a",
+          "log2FoldChange": 1.163741774260007,
+          "padj": 4.4779668954175175e-12
+        },
+        {
+          "gene_id": "Gli2",
+          "gene": "Gli2",
+          "log2FoldChange": -1.2527512926092372,
+          "padj": 4.567767074248338e-12
+        },
+        {
+          "gene_id": "Cnr1",
+          "gene": "Cnr1",
+          "log2FoldChange": -1.2275563193842156,
+          "padj": 5.5494553980903625e-12
+        },
+        {
+          "gene_id": "Man1a",
+          "gene": "Man1a",
+          "log2FoldChange": -1.2066145783801634,
+          "padj": 6.837757397716774e-12
+        },
+        {
+          "gene_id": "Lancl3",
+          "gene": "Lancl3",
+          "log2FoldChange": -1.6346512845134211,
+          "padj": 8.756349640162811e-12
+        },
+        {
+          "gene_id": "Ust",
+          "gene": "Ust",
+          "log2FoldChange": -0.6758724768148372,
+          "padj": 8.89646559625267e-12
+        },
+        {
+          "gene_id": "6530403H02Rik",
+          "gene": "6530403H02Rik",
+          "log2FoldChange": -1.9038533034015472,
+          "padj": 9.848115513666127e-12
+        },
+        {
+          "gene_id": "Htr1b",
+          "gene": "Htr1b",
+          "log2FoldChange": -2.0906520698041913,
+          "padj": 9.903083007862546e-12
+        },
+        {
+          "gene_id": "Kcnh3",
+          "gene": "Kcnh3",
+          "log2FoldChange": 1.0087126530079984,
+          "padj": 9.97742654007312e-12
+        },
+        {
+          "gene_id": "4930509J09Rik",
+          "gene": "4930509J09Rik",
+          "log2FoldChange": -4.25135380239996,
+          "padj": 1.0093418247643328e-11
+        },
+        {
+          "gene_id": "Cidea",
+          "gene": "Cidea",
+          "log2FoldChange": 1.5472036435965313,
+          "padj": 1.3680912958301638e-11
+        },
+        {
+          "gene_id": "Plagl1",
+          "gene": "Plagl1",
+          "log2FoldChange": -2.5275783339573366,
+          "padj": 1.5457677358016646e-11
+        },
+        {
+          "gene_id": "Alk",
+          "gene": "Alk",
+          "log2FoldChange": -1.4699582851815578,
+          "padj": 1.562283801908609e-11
+        },
+        {
+          "gene_id": "Runx2",
+          "gene": "Runx2",
+          "log2FoldChange": -1.6658652430098981,
+          "padj": 1.7202260324723442e-11
+        },
+        {
+          "gene_id": "Gfap",
+          "gene": "Gfap",
+          "log2FoldChange": 1.104114254610243,
+          "padj": 1.7299783768249473e-11
+        },
+        {
+          "gene_id": "Epha7",
+          "gene": "Epha7",
+          "log2FoldChange": -0.6787536124221039,
+          "padj": 2.3891972878639772e-11
+        },
+        {
+          "gene_id": "Npy1r",
+          "gene": "Npy1r",
+          "log2FoldChange": -0.7984267717935738,
+          "padj": 2.5175097651888162e-11
+        },
+        {
+          "gene_id": "Lamp5",
+          "gene": "Lamp5",
+          "log2FoldChange": 0.7769147404015282,
+          "padj": 2.5438297157944397e-11
+        },
+        {
+          "gene_id": "Slc18a2",
+          "gene": "Slc18a2",
+          "log2FoldChange": -1.0728366517711805,
+          "padj": 3.290833572238247e-11
+        },
+        {
+          "gene_id": "Nudt14",
+          "gene": "Nudt14",
+          "log2FoldChange": 1.6561625725012943,
+          "padj": 3.595783529346386e-11
+        },
+        {
+          "gene_id": "Bcl6",
+          "gene": "Bcl6",
+          "log2FoldChange": -0.7531388017440391,
+          "padj": 3.7093644277722454e-11
+        },
+        {
+          "gene_id": "Pdyn",
+          "gene": "Pdyn",
+          "log2FoldChange": 1.2109858752609703,
+          "padj": 4.499062498941993e-11
+        },
+        {
+          "gene_id": "Cdh9",
+          "gene": "Cdh9",
+          "log2FoldChange": -0.8655397380495147,
+          "padj": 4.582984116321972e-11
+        },
+        {
+          "gene_id": "Hspb8",
+          "gene": "Hspb8",
+          "log2FoldChange": 1.3200022392310828,
+          "padj": 7.105981626898612e-11
+        },
+        {
+          "gene_id": "Pvalb",
+          "gene": "Pvalb",
+          "log2FoldChange": 1.5099946547373035,
+          "padj": 7.62719759849953e-11
+        },
+        {
+          "gene_id": "Sema3e",
+          "gene": "Sema3e",
+          "log2FoldChange": -0.9757102094311974,
+          "padj": 8.554784392773263e-11
+        },
+        {
+          "gene_id": "Kit",
+          "gene": "Kit",
+          "log2FoldChange": -1.1273574915490299,
+          "padj": 1.0038469500708435e-10
+        },
+        {
+          "gene_id": "Satb1",
+          "gene": "Satb1",
+          "log2FoldChange": -0.7482981386132112,
+          "padj": 1.244482896883789e-10
+        },
+        {
+          "gene_id": "Sall1",
+          "gene": "Sall1",
+          "log2FoldChange": -0.838861975584404,
+          "padj": 1.4364891040940267e-10
+        },
+        {
+          "gene_id": "Nr4a3",
+          "gene": "Nr4a3",
+          "log2FoldChange": -0.9880200342548521,
+          "padj": 1.6198122308041933e-10
+        },
+        {
+          "gene_id": "Trpc6",
+          "gene": "Trpc6",
+          "log2FoldChange": -0.9520755354894941,
+          "padj": 1.688622447854313e-10
+        },
+        {
+          "gene_id": "Ar",
+          "gene": "Ar",
+          "log2FoldChange": -0.9904403149354036,
+          "padj": 1.8487178093817982e-10
+        },
+        {
+          "gene_id": "Tgfb2",
+          "gene": "Tgfb2",
+          "log2FoldChange": -0.9521271487005648,
+          "padj": 2.1834108809551912e-10
+        },
+        {
+          "gene_id": "Anxa2",
+          "gene": "Anxa2",
+          "log2FoldChange": 1.3695007757406974,
+          "padj": 2.208668034427275e-10
+        },
+        {
+          "gene_id": "Ankfn1",
+          "gene": "Ankfn1",
+          "log2FoldChange": -3.9968574149446723,
+          "padj": 2.2282431698383538e-10
+        },
+        {
+          "gene_id": "Hopx",
+          "gene": "Hopx",
+          "log2FoldChange": 1.6309039405216568,
+          "padj": 3.0582302251471627e-10
+        },
+        {
+          "gene_id": "Pafah1b3",
+          "gene": "Pafah1b3",
+          "log2FoldChange": 1.399724297655709,
+          "padj": 3.919308542886064e-10
+        },
+        {
+          "gene_id": "Pou3f2",
+          "gene": "Pou3f2",
+          "log2FoldChange": -0.8005238836043221,
+          "padj": 4.4225435976854404e-10
+        },
+        {
+          "gene_id": "Synpo2",
+          "gene": "Synpo2",
+          "log2FoldChange": -1.2242888680527357,
+          "padj": 5.291112979981664e-10
+        },
+        {
+          "gene_id": "Pde3a",
+          "gene": "Pde3a",
+          "log2FoldChange": -1.9745599322116512,
+          "padj": 5.535707805134317e-10
+        },
+        {
+          "gene_id": "Slco5a1",
+          "gene": "Slco5a1",
+          "log2FoldChange": -1.3638517923958946,
+          "padj": 7.188389401501908e-10
+        },
+        {
+          "gene_id": "Lgr5",
+          "gene": "Lgr5",
+          "log2FoldChange": -1.8990091652025867,
+          "padj": 7.695252539217891e-10
+        },
+        {
+          "gene_id": "Fbn1",
+          "gene": "Fbn1",
+          "log2FoldChange": -1.0900152004544024,
+          "padj": 1.1759114888916952e-09
+        },
+        {
+          "gene_id": "Adamts2",
+          "gene": "Adamts2",
+          "log2FoldChange": -1.1029461324863028,
+          "padj": 1.3755843469639368e-09
+        },
+        {
+          "gene_id": "Igfbp6",
+          "gene": "Igfbp6",
+          "log2FoldChange": 1.22198532330757,
+          "padj": 1.3853036541067335e-09
+        },
+        {
+          "gene_id": "Npas1",
+          "gene": "Npas1",
+          "log2FoldChange": 0.8646265492416395,
+          "padj": 1.4016749573735168e-09
+        },
+        {
+          "gene_id": "Grin2c",
+          "gene": "Grin2c",
+          "log2FoldChange": 0.8314272563322572,
+          "padj": 1.8922206024162364e-09
+        },
+        {
+          "gene_id": "Rasd1",
+          "gene": "Rasd1",
+          "log2FoldChange": 0.8846944109704579,
+          "padj": 1.9212799254315316e-09
+        },
+        {
+          "gene_id": "Lrrc55",
+          "gene": "Lrrc55",
+          "log2FoldChange": -0.7619461466683418,
+          "padj": 2.3023139002562106e-09
+        },
+        {
+          "gene_id": "Itga8",
+          "gene": "Itga8",
+          "log2FoldChange": -1.1619724744310713,
+          "padj": 2.499948296827235e-09
+        },
+        {
+          "gene_id": "D430036J16Rik",
+          "gene": "D430036J16Rik",
+          "log2FoldChange": -2.003881656842897,
+          "padj": 3.0891159646582887e-09
+        },
+        {
+          "gene_id": "Slc26a4",
+          "gene": "Slc26a4",
+          "log2FoldChange": 0.9076109504910616,
+          "padj": 3.2561024439360972e-09
+        },
+        {
+          "gene_id": "Fosl2",
+          "gene": "Fosl2",
+          "log2FoldChange": -0.7186335932408904,
+          "padj": 3.361445780784603e-09
+        },
+        {
+          "gene_id": "Chrna2",
+          "gene": "Chrna2",
+          "log2FoldChange": -1.5492022696713108,
+          "padj": 3.8005544121524005e-09
+        },
+        {
+          "gene_id": "Gxylt2",
+          "gene": "Gxylt2",
+          "log2FoldChange": -1.964120754250875,
+          "padj": 4.205884471850447e-09
+        },
+        {
+          "gene_id": "Wnt5a",
+          "gene": "Wnt5a",
+          "log2FoldChange": -1.0421084016862752,
+          "padj": 4.2140984371746635e-09
+        },
+        {
+          "gene_id": "Fezf2",
+          "gene": "Fezf2",
+          "log2FoldChange": -0.6647880736133869,
+          "padj": 4.5155391238965605e-09
+        },
+        {
+          "gene_id": "Rasgrp2",
+          "gene": "Rasgrp2",
+          "log2FoldChange": 1.2252912910031648,
+          "padj": 4.853706687617274e-09
+        },
+        {
+          "gene_id": "Adam12",
+          "gene": "Adam12",
+          "log2FoldChange": -1.2947105380262949,
+          "padj": 5.27446003810217e-09
+        },
+        {
+          "gene_id": "Kazald1",
+          "gene": "Kazald1",
+          "log2FoldChange": 2.58122732919456,
+          "padj": 5.41549606552192e-09
+        },
+        {
+          "gene_id": "Syt17",
+          "gene": "Syt17",
+          "log2FoldChange": -0.8236931205005887,
+          "padj": 5.534127471710507e-09
+        },
+        {
+          "gene_id": "C1ql1",
+          "gene": "C1ql1",
+          "log2FoldChange": 0.7603691450055448,
+          "padj": 6.241400715631184e-09
+        },
+        {
+          "gene_id": "Elfn1",
+          "gene": "Elfn1",
+          "log2FoldChange": -0.7008846579436776,
+          "padj": 6.96007290229199e-09
+        },
+        {
+          "gene_id": "Ptgs2",
+          "gene": "Ptgs2",
+          "log2FoldChange": -1.017001497330221,
+          "padj": 7.238805894960815e-09
+        },
+        {
+          "gene_id": "Dock5",
+          "gene": "Dock5",
+          "log2FoldChange": -0.8658297781962638,
+          "padj": 8.000682839230688e-09
+        },
+        {
+          "gene_id": "Kcnj8",
+          "gene": "Kcnj8",
+          "log2FoldChange": 1.8228676698653836,
+          "padj": 8.085361501234802e-09
+        },
+        {
+          "gene_id": "Rab33a",
+          "gene": "Rab33a",
+          "log2FoldChange": 0.8903026548629042,
+          "padj": 8.202961034643429e-09
+        },
+        {
+          "gene_id": "Tcerg1l",
+          "gene": "Tcerg1l",
+          "log2FoldChange": -0.9773247281847958,
+          "padj": 9.104248934015266e-09
+        },
+        {
+          "gene_id": "Sulf2",
+          "gene": "Sulf2",
+          "log2FoldChange": -0.9315824448978218,
+          "padj": 1.2555501990917569e-08
+        },
+        {
+          "gene_id": "Eya4",
+          "gene": "Eya4",
+          "log2FoldChange": -1.140370448610367,
+          "padj": 1.2585221591236954e-08
+        },
+        {
+          "gene_id": "Tpm2",
+          "gene": "Tpm2",
+          "log2FoldChange": 1.7757110278098294,
+          "padj": 1.2749300483248693e-08
+        },
+        {
+          "gene_id": "Chrna5",
+          "gene": "Chrna5",
+          "log2FoldChange": -1.0457431088200166,
+          "padj": 1.3255464133581282e-08
+        },
+        {
+          "gene_id": "Mme",
+          "gene": "Mme",
+          "log2FoldChange": -1.283209432709023,
+          "padj": 1.8229941697691155e-08
+        },
+        {
+          "gene_id": "Klf5",
+          "gene": "Klf5",
+          "log2FoldChange": -1.237513470845797,
+          "padj": 1.9628839889475427e-08
+        },
+        {
+          "gene_id": "Adamts9",
+          "gene": "Adamts9",
+          "log2FoldChange": -0.93738385917194,
+          "padj": 2.047240985806631e-08
+        },
+        {
+          "gene_id": "Slc7a11",
+          "gene": "Slc7a11",
+          "log2FoldChange": -1.1900871251113279,
+          "padj": 2.0746601147834274e-08
+        },
+        {
+          "gene_id": "Crhr1",
+          "gene": "Crhr1",
+          "log2FoldChange": 1.202829627734385,
+          "padj": 2.3766425451824132e-08
+        },
+        {
+          "gene_id": "Comtd1",
+          "gene": "Comtd1",
+          "log2FoldChange": 0.9935484822834483,
+          "padj": 2.653931140622078e-08
+        },
+        {
+          "gene_id": "Nr4a2",
+          "gene": "Nr4a2",
+          "log2FoldChange": -1.040155537683674,
+          "padj": 2.7275183685140192e-08
+        },
+        {
+          "gene_id": "Sox9",
+          "gene": "Sox9",
+          "log2FoldChange": -0.4183985514093316,
+          "padj": 2.9719703873653216e-08
+        },
+        {
+          "gene_id": "Hrh2",
+          "gene": "Hrh2",
+          "log2FoldChange": -1.7265856573886258,
+          "padj": 2.976640079560355e-08
+        },
+        {
+          "gene_id": "D7Ertd443e",
+          "gene": "D7Ertd443e",
+          "log2FoldChange": -1.014252370324467,
+          "padj": 3.153478043076273e-08
+        },
+        {
+          "gene_id": "Cacng5",
+          "gene": "Cacng5",
+          "log2FoldChange": -0.7692262089809788,
+          "padj": 3.171837693166238e-08
+        },
+        {
+          "gene_id": "Spin2c",
+          "gene": "Spin2c",
+          "log2FoldChange": 1.584685056785967,
+          "padj": 3.57171992128714e-08
+        },
+        {
+          "gene_id": "Nfatc1",
+          "gene": "Nfatc1",
+          "log2FoldChange": -0.8311866913343474,
+          "padj": 4.0241758513432144e-08
+        },
+        {
+          "gene_id": "Plch1",
+          "gene": "Plch1",
+          "log2FoldChange": -1.0301780636172626,
+          "padj": 4.0626498859585965e-08
+        },
+        {
+          "gene_id": "Cpne8",
+          "gene": "Cpne8",
+          "log2FoldChange": -0.7567066364847397,
+          "padj": 4.291459343336715e-08
+        },
+        {
+          "gene_id": "Ddc",
+          "gene": "Ddc",
+          "log2FoldChange": 1.2853367304248047,
+          "padj": 4.434805160505539e-08
+        },
+        {
+          "gene_id": "Syt6",
+          "gene": "Syt6",
+          "log2FoldChange": -0.9670429060240542,
+          "padj": 5.2604724962838886e-08
+        },
+        {
+          "gene_id": "Ldb2",
+          "gene": "Ldb2",
+          "log2FoldChange": -0.9633219581322974,
+          "padj": 6.898809810557372e-08
+        },
+        {
+          "gene_id": "Arhgap15",
+          "gene": "Arhgap15",
+          "log2FoldChange": 1.1164599624381426,
+          "padj": 7.407419117336558e-08
+        },
+        {
+          "gene_id": "Ebf3",
+          "gene": "Ebf3",
+          "log2FoldChange": -1.4581547190090778,
+          "padj": 7.557610814320874e-08
+        },
+        {
+          "gene_id": "Hs3st4",
+          "gene": "Hs3st4",
+          "log2FoldChange": 0.7289133928261698,
+          "padj": 7.576881584317862e-08
+        },
+        {
+          "gene_id": "Ngb",
+          "gene": "Ngb",
+          "log2FoldChange": 1.8811392575532595,
+          "padj": 8.137013538221169e-08
+        },
+        {
+          "gene_id": "Lrp4",
+          "gene": "Lrp4",
+          "log2FoldChange": -0.7501124145387191,
+          "padj": 8.210665852771248e-08
+        },
+        {
+          "gene_id": "Nfix",
+          "gene": "Nfix",
+          "log2FoldChange": -0.6649960311952827,
+          "padj": 8.697734092483708e-08
+        },
+        {
+          "gene_id": "Shroom3",
+          "gene": "Shroom3",
+          "log2FoldChange": -1.147932837510249,
+          "padj": 1.0196015016421314e-07
+        },
+        {
+          "gene_id": "Syt2",
+          "gene": "Syt2",
+          "log2FoldChange": -1.497093854549297,
+          "padj": 1.0565793825619752e-07
+        },
+        {
+          "gene_id": "Frem1",
+          "gene": "Frem1",
+          "log2FoldChange": -1.4119558340164897,
+          "padj": 1.4279133376877972e-07
+        },
+        {
+          "gene_id": "Nr2f2",
+          "gene": "Nr2f2",
+          "log2FoldChange": -1.024577902966161,
+          "padj": 1.4541862188160511e-07
+        },
+        {
+          "gene_id": "Folh1",
+          "gene": "Folh1",
+          "log2FoldChange": -0.8191442600297021,
+          "padj": 1.4687477950027943e-07
+        },
+        {
+          "gene_id": "Fndc1",
+          "gene": "Fndc1",
+          "log2FoldChange": -1.2228628611943624,
+          "padj": 1.5505479262931752e-07
+        },
+        {
+          "gene_id": "Gsx1",
+          "gene": "Gsx1",
+          "log2FoldChange": -2.7628512774999647,
+          "padj": 1.6044569980671227e-07
+        },
+        {
+          "gene_id": "Gas2l3",
+          "gene": "Gas2l3",
+          "log2FoldChange": -1.333438105397147,
+          "padj": 2.2042327055896537e-07
+        },
+        {
+          "gene_id": "Acvr1c",
+          "gene": "Acvr1c",
+          "log2FoldChange": -1.0564011989237665,
+          "padj": 2.7350587187992876e-07
+        },
+        {
+          "gene_id": "Isyna1",
+          "gene": "Isyna1",
+          "log2FoldChange": 0.7854613925067828,
+          "padj": 2.791243018786631e-07
+        },
+        {
+          "gene_id": "Scgn",
+          "gene": "Scgn",
+          "log2FoldChange": 2.1190296893471614,
+          "padj": 3.086097710694297e-07
+        },
+        {
+          "gene_id": "Ramp3",
+          "gene": "Ramp3",
+          "log2FoldChange": 1.6742679681620702,
+          "padj": 3.1590508345863724e-07
+        },
+        {
+          "gene_id": "Sall3",
+          "gene": "Sall3",
+          "log2FoldChange": -0.7122500708309252,
+          "padj": 3.17256457738676e-07
+        },
+        {
+          "gene_id": "Pcdh20",
+          "gene": "Pcdh20",
+          "log2FoldChange": -0.6906754559378999,
+          "padj": 3.7981607917191686e-07
+        },
+        {
+          "gene_id": "Htr1a",
+          "gene": "Htr1a",
+          "log2FoldChange": -0.7019596073659455,
+          "padj": 4.770603635555062e-07
+        },
+        {
+          "gene_id": "Rgs12",
+          "gene": "Rgs12",
+          "log2FoldChange": 0.6257059290900914,
+          "padj": 5.14588510469764e-07
+        },
+        {
+          "gene_id": "Col19a1",
+          "gene": "Col19a1",
+          "log2FoldChange": -1.0790125698715907,
+          "padj": 5.441647095801005e-07
+        },
+        {
+          "gene_id": "Agt",
+          "gene": "Agt",
+          "log2FoldChange": 0.7257350348370166,
+          "padj": 5.623613434189061e-07
+        },
+        {
+          "gene_id": "Sntb1",
+          "gene": "Sntb1",
+          "log2FoldChange": -1.5802294536292991,
+          "padj": 5.666353418417171e-07
+        },
+        {
+          "gene_id": "Adgrl2",
+          "gene": "Adgrl2",
+          "log2FoldChange": -1.05975814616045,
+          "padj": 6.436925734445003e-07
+        },
+        {
+          "gene_id": "Nwd2",
+          "gene": "Nwd2",
+          "log2FoldChange": -0.6525262972555411,
+          "padj": 8.6839181091262e-07
+        },
+        {
+          "gene_id": "Fyb",
+          "gene": "Fyb",
+          "log2FoldChange": -0.8073610895917925,
+          "padj": 8.704367030745431e-07
+        },
+        {
+          "gene_id": "Pde1a",
+          "gene": "Pde1a",
+          "log2FoldChange": -0.9068132824277042,
+          "padj": 8.851096473608964e-07
+        },
+        {
+          "gene_id": "Arsj",
+          "gene": "Arsj",
+          "log2FoldChange": -0.9567551280878788,
+          "padj": 8.990468780502384e-07
+        },
+        {
+          "gene_id": "Meis1",
+          "gene": "Meis1",
+          "log2FoldChange": -1.3211266726795692,
+          "padj": 9.073363906511627e-07
+        },
+        {
+          "gene_id": "Fosb",
+          "gene": "Fosb",
+          "log2FoldChange": -0.9191135805532197,
+          "padj": 9.19913981207172e-07
+        },
+        {
+          "gene_id": "Lhfp",
+          "gene": "Lhfp",
+          "log2FoldChange": 0.6572613648387838,
+          "padj": 9.500436333147868e-07
+        },
+        {
+          "gene_id": "Palld",
+          "gene": "Palld",
+          "log2FoldChange": -0.7132635092136688,
+          "padj": 1.0416950971177541e-06
+        },
+        {
+          "gene_id": "Hgf",
+          "gene": "Hgf",
+          "log2FoldChange": -1.6705533265041868,
+          "padj": 1.0418682797092833e-06
+        },
+        {
+          "gene_id": "Matn2",
+          "gene": "Matn2",
+          "log2FoldChange": 0.529361732731988,
+          "padj": 1.1043680855579814e-06
+        },
+        {
+          "gene_id": "Igf1",
+          "gene": "Igf1",
+          "log2FoldChange": -0.8627010951841668,
+          "padj": 1.3280017849265951e-06
+        },
+        {
+          "gene_id": "Kcnab3",
+          "gene": "Kcnab3",
+          "log2FoldChange": 0.805431868862003,
+          "padj": 1.6022416195118897e-06
+        },
+        {
+          "gene_id": "Gna14",
+          "gene": "Gna14",
+          "log2FoldChange": -1.8394320558171018,
+          "padj": 1.6815345817085004e-06
+        },
+        {
+          "gene_id": "Ntrk3",
+          "gene": "Ntrk3",
+          "log2FoldChange": -0.8872197253619283,
+          "padj": 1.964599031983165e-06
+        },
+        {
+          "gene_id": "Npr3",
+          "gene": "Npr3",
+          "log2FoldChange": -0.9438717079730221,
+          "padj": 2.181173341010526e-06
+        },
+        {
+          "gene_id": "Scn7a",
+          "gene": "Scn7a",
+          "log2FoldChange": -1.8027225458119227,
+          "padj": 2.22771298990309e-06
+        },
+        {
+          "gene_id": "Adra2a",
+          "gene": "Adra2a",
+          "log2FoldChange": -0.846214425069226,
+          "padj": 2.282474303360862e-06
+        },
+        {
+          "gene_id": "Npas4",
+          "gene": "Npas4",
+          "log2FoldChange": -1.533718750747906,
+          "padj": 2.414140970619905e-06
+        },
+        {
+          "gene_id": "Bmpr1b",
+          "gene": "Bmpr1b",
+          "log2FoldChange": -0.8731894600178458,
+          "padj": 2.5135041912319843e-06
+        },
+        {
+          "gene_id": "Grik3",
+          "gene": "Grik3",
+          "log2FoldChange": -0.7860309269272807,
+          "padj": 2.521609981734775e-06
+        },
+        {
+          "gene_id": "Pcdh18",
+          "gene": "Pcdh18",
+          "log2FoldChange": -0.9851212869915702,
+          "padj": 2.7430167273771097e-06
+        },
+        {
+          "gene_id": "Ednra",
+          "gene": "Ednra",
+          "log2FoldChange": -0.7778559432080363,
+          "padj": 2.7527863849350218e-06
+        },
+        {
+          "gene_id": "Zic1",
+          "gene": "Zic1",
+          "log2FoldChange": -0.7497859932531715,
+          "padj": 2.782384047651543e-06
+        },
+        {
+          "gene_id": "St8sia2",
+          "gene": "St8sia2",
+          "log2FoldChange": -1.1745300690321285,
+          "padj": 2.857608390961367e-06
+        },
+        {
+          "gene_id": "Gck",
+          "gene": "Gck",
+          "log2FoldChange": 1.368710506956767,
+          "padj": 2.941884885014698e-06
+        },
+        {
+          "gene_id": "Emx2os",
+          "gene": "Emx2os",
+          "log2FoldChange": -0.5553624307571079,
+          "padj": 3.0163078360949578e-06
+        },
+        {
+          "gene_id": "Igfbp4",
+          "gene": "Igfbp4",
+          "log2FoldChange": 0.587609603880898,
+          "padj": 3.3650536707949197e-06
+        },
+        {
+          "gene_id": "Fbn2",
+          "gene": "Fbn2",
+          "log2FoldChange": -1.4696344580157115,
+          "padj": 3.5777817857059094e-06
+        },
+        {
+          "gene_id": "Stc1",
+          "gene": "Stc1",
+          "log2FoldChange": -0.9835127506700813,
+          "padj": 4.0511453920463534e-06
+        },
+        {
+          "gene_id": "Tox3",
+          "gene": "Tox3",
+          "log2FoldChange": -0.8046554976132398,
+          "padj": 4.1909063532253875e-06
+        },
+        {
+          "gene_id": "Hapln1",
+          "gene": "Hapln1",
+          "log2FoldChange": -0.7360728970896109,
+          "padj": 4.397029855236188e-06
+        },
+        {
+          "gene_id": "Piezo2",
+          "gene": "Piezo2",
+          "log2FoldChange": -1.4426395816865607,
+          "padj": 4.837658193159401e-06
+        },
+        {
+          "gene_id": "Tll1",
+          "gene": "Tll1",
+          "log2FoldChange": -1.1916293633188355,
+          "padj": 4.97893528217374e-06
+        },
+        {
+          "gene_id": "Tox2",
+          "gene": "Tox2",
+          "log2FoldChange": -0.7409303953874461,
+          "padj": 5.6850852272252945e-06
+        },
+        {
+          "gene_id": "Pamr1",
+          "gene": "Pamr1",
+          "log2FoldChange": 1.0099011059712033,
+          "padj": 5.826345236193893e-06
+        },
+        {
+          "gene_id": "Wnt7a",
+          "gene": "Wnt7a",
+          "log2FoldChange": 0.7343061338204852,
+          "padj": 6.364000312137583e-06
+        },
+        {
+          "gene_id": "Cplx3",
+          "gene": "Cplx3",
+          "log2FoldChange": 1.7483466308493387,
+          "padj": 6.778382653704169e-06
+        },
+        {
+          "gene_id": "Tmem114",
+          "gene": "Tmem114",
+          "log2FoldChange": 1.122705117321374,
+          "padj": 7.10885922715587e-06
+        },
+        {
+          "gene_id": "Dscaml1",
+          "gene": "Dscaml1",
+          "log2FoldChange": -1.0201312442886787,
+          "padj": 7.370970741012061e-06
+        },
+        {
+          "gene_id": "Pappa2",
+          "gene": "Pappa2",
+          "log2FoldChange": -1.660244681641664,
+          "padj": 7.438721663534921e-06
+        },
+        {
+          "gene_id": "Wnt7b",
+          "gene": "Wnt7b",
+          "log2FoldChange": 0.43439802596765537,
+          "padj": 7.594555077443014e-06
+        },
+        {
+          "gene_id": "Col12a1",
+          "gene": "Col12a1",
+          "log2FoldChange": -1.0088109414999478,
+          "padj": 8.576960220547874e-06
+        },
+        {
+          "gene_id": "Ctss",
+          "gene": "Ctss",
+          "log2FoldChange": 0.85337219300906,
+          "padj": 8.704552900535492e-06
+        },
+        {
+          "gene_id": "Ppp1r1b",
+          "gene": "Ppp1r1b",
+          "log2FoldChange": 0.8774739438634093,
+          "padj": 9.3344982644028e-06
+        },
+        {
+          "gene_id": "Arntl",
+          "gene": "Arntl",
+          "log2FoldChange": -0.4656687379719533,
+          "padj": 1.0740062083873724e-05
+        },
+        {
+          "gene_id": "Boc",
+          "gene": "Boc",
+          "log2FoldChange": -0.5798060281987245,
+          "padj": 1.0976865066780544e-05
+        },
+        {
+          "gene_id": "Tcf19",
+          "gene": "Tcf19",
+          "log2FoldChange": 1.3219931288520856,
+          "padj": 1.1988841431576936e-05
+        },
+        {
+          "gene_id": "Lama3",
+          "gene": "Lama3",
+          "log2FoldChange": -0.8406919361125633,
+          "padj": 1.2393569454276939e-05
+        },
+        {
+          "gene_id": "Tox",
+          "gene": "Tox",
+          "log2FoldChange": -1.10465421079163,
+          "padj": 1.2903605417850275e-05
+        },
+        {
+          "gene_id": "Slitrk6",
+          "gene": "Slitrk6",
+          "log2FoldChange": -1.6453078165706403,
+          "padj": 1.307982372276339e-05
+        },
+        {
+          "gene_id": "Ntf3",
+          "gene": "Ntf3",
+          "log2FoldChange": 0.8326256762897548,
+          "padj": 1.3653368640292098e-05
+        },
+        {
+          "gene_id": "Lgr6",
+          "gene": "Lgr6",
+          "log2FoldChange": -1.4979676916122875,
+          "padj": 1.4187473073135332e-05
+        },
+        {
+          "gene_id": "Ednrb",
+          "gene": "Ednrb",
+          "log2FoldChange": -0.7517415149981032,
+          "padj": 1.5020248759780668e-05
+        },
+        {
+          "gene_id": "Lmcd1",
+          "gene": "Lmcd1",
+          "log2FoldChange": 0.9306105248472692,
+          "padj": 1.5840323352660288e-05
+        },
+        {
+          "gene_id": "Slc17a7",
+          "gene": "Slc17a7",
+          "log2FoldChange": 0.5948773995725779,
+          "padj": 1.7093206895782615e-05
+        },
+        {
+          "gene_id": "Wnt4",
+          "gene": "Wnt4",
+          "log2FoldChange": 0.8219866784652644,
+          "padj": 1.7309823667146196e-05
+        },
+        {
+          "gene_id": "Pou6f2",
+          "gene": "Pou6f2",
+          "log2FoldChange": -1.9271168338924305,
+          "padj": 1.7958635521403352e-05
+        },
+        {
+          "gene_id": "Myl4",
+          "gene": "Myl4",
+          "log2FoldChange": 1.717897076208344,
+          "padj": 1.965437046284748e-05
+        },
+        {
+          "gene_id": "Prss12",
+          "gene": "Prss12",
+          "log2FoldChange": 0.7910136557610057,
+          "padj": 2.0804763421683572e-05
+        },
+        {
+          "gene_id": "Chrm1",
+          "gene": "Chrm1",
+          "log2FoldChange": -0.5389167370535433,
+          "padj": 2.1931774192016587e-05
+        },
+        {
+          "gene_id": "Klhdc8a",
+          "gene": "Klhdc8a",
+          "log2FoldChange": 1.4343382309938069,
+          "padj": 2.316899535035999e-05
+        },
+        {
+          "gene_id": "Zic2",
+          "gene": "Zic2",
+          "log2FoldChange": -0.5919576716404386,
+          "padj": 2.4272629868206767e-05
+        },
+        {
+          "gene_id": "Akr7a5",
+          "gene": "Akr7a5",
+          "log2FoldChange": 0.5795399535171878,
+          "padj": 2.6730928300238734e-05
+        },
+        {
+          "gene_id": "Sox2",
+          "gene": "Sox2",
+          "log2FoldChange": 0.48939767831077186,
+          "padj": 2.8275665141617226e-05
+        },
+        {
+          "gene_id": "Mc4r",
+          "gene": "Mc4r",
+          "log2FoldChange": -0.7381251534795256,
+          "padj": 3.156735664579805e-05
+        },
+        {
+          "gene_id": "Ddo",
+          "gene": "Ddo",
+          "log2FoldChange": 0.632355324345702,
+          "padj": 3.3768138037102134e-05
+        },
+        {
+          "gene_id": "Lypd6b",
+          "gene": "Lypd6b",
+          "log2FoldChange": 0.8596004252903768,
+          "padj": 3.623770512695932e-05
+        },
+        {
+          "gene_id": "Adamtsl3",
+          "gene": "Adamtsl3",
+          "log2FoldChange": -1.6565675771720503,
+          "padj": 3.748789056982516e-05
+        },
+        {
+          "gene_id": "Calcrl",
+          "gene": "Calcrl",
+          "log2FoldChange": -0.6133222776552599,
+          "padj": 3.9379384839685804e-05
+        },
+        {
+          "gene_id": "Mctp2",
+          "gene": "Mctp2",
+          "log2FoldChange": -1.3894257309813867,
+          "padj": 4.057407569025295e-05
+        },
+        {
+          "gene_id": "Spag16",
+          "gene": "Spag16",
+          "log2FoldChange": -2.2743915297780806,
+          "padj": 4.493256509089258e-05
+        },
+        {
+          "gene_id": "Ccbe1",
+          "gene": "Ccbe1",
+          "log2FoldChange": -0.7846879241691314,
+          "padj": 4.618097465799547e-05
+        },
+        {
+          "gene_id": "Drd2",
+          "gene": "Drd2",
+          "log2FoldChange": -1.4490981689430356,
+          "padj": 5.363586443753284e-05
+        },
+        {
+          "gene_id": "Glra3",
+          "gene": "Glra3",
+          "log2FoldChange": -2.321298077930584,
+          "padj": 5.681884054440247e-05
+        },
+        {
+          "gene_id": "Tpbg",
+          "gene": "Tpbg",
+          "log2FoldChange": -0.9513716061193359,
+          "padj": 6.028435545352882e-05
+        },
+        {
+          "gene_id": "Slc7a10",
+          "gene": "Slc7a10",
+          "log2FoldChange": 0.44577057426209316,
+          "padj": 6.031994525254725e-05
+        },
+        {
+          "gene_id": "Otx1",
+          "gene": "Otx1",
+          "log2FoldChange": -0.7190653193319445,
+          "padj": 6.06416698404112e-05
+        },
+        {
+          "gene_id": "Smoc2",
+          "gene": "Smoc2",
+          "log2FoldChange": 0.486487354747207,
+          "padj": 6.302712940927333e-05
+        },
+        {
+          "gene_id": "Osbpl3",
+          "gene": "Osbpl3",
+          "log2FoldChange": -0.8194687937509132,
+          "padj": 6.347677527674212e-05
+        },
+        {
+          "gene_id": "Ankrd63",
+          "gene": "Ankrd63",
+          "log2FoldChange": -0.7433570627898193,
+          "padj": 6.708636497982283e-05
+        },
+        {
+          "gene_id": "Pou3f1",
+          "gene": "Pou3f1",
+          "log2FoldChange": 0.7609256137238446,
+          "padj": 6.717891057259398e-05
+        },
+        {
+          "gene_id": "Sema3d",
+          "gene": "Sema3d",
+          "log2FoldChange": -0.8899759247024536,
+          "padj": 6.896640607362608e-05
+        },
+        {
+          "gene_id": "Tnnc1",
+          "gene": "Tnnc1",
+          "log2FoldChange": 1.3489956119145317,
+          "padj": 7.212795835956217e-05
+        },
+        {
+          "gene_id": "Slco1c1",
+          "gene": "Slco1c1",
+          "log2FoldChange": 0.5338451958979796,
+          "padj": 7.34179089049257e-05
+        },
+        {
+          "gene_id": "Esr1",
+          "gene": "Esr1",
+          "log2FoldChange": -0.9461730552112446,
+          "padj": 7.776424474973823e-05
+        },
+        {
+          "gene_id": "Gpr149",
+          "gene": "Gpr149",
+          "log2FoldChange": -1.3239203169202307,
+          "padj": 8.910814691557541e-05
+        },
+        {
+          "gene_id": "2900052N01Rik",
+          "gene": "2900052N01Rik",
+          "log2FoldChange": 0.6412627337800195,
+          "padj": 9.448046911705365e-05
+        },
+        {
+          "gene_id": "Gpr83",
+          "gene": "Gpr83",
+          "log2FoldChange": -0.5184930596096835,
+          "padj": 9.482062551442001e-05
+        },
+        {
+          "gene_id": "Tmem176b",
+          "gene": "Tmem176b",
+          "log2FoldChange": 0.5570203770249312,
+          "padj": 0.00010542870220631348
+        },
+        {
+          "gene_id": "Emp2",
+          "gene": "Emp2",
+          "log2FoldChange": 0.6784160201979748,
+          "padj": 0.00010601027212162756
+        },
+        {
+          "gene_id": "Vwa5b1",
+          "gene": "Vwa5b1",
+          "log2FoldChange": -1.1406939982675173,
+          "padj": 0.00010944625991277238
+        },
+        {
+          "gene_id": "Fst",
+          "gene": "Fst",
+          "log2FoldChange": -1.5990990327825099,
+          "padj": 0.00014417999240812047
+        },
+        {
+          "gene_id": "Cubn",
+          "gene": "Cubn",
+          "log2FoldChange": -1.4185303161007332,
+          "padj": 0.00014717353653134543
+        },
+        {
+          "gene_id": "Bmp2",
+          "gene": "Bmp2",
+          "log2FoldChange": -0.8272358018664282,
+          "padj": 0.0001595677827795268
+        },
+        {
+          "gene_id": "P3h2",
+          "gene": "P3h2",
+          "log2FoldChange": -1.1746924139026764,
+          "padj": 0.0001605144233736409
+        },
+        {
+          "gene_id": "Ier3ip1",
+          "gene": "Ier3ip1",
+          "log2FoldChange": 0.7338365939148119,
+          "padj": 0.00016541030613974716
+        },
+        {
+          "gene_id": "Chrna4",
+          "gene": "Chrna4",
+          "log2FoldChange": -0.7058605936701623,
+          "padj": 0.00018439042442719441
+        },
+        {
+          "gene_id": "Rprm",
+          "gene": "Rprm",
+          "log2FoldChange": 0.6918683779090965,
+          "padj": 0.00018498161223590718
+        },
+        {
+          "gene_id": "Crb1",
+          "gene": "Crb1",
+          "log2FoldChange": -1.6455784202265118,
+          "padj": 0.00019544358883851466
+        },
+        {
+          "gene_id": "Lsp1",
+          "gene": "Lsp1",
+          "log2FoldChange": 1.2401461319524214,
+          "padj": 0.00019891869261425463
+        },
+        {
+          "gene_id": "Asic4",
+          "gene": "Asic4",
+          "log2FoldChange": 0.6358243104742843,
+          "padj": 0.00020529077136856593
+        },
+        {
+          "gene_id": "Mafa",
+          "gene": "Mafa",
+          "log2FoldChange": 1.5547221557622133,
+          "padj": 0.00022655512133750182
+        },
+        {
+          "gene_id": "Gpr101",
+          "gene": "Gpr101",
+          "log2FoldChange": -1.1708025503499675,
+          "padj": 0.00022684461099101294
+        },
+        {
+          "gene_id": "Emx2",
+          "gene": "Emx2",
+          "log2FoldChange": -0.35439306116882946,
+          "padj": 0.00024718493290051884
+        },
+        {
+          "gene_id": "Prph",
+          "gene": "Prph",
+          "log2FoldChange": 2.0780492769325214,
+          "padj": 0.00026780127977658246
+        },
+        {
+          "gene_id": "Fstl5",
+          "gene": "Fstl5",
+          "log2FoldChange": -0.7335019501035606,
+          "padj": 0.0002726742641156242
+        },
+        {
+          "gene_id": "Prdm16",
+          "gene": "Prdm16",
+          "log2FoldChange": -0.47022842583065577,
+          "padj": 0.0002747892316846777
+        },
+        {
+          "gene_id": "Bhlhe22",
+          "gene": "Bhlhe22",
+          "log2FoldChange": 0.43220741405545327,
+          "padj": 0.0003058361532126799
+        },
+        {
+          "gene_id": "Syndig1",
+          "gene": "Syndig1",
+          "log2FoldChange": 0.3620128719654331,
+          "padj": 0.0003082679974736331
+        },
+        {
+          "gene_id": "Adgrg6",
+          "gene": "Adgrg6",
+          "log2FoldChange": -1.0194288941748144,
+          "padj": 0.00032809946165024737
+        },
+        {
+          "gene_id": "Bves",
+          "gene": "Bves",
+          "log2FoldChange": -1.2182585493642069,
+          "padj": 0.00035699228507877264
+        },
+        {
+          "gene_id": "Htr2c",
+          "gene": "Htr2c",
+          "log2FoldChange": -0.9859173731470056,
+          "padj": 0.0003611255267749364
+        },
+        {
+          "gene_id": "Vgll3",
+          "gene": "Vgll3",
+          "log2FoldChange": -2.267770105337909,
+          "padj": 0.00036163043539201345
+        },
+        {
+          "gene_id": "Cd24a",
+          "gene": "Cd24a",
+          "log2FoldChange": -1.0393153216564655,
+          "padj": 0.00036334074565903303
+        },
+        {
+          "gene_id": "Stac2",
+          "gene": "Stac2",
+          "log2FoldChange": 0.3454899737893847,
+          "padj": 0.0003922247160731893
+        },
+        {
+          "gene_id": "Mog",
+          "gene": "Mog",
+          "log2FoldChange": 0.6677972900597232,
+          "padj": 0.0004064868438155566
+        },
+        {
+          "gene_id": "Dach1",
+          "gene": "Dach1",
+          "log2FoldChange": -0.6362553638231944,
+          "padj": 0.00044951346981978796
+        },
+        {
+          "gene_id": "Pax6",
+          "gene": "Pax6",
+          "log2FoldChange": 0.5523036449084225,
+          "padj": 0.00047307407654270607
+        },
+        {
+          "gene_id": "Rab3b",
+          "gene": "Rab3b",
+          "log2FoldChange": -0.4575701130509269,
+          "padj": 0.0004937400246955839
+        },
+        {
+          "gene_id": "Arhgap22",
+          "gene": "Arhgap22",
+          "log2FoldChange": 0.814295695670054,
+          "padj": 0.0005138783853356383
+        },
+        {
+          "gene_id": "Ascl1",
+          "gene": "Ascl1",
+          "log2FoldChange": -0.7618215677825696,
+          "padj": 0.0005158363996567258
+        },
+        {
+          "gene_id": "Mef2c",
+          "gene": "Mef2c",
+          "log2FoldChange": -0.6397739778521799,
+          "padj": 0.0005276314179332829
+        },
+        {
+          "gene_id": "Serpina3n",
+          "gene": "Serpina3n",
+          "log2FoldChange": -0.459782660180131,
+          "padj": 0.0005279480558936546
+        },
+        {
+          "gene_id": "Zfp618",
+          "gene": "Zfp618",
+          "log2FoldChange": -1.34585029747875,
+          "padj": 0.0005323324918695136
+        },
+        {
+          "gene_id": "S1pr1",
+          "gene": "S1pr1",
+          "log2FoldChange": -0.32185013044985034,
+          "padj": 0.0005397705221950977
+        },
+        {
+          "gene_id": "Per2",
+          "gene": "Per2",
+          "log2FoldChange": -0.7778156338043123,
+          "padj": 0.0005490159164843046
+        },
+        {
+          "gene_id": "Marcksl1",
+          "gene": "Marcksl1",
+          "log2FoldChange": 0.3466656736853645,
+          "padj": 0.0005761534638063236
+        },
+        {
+          "gene_id": "Upk1b",
+          "gene": "Upk1b",
+          "log2FoldChange": 1.695805363623767,
+          "padj": 0.0005802264433776254
+        },
+        {
+          "gene_id": "Prom1",
+          "gene": "Prom1",
+          "log2FoldChange": 0.5505315843201888,
+          "padj": 0.0005813260580372509
+        },
+        {
+          "gene_id": "Tmie",
+          "gene": "Tmie",
+          "log2FoldChange": 1.049336350170422,
+          "padj": 0.0006104985132402979
+        },
+        {
+          "gene_id": "Cd44",
+          "gene": "Cd44",
+          "log2FoldChange": -0.8261357865260003,
+          "padj": 0.000635048294278013
+        },
+        {
+          "gene_id": "Arhgef26",
+          "gene": "Arhgef26",
+          "log2FoldChange": -0.4245380764378617,
+          "padj": 0.0006713485398688561
+        },
+        {
+          "gene_id": "Moxd1",
+          "gene": "Moxd1",
+          "log2FoldChange": -0.6558375136812546,
+          "padj": 0.0006873027221360292
+        },
+        {
+          "gene_id": "C1ql3",
+          "gene": "C1ql3",
+          "log2FoldChange": 0.43152526538495084,
+          "padj": 0.0006946421932247566
+        },
+        {
+          "gene_id": "Filip1",
+          "gene": "Filip1",
+          "log2FoldChange": -0.4854967318431936,
+          "padj": 0.0007173160730250197
+        },
+        {
+          "gene_id": "Arx",
+          "gene": "Arx",
+          "log2FoldChange": -0.3757237973614976,
+          "padj": 0.0008055229236978177
+        },
+        {
+          "gene_id": "Tnnt1",
+          "gene": "Tnnt1",
+          "log2FoldChange": 1.4821770091575541,
+          "padj": 0.0008962643777047975
+        },
+        {
+          "gene_id": "Vegfc",
+          "gene": "Vegfc",
+          "log2FoldChange": 0.8048856175419183,
+          "padj": 0.0009209681770106672
+        },
+        {
+          "gene_id": "Casz1",
+          "gene": "Casz1",
+          "log2FoldChange": 1.0208868222780432,
+          "padj": 0.0009219574728389335
+        },
+        {
+          "gene_id": "Sv2b",
+          "gene": "Sv2b",
+          "log2FoldChange": -0.5984452965362592,
+          "padj": 0.0009454659724297261
+        },
+        {
+          "gene_id": "Nkx2-2",
+          "gene": "Nkx2-2",
+          "log2FoldChange": -0.6235774969912155,
+          "padj": 0.0010175809609907411
+        },
+        {
+          "gene_id": "Prss23",
+          "gene": "Prss23",
+          "log2FoldChange": 0.5145555851304998,
+          "padj": 0.0010253144504144916
+        },
+        {
+          "gene_id": "Adcy8",
+          "gene": "Adcy8",
+          "log2FoldChange": -0.5338274967111658,
+          "padj": 0.0011087946129798069
+        },
+        {
+          "gene_id": "Ntsr2",
+          "gene": "Ntsr2",
+          "log2FoldChange": 0.2911802788794681,
+          "padj": 0.0011296555378888956
+        },
+        {
+          "gene_id": "Agtr1a",
+          "gene": "Agtr1a",
+          "log2FoldChange": -1.3437000158344197,
+          "padj": 0.0011373061806825143
+        },
+        {
+          "gene_id": "Scn4b",
+          "gene": "Scn4b",
+          "log2FoldChange": 0.7584889650219407,
+          "padj": 0.0012113810673143666
+        },
+        {
+          "gene_id": "Tnnt2",
+          "gene": "Tnnt2",
+          "log2FoldChange": 2.65384379954461,
+          "padj": 0.001281580197392006
+        },
+        {
+          "gene_id": "Rgs6",
+          "gene": "Rgs6",
+          "log2FoldChange": -0.5493330505388234,
+          "padj": 0.001306547775999561
+        },
+        {
+          "gene_id": "Serpinb8",
+          "gene": "Serpinb8",
+          "log2FoldChange": -0.8154466026565349,
+          "padj": 0.0013130245295475218
+        },
+        {
+          "gene_id": "Ccnd2",
+          "gene": "Ccnd2",
+          "log2FoldChange": -0.4226424988735292,
+          "padj": 0.0013905130382884394
+        },
+        {
+          "gene_id": "Rbp1",
+          "gene": "Rbp1",
+          "log2FoldChange": 0.9471335301706979,
+          "padj": 0.0014119903614660267
+        },
+        {
+          "gene_id": "Casq2",
+          "gene": "Casq2",
+          "log2FoldChange": 0.9968491362099339,
+          "padj": 0.0015029753952124315
+        },
+        {
+          "gene_id": "Zfp57",
+          "gene": "Zfp57",
+          "log2FoldChange": -0.8319355813725702,
+          "padj": 0.0015934007155056086
+        },
+        {
+          "gene_id": "Kif11",
+          "gene": "Kif11",
+          "log2FoldChange": -1.240374294686036,
+          "padj": 0.0016093577533957339
+        },
+        {
+          "gene_id": "Megf11",
+          "gene": "Megf11",
+          "log2FoldChange": -0.5010076989394535,
+          "padj": 0.001611910810741146
+        },
+        {
+          "gene_id": "Epsti1",
+          "gene": "Epsti1",
+          "log2FoldChange": 1.4948937338970931,
+          "padj": 0.0016621006452464068
+        },
+        {
+          "gene_id": "Tacr1",
+          "gene": "Tacr1",
+          "log2FoldChange": -0.969917435089663,
+          "padj": 0.0017624646851681432
+        },
+        {
+          "gene_id": "Prkcd",
+          "gene": "Prkcd",
+          "log2FoldChange": 0.6331993881215053,
+          "padj": 0.0017661817035674711
+        },
+        {
+          "gene_id": "Svep1",
+          "gene": "Svep1",
+          "log2FoldChange": -1.4186573088056238,
+          "padj": 0.0018220113811690769
+        },
+        {
+          "gene_id": "Itga9",
+          "gene": "Itga9",
+          "log2FoldChange": -0.6294023372306533,
+          "padj": 0.0018376447833830338
+        },
+        {
+          "gene_id": "Fam163a",
+          "gene": "Fam163a",
+          "log2FoldChange": -0.43207462259676677,
+          "padj": 0.0018537177591121863
+        },
+        {
+          "gene_id": "Asb2",
+          "gene": "Asb2",
+          "log2FoldChange": 0.8852870971070166,
+          "padj": 0.0020763750976377534
+        },
+        {
+          "gene_id": "Dsg2",
+          "gene": "Dsg2",
+          "log2FoldChange": -0.7392896150846955,
+          "padj": 0.0020922303033543577
+        },
+        {
+          "gene_id": "Tshz3",
+          "gene": "Tshz3",
+          "log2FoldChange": -0.9111739115019827,
+          "padj": 0.00224062766552264
+        },
+        {
+          "gene_id": "Prdm8",
+          "gene": "Prdm8",
+          "log2FoldChange": 0.5319013466580621,
+          "padj": 0.002255900547766276
+        },
+        {
+          "gene_id": "Sncg",
+          "gene": "Sncg",
+          "log2FoldChange": 0.9311861289300071,
+          "padj": 0.002264345206067633
+        },
+        {
+          "gene_id": "Rab37",
+          "gene": "Rab37",
+          "log2FoldChange": 1.0916231932882032,
+          "padj": 0.0023379253080423423
+        },
+        {
+          "gene_id": "Pnoc",
+          "gene": "Pnoc",
+          "log2FoldChange": 0.6455138561653135,
+          "padj": 0.002341029151261406
+        },
+        {
+          "gene_id": "Apex1",
+          "gene": "Apex1",
+          "log2FoldChange": 0.5526179556404743,
+          "padj": 0.002341970385110939
+        },
+        {
+          "gene_id": "Ecm2",
+          "gene": "Ecm2",
+          "log2FoldChange": -0.5695591319810948,
+          "padj": 0.0023600698859408725
+        },
+        {
+          "gene_id": "Doc2b",
+          "gene": "Doc2b",
+          "log2FoldChange": 0.33999022775021936,
+          "padj": 0.0024585041134370096
+        },
+        {
+          "gene_id": "Car12",
+          "gene": "Car12",
+          "log2FoldChange": -0.5862719640978551,
+          "padj": 0.002496908330340968
+        },
+        {
+          "gene_id": "Stk32b",
+          "gene": "Stk32b",
+          "log2FoldChange": -0.8210973842146434,
+          "padj": 0.002703549365239631
+        },
+        {
+          "gene_id": "St3gal1",
+          "gene": "St3gal1",
+          "log2FoldChange": -0.4834092701725419,
+          "padj": 0.0028710591404232364
+        },
+        {
+          "gene_id": "Hcrtr2",
+          "gene": "Hcrtr2",
+          "log2FoldChange": -0.8167499150894266,
+          "padj": 0.002908038139504163
+        },
+        {
+          "gene_id": "Itih5",
+          "gene": "Itih5",
+          "log2FoldChange": -0.32660398234733257,
+          "padj": 0.002928453777759521
+        },
+        {
+          "gene_id": "Cdh20",
+          "gene": "Cdh20",
+          "log2FoldChange": -0.42175953656383486,
+          "padj": 0.002949022613875581
+        },
+        {
+          "gene_id": "Calb1",
+          "gene": "Calb1",
+          "log2FoldChange": 0.5200932598445323,
+          "padj": 0.0029932728797722854
+        },
+        {
+          "gene_id": "Zfp503",
+          "gene": "Zfp503",
+          "log2FoldChange": 0.5918175845313115,
+          "padj": 0.0032067847752738255
+        },
+        {
+          "gene_id": "Col18a1",
+          "gene": "Col18a1",
+          "log2FoldChange": 0.5866671783819889,
+          "padj": 0.0033773313095420737
+        },
+        {
+          "gene_id": "Kirrel",
+          "gene": "Kirrel",
+          "log2FoldChange": -0.6890958411678204,
+          "padj": 0.003428635751532426
+        },
+        {
+          "gene_id": "Npy2r",
+          "gene": "Npy2r",
+          "log2FoldChange": -0.4838916410950903,
+          "padj": 0.003979737980649134
+        },
+        {
+          "gene_id": "Cartpt",
+          "gene": "Cartpt",
+          "log2FoldChange": 0.9261338483308759,
+          "padj": 0.00404785431973853
+        },
+        {
+          "gene_id": "Tmem200a",
+          "gene": "Tmem200a",
+          "log2FoldChange": -0.40177423083371205,
+          "padj": 0.004054579658066248
+        },
+        {
+          "gene_id": "Cyp26b1",
+          "gene": "Cyp26b1",
+          "log2FoldChange": -0.5846432271448941,
+          "padj": 0.004134746789655675
+        },
+        {
+          "gene_id": "Cdh23",
+          "gene": "Cdh23",
+          "log2FoldChange": -0.7289819926754999,
+          "padj": 0.004185614129283692
+        },
+        {
+          "gene_id": "Cnih3",
+          "gene": "Cnih3",
+          "log2FoldChange": 0.3982886039748565,
+          "padj": 0.004328994969146932
+        },
+        {
+          "gene_id": "Hcrtr1",
+          "gene": "Hcrtr1",
+          "log2FoldChange": 1.0767012045413737,
+          "padj": 0.004377278786220445
+        },
+        {
+          "gene_id": "Ethe1",
+          "gene": "Ethe1",
+          "log2FoldChange": 0.5113288781525117,
+          "padj": 0.004432710116363296
+        },
+        {
+          "gene_id": "Fibcd1",
+          "gene": "Fibcd1",
+          "log2FoldChange": 0.44028632460947853,
+          "padj": 0.0044428524196483766
+        },
+        {
+          "gene_id": "Nxph1",
+          "gene": "Nxph1",
+          "log2FoldChange": -0.5227584111389938,
+          "padj": 0.0045880188058933635
+        },
+        {
+          "gene_id": "Galnt14",
+          "gene": "Galnt14",
+          "log2FoldChange": 0.39523869144788026,
+          "padj": 0.004714712212013664
+        },
+        {
+          "gene_id": "Oprk1",
+          "gene": "Oprk1",
+          "log2FoldChange": -1.2240560596919203,
+          "padj": 0.004783157326651332
+        },
+        {
+          "gene_id": "Rai14",
+          "gene": "Rai14",
+          "log2FoldChange": -0.5258516960479642,
+          "padj": 0.004842771594741149
+        },
+        {
+          "gene_id": "Fzd2",
+          "gene": "Fzd2",
+          "log2FoldChange": 0.4466443467149035,
+          "padj": 0.004874751745383594
+        },
+        {
+          "gene_id": "Id4",
+          "gene": "Id4",
+          "log2FoldChange": 0.5296971731664158,
+          "padj": 0.004902787198955598
+        },
+        {
+          "gene_id": "Oprd1",
+          "gene": "Oprd1",
+          "log2FoldChange": -0.5858398171503011,
+          "padj": 0.004950706190012203
+        },
+        {
+          "gene_id": "AW551984",
+          "gene": "AW551984",
+          "log2FoldChange": -0.8241034066651889,
+          "padj": 0.005233753475707713
+        },
+        {
+          "gene_id": "Kl",
+          "gene": "Kl",
+          "log2FoldChange": -1.378924141220374,
+          "padj": 0.0052897450759401025
+        },
+        {
+          "gene_id": "Pdlim3",
+          "gene": "Pdlim3",
+          "log2FoldChange": 1.4867021513402328,
+          "padj": 0.005649162259639699
+        },
+        {
+          "gene_id": "Gsto1",
+          "gene": "Gsto1",
+          "log2FoldChange": 0.3343809977893575,
+          "padj": 0.005767205957276881
+        },
+        {
+          "gene_id": "Mdga1",
+          "gene": "Mdga1",
+          "log2FoldChange": -0.567215592536563,
+          "padj": 0.00588763862874996
+        },
+        {
+          "gene_id": "Dlk1",
+          "gene": "Dlk1",
+          "log2FoldChange": -1.4666560375977322,
+          "padj": 0.006029578021564129
+        },
+        {
+          "gene_id": "Dcn",
+          "gene": "Dcn",
+          "log2FoldChange": -0.7764433817892834,
+          "padj": 0.006558349867671376
+        },
+        {
+          "gene_id": "Ano1",
+          "gene": "Ano1",
+          "log2FoldChange": 0.7760217038524444,
+          "padj": 0.006629021513555164
+        },
+        {
+          "gene_id": "Ccdc141",
+          "gene": "Ccdc141",
+          "log2FoldChange": -0.41647787130343794,
+          "padj": 0.006683603113439522
+        },
+        {
+          "gene_id": "Sema3c",
+          "gene": "Sema3c",
+          "log2FoldChange": -0.3470438833980783,
+          "padj": 0.006821754923285477
+        },
+        {
+          "gene_id": "Dbx2",
+          "gene": "Dbx2",
+          "log2FoldChange": 0.4158901960629983,
+          "padj": 0.006944620060475095
+        },
+        {
+          "gene_id": "Kcns3",
+          "gene": "Kcns3",
+          "log2FoldChange": 0.43472896835827246,
+          "padj": 0.007161333763293316
+        },
+        {
+          "gene_id": "Sfrp1",
+          "gene": "Sfrp1",
+          "log2FoldChange": -0.8333168754822767,
+          "padj": 0.007183554168576506
+        },
+        {
+          "gene_id": "Igsf1",
+          "gene": "Igsf1",
+          "log2FoldChange": 0.4836421426180941,
+          "padj": 0.00733286293296183
+        },
+        {
+          "gene_id": "Six3",
+          "gene": "Six3",
+          "log2FoldChange": -2.1365141072531064,
+          "padj": 0.007397750094247973
+        },
+        {
+          "gene_id": "Npbwr1",
+          "gene": "Npbwr1",
+          "log2FoldChange": -0.8632880042827836,
+          "padj": 0.007625009355975822
+        },
+        {
+          "gene_id": "Gldn",
+          "gene": "Gldn",
+          "log2FoldChange": -0.7794565431673903,
+          "padj": 0.008152209904720164
+        },
+        {
+          "gene_id": "Mcm6",
+          "gene": "Mcm6",
+          "log2FoldChange": 0.5474793266739175,
+          "padj": 0.008496107168485348
+        },
+        {
+          "gene_id": "Fmo1",
+          "gene": "Fmo1",
+          "log2FoldChange": -0.46879263110852687,
+          "padj": 0.009007002889381353
+        },
+        {
+          "gene_id": "Mpped2",
+          "gene": "Mpped2",
+          "log2FoldChange": -0.2417476592762566,
+          "padj": 0.009023512109627787
+        },
+        {
+          "gene_id": "Epha10",
+          "gene": "Epha10",
+          "log2FoldChange": 0.7025704010719336,
+          "padj": 0.009129934561604738
+        },
+        {
+          "gene_id": "Ddr2",
+          "gene": "Ddr2",
+          "log2FoldChange": -0.46912081826756913,
+          "padj": 0.009449539172157115
+        },
+        {
+          "gene_id": "Chn2",
+          "gene": "Chn2",
+          "log2FoldChange": -0.41817346786317555,
+          "padj": 0.009709722344873268
+        },
+        {
+          "gene_id": "Syndig1l",
+          "gene": "Syndig1l",
+          "log2FoldChange": 0.43174145512023454,
+          "padj": 0.010369649913278451
+        },
+        {
+          "gene_id": "Egflam",
+          "gene": "Egflam",
+          "log2FoldChange": 0.6978949419749609,
+          "padj": 0.010514691505575775
+        },
+        {
+          "gene_id": "A330076C08Rik",
+          "gene": "A330076C08Rik",
+          "log2FoldChange": -1.1194190346402515,
+          "padj": 0.010759611181174222
+        },
+        {
+          "gene_id": "Cdc14a",
+          "gene": "Cdc14a",
+          "log2FoldChange": -0.5429691909625062,
+          "padj": 0.011002769217277875
+        },
+        {
+          "gene_id": "Galnt18",
+          "gene": "Galnt18",
+          "log2FoldChange": -0.2711824958187038,
+          "padj": 0.01120191753287195
+        },
+        {
+          "gene_id": "Scn5a",
+          "gene": "Scn5a",
+          "log2FoldChange": -0.9267415290745415,
+          "padj": 0.011468845917016718
+        },
+        {
+          "gene_id": "C730002L08Rik",
+          "gene": "C730002L08Rik",
+          "log2FoldChange": -0.8624566457216317,
+          "padj": 0.01255148948609171
+        },
+        {
+          "gene_id": "Klhl14",
+          "gene": "Klhl14",
+          "log2FoldChange": -1.0227284328523283,
+          "padj": 0.01270069360387668
+        },
+        {
+          "gene_id": "Lhx9",
+          "gene": "Lhx9",
+          "log2FoldChange": -0.49129037393232455,
+          "padj": 0.013535683603921992
+        },
+        {
+          "gene_id": "Masp1",
+          "gene": "Masp1",
+          "log2FoldChange": -0.4523888228128866,
+          "padj": 0.013853673265192651
+        },
+        {
+          "gene_id": "Smpdl3b",
+          "gene": "Smpdl3b",
+          "log2FoldChange": 0.7671966783471711,
+          "padj": 0.01518185836119383
+        },
+        {
+          "gene_id": "Antxr2",
+          "gene": "Antxr2",
+          "log2FoldChange": -0.6051304792022413,
+          "padj": 0.015456686649086712
+        },
+        {
+          "gene_id": "Stk32a",
+          "gene": "Stk32a",
+          "log2FoldChange": -0.4920253453094648,
+          "padj": 0.015540360958694134
+        },
+        {
+          "gene_id": "Prkd1",
+          "gene": "Prkd1",
+          "log2FoldChange": -0.303024895898326,
+          "padj": 0.015714078080831872
+        },
+        {
+          "gene_id": "Lhfpl2",
+          "gene": "Lhfpl2",
+          "log2FoldChange": 0.3756332197482771,
+          "padj": 0.015783290154965948
+        },
+        {
+          "gene_id": "Inhbb",
+          "gene": "Inhbb",
+          "log2FoldChange": 0.4933042159519942,
+          "padj": 0.016010181986031373
+        },
+        {
+          "gene_id": "Fn1",
+          "gene": "Fn1",
+          "log2FoldChange": -0.5296328675398604,
+          "padj": 0.016144903578175204
+        },
+        {
+          "gene_id": "Lama1",
+          "gene": "Lama1",
+          "log2FoldChange": -0.5973051053932917,
+          "padj": 0.01672229271517344
+        },
+        {
+          "gene_id": "Gpr4",
+          "gene": "Gpr4",
+          "log2FoldChange": -0.7037874390873403,
+          "padj": 0.017525181343835697
+        },
+        {
+          "gene_id": "Mmel1",
+          "gene": "Mmel1",
+          "log2FoldChange": -1.0309158078910432,
+          "padj": 0.01772000086453146
+        },
+        {
+          "gene_id": "Cd34",
+          "gene": "Cd34",
+          "log2FoldChange": 0.34817314897400975,
+          "padj": 0.017766596708221838
+        },
+        {
+          "gene_id": "Egln3",
+          "gene": "Egln3",
+          "log2FoldChange": -0.5821648676025674,
+          "padj": 0.018367120620437324
+        },
+        {
+          "gene_id": "Dach2",
+          "gene": "Dach2",
+          "log2FoldChange": -0.9689381984274291,
+          "padj": 0.019383155095940685
+        },
+        {
+          "gene_id": "Pbx3",
+          "gene": "Pbx3",
+          "log2FoldChange": -0.6423083754385507,
+          "padj": 0.019743644492519388
+        },
+        {
+          "gene_id": "Aqp4",
+          "gene": "Aqp4",
+          "log2FoldChange": -0.4556632980384428,
+          "padj": 0.021055757960546585
+        },
+        {
+          "gene_id": "Caln1",
+          "gene": "Caln1",
+          "log2FoldChange": -0.2468575684351329,
+          "padj": 0.0212494885184186
+        },
+        {
+          "gene_id": "Cdkn1c",
+          "gene": "Cdkn1c",
+          "log2FoldChange": 0.7699174715802145,
+          "padj": 0.021638461755193638
+        },
+        {
+          "gene_id": "Nefh",
+          "gene": "Nefh",
+          "log2FoldChange": -0.14899925786329024,
+          "padj": 0.021832203918387062
+        },
+        {
+          "gene_id": "Lepr",
+          "gene": "Lepr",
+          "log2FoldChange": -0.9449265579610306,
+          "padj": 0.02259422584864178
+        },
+        {
+          "gene_id": "Lipg",
+          "gene": "Lipg",
+          "log2FoldChange": -0.7543931724817794,
+          "padj": 0.024298183385502485
+        },
+        {
+          "gene_id": "Dlx2",
+          "gene": "Dlx2",
+          "log2FoldChange": -0.5382625485077657,
+          "padj": 0.025687430745207927
+        },
+        {
+          "gene_id": "Col6a5",
+          "gene": "Col6a5",
+          "log2FoldChange": -1.0574697110545612,
+          "padj": 0.02579295297772675
+        },
+        {
+          "gene_id": "Slc30a3",
+          "gene": "Slc30a3",
+          "log2FoldChange": 0.33055821192880913,
+          "padj": 0.025883375212346894
+        },
+        {
+          "gene_id": "Igfbpl1",
+          "gene": "Igfbpl1",
+          "log2FoldChange": 0.8368610463404393,
+          "padj": 0.0260662434829312
+        },
+        {
+          "gene_id": "Ucp2",
+          "gene": "Ucp2",
+          "log2FoldChange": 0.4547911675894678,
+          "padj": 0.027115988501732868
+        },
+        {
+          "gene_id": "Scml4",
+          "gene": "Scml4",
+          "log2FoldChange": -0.5234462513263812,
+          "padj": 0.027370968990227836
+        },
+        {
+          "gene_id": "Coro6",
+          "gene": "Coro6",
+          "log2FoldChange": 1.2287888046458468,
+          "padj": 0.027371178946961096
+        },
+        {
+          "gene_id": "Rbp4",
+          "gene": "Rbp4",
+          "log2FoldChange": 0.6520107481667636,
+          "padj": 0.027477612092400377
+        },
+        {
+          "gene_id": "Edaradd",
+          "gene": "Edaradd",
+          "log2FoldChange": -0.8975643252697647,
+          "padj": 0.027568943139073463
+        },
+        {
+          "gene_id": "Gata2",
+          "gene": "Gata2",
+          "log2FoldChange": 0.7223629359598356,
+          "padj": 0.028084655846583102
+        },
+        {
+          "gene_id": "Adamts18",
+          "gene": "Adamts18",
+          "log2FoldChange": -1.0832909412286316,
+          "padj": 0.02829415010384002
+        },
+        {
+          "gene_id": "Pld5",
+          "gene": "Pld5",
+          "log2FoldChange": -0.7834461746511107,
+          "padj": 0.02909537434537328
+        },
+        {
+          "gene_id": "Ptpru",
+          "gene": "Ptpru",
+          "log2FoldChange": -0.4396783508150969,
+          "padj": 0.02937709447353904
+        },
+        {
+          "gene_id": "Stard5",
+          "gene": "Stard5",
+          "log2FoldChange": 0.31731386158870967,
+          "padj": 0.029509140555919012
+        },
+        {
+          "gene_id": "Medag",
+          "gene": "Medag",
+          "log2FoldChange": 0.5492405309157552,
+          "padj": 0.029968529378907743
+        },
+        {
+          "gene_id": "Myo3b",
+          "gene": "Myo3b",
+          "log2FoldChange": -0.6968851024226076,
+          "padj": 0.030456566853773178
+        },
+        {
+          "gene_id": "Padi2",
+          "gene": "Padi2",
+          "log2FoldChange": 0.2669919308979216,
+          "padj": 0.0306945360294526
+        },
+        {
+          "gene_id": "Fbln5",
+          "gene": "Fbln5",
+          "log2FoldChange": 0.858295795918359,
+          "padj": 0.030878538126528042
+        },
+        {
+          "gene_id": "Zan",
+          "gene": "Zan",
+          "log2FoldChange": -1.1574584182178358,
+          "padj": 0.032569998059188365
+        },
+        {
+          "gene_id": "Cd36",
+          "gene": "Cd36",
+          "log2FoldChange": -0.8737822829514457,
+          "padj": 0.03260773182925184
+        },
+        {
+          "gene_id": "Trpc3",
+          "gene": "Trpc3",
+          "log2FoldChange": -0.48695437678959824,
+          "padj": 0.03381352531939441
+        },
+        {
+          "gene_id": "Grem1",
+          "gene": "Grem1",
+          "log2FoldChange": -0.634652570160344,
+          "padj": 0.034041038216691424
+        },
+        {
+          "gene_id": "Adcy7",
+          "gene": "Adcy7",
+          "log2FoldChange": -0.512367417725261,
+          "padj": 0.034175022575220454
+        },
+        {
+          "gene_id": "Cited1",
+          "gene": "Cited1",
+          "log2FoldChange": 1.142282221586708,
+          "padj": 0.03593877138962529
+        },
+        {
+          "gene_id": "Pparg",
+          "gene": "Pparg",
+          "log2FoldChange": -0.7834430995669981,
+          "padj": 0.03666621857918894
+        },
+        {
+          "gene_id": "Lef1",
+          "gene": "Lef1",
+          "log2FoldChange": -0.5094566800442818,
+          "padj": 0.03750906855326538
+        },
+        {
+          "gene_id": "Ung",
+          "gene": "Ung",
+          "log2FoldChange": 0.8249478703709943,
+          "padj": 0.03816207166762301
+        },
+        {
+          "gene_id": "Rarb",
+          "gene": "Rarb",
+          "log2FoldChange": -0.4844601997233651,
+          "padj": 0.039595240826758825
+        },
+        {
+          "gene_id": "Tshz1",
+          "gene": "Tshz1",
+          "log2FoldChange": -0.22292019712554512,
+          "padj": 0.03988207965521742
+        },
+        {
+          "gene_id": "Slc39a8",
+          "gene": "Slc39a8",
+          "log2FoldChange": 0.49477893603365225,
+          "padj": 0.04023808616236349
+        },
+        {
+          "gene_id": "Grik4",
+          "gene": "Grik4",
+          "log2FoldChange": -0.45044602207098516,
+          "padj": 0.04126300251345843
+        },
+        {
+          "gene_id": "Ptprc",
+          "gene": "Ptprc",
+          "log2FoldChange": -0.4728470494786611,
+          "padj": 0.04173188483033786
+        },
+        {
+          "gene_id": "Oxtr",
+          "gene": "Oxtr",
+          "log2FoldChange": -0.5359704379748236,
+          "padj": 0.04185449502736349
+        },
+        {
+          "gene_id": "Adcy2",
+          "gene": "Adcy2",
+          "log2FoldChange": -0.19082297838069207,
+          "padj": 0.04239701669269128
+        },
+        {
+          "gene_id": "Spp1",
+          "gene": "Spp1",
+          "log2FoldChange": 0.8728001254227952,
+          "padj": 0.04319728585004584
+        },
+        {
+          "gene_id": "Hrh1",
+          "gene": "Hrh1",
+          "log2FoldChange": 0.5393234369383852,
+          "padj": 0.04386414707711362
+        },
+        {
+          "gene_id": "Rspo1",
+          "gene": "Rspo1",
+          "log2FoldChange": 0.79522802827778,
+          "padj": 0.04394538703440976
+        },
+        {
+          "gene_id": "Meis2",
+          "gene": "Meis2",
+          "log2FoldChange": -0.36084080494123644,
+          "padj": 0.04472061601831805
+        },
+        {
+          "gene_id": "Zbtb7c",
+          "gene": "Zbtb7c",
+          "log2FoldChange": -0.5942813529552842,
+          "padj": 0.0460397814858968
+        },
+        {
+          "gene_id": "Rgs5",
+          "gene": "Rgs5",
+          "log2FoldChange": -0.34745597249608295,
+          "padj": 0.046799969698474005
+        },
+        {
+          "gene_id": "Ebf1",
+          "gene": "Ebf1",
+          "log2FoldChange": -0.444173488660831,
+          "padj": 0.04779493010075856
+        },
+        {
+          "gene_id": "Bace2",
+          "gene": "Bace2",
+          "log2FoldChange": -0.9473156917854821,
+          "padj": 0.04818059266214473
+        },
+        {
+          "gene_id": "Fam122b",
+          "gene": "Fam122b",
+          "log2FoldChange": -0.44527494033522164,
+          "padj": 0.0489116779049891
+        },
+        {
+          "gene_id": "Ltbp1",
+          "gene": "Ltbp1",
+          "log2FoldChange": -0.27414104823251284,
+          "padj": 0.04898161850218209
+        },
+        {
+          "gene_id": "Nptx2",
+          "gene": "Nptx2",
+          "log2FoldChange": -0.350867863154869,
+          "padj": 0.04999157482493121
+        }
+      ],
+      "library_size_range": [
+        6012116,
+        17763893
+      ],
+      "PCA_PC1_percent": 86.30825043047248,
+      "PCA_PC2_percent": 6.151569240896729,
+      "samples_excluded_by_analysis": []
+    }
+  ],
+  "qc_flags": [
+    "Technical confound: HTSeq assigned-read fraction is 0.33-0.34 in every saline library and 0.58-0.71 in every PM library (no overlap, in both submission waves). The DE result cannot separate PM from library/RNA-fraction differences; it is not used for spatial projection."
+  ],
+  "note": "Contrasts are separate fits and are not pooled or compared with each other."
+}

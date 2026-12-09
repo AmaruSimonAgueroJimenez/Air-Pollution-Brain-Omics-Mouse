@@ -1,0 +1,4 @@
+dataset,kind,path,url,bytes,md5
+GSE186404,metadata,metadata/GSE186404/GSE186404_family.soft.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186404/soft/GSE186404_family.soft.gz,2785,79cf99b88c03de38faf3c30d078da709
+GSE186404,processed,data/GSE186404/processed/GSE186404_gene_expression.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE186nnn/GSE186404/suppl/GSE186404_gene_expression.txt.gz,3291622,c9c845d6e3bfb377782eb0a85dc9a949
+GSE186404,metadata,metadata/GSE186404/ena_all_project_runs.tsv,"https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA773745&result=read_run&fields=run_accession,experiment_accession,sample_accession,secondary_sample_accession,sample_alias,sample_title,scientific_name,library_strategy,library_layout,instrument_model,read_count,fastq_ftp,fastq_md5,fastq_bytes&format=tsv&download=false",5214,63b2dffc217261cecc5b4e7e835200bd

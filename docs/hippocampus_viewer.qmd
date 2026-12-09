@@ -1,0 +1,61 @@
+---
+title: "3D hippocampus viewer · ozone"
+subtitle: "Measured CA1–CA3/DG reference and regional ozone scenarios by starting age and APOE genotype"
+page-layout: full
+toc: false
+---
+
+```{python}
+from IPython.display import Markdown, display
+from _report_utils import summary, metric_cards
+v = summary("spatial_hippocampus")
+hits = {c["key"]: c for c in v["contrasts"]}
+metric_cards([
+    ("Registered hippocampal cells", f"{v['cells']:,}", "CA1, CA2, CA3 and DG · Zhuang-ABCA-2 male"),
+    ("Measured panel genes", f"{v['measured_genes']:,}", f"{v['genes_matched_to_ozone_fit']:,} matched to the ozone fit"),
+    ("Ozone strata", f"{len(v['contrasts'])}", "3 filtered-air vs 3 O₃ libraries each"),
+    ("Measured FDR hits · default stratum", f"{hits[v['default_contrast']]['measured_FDR_hits']}", hits[v['default_contrast']]["label_en"]),
+])
+```
+
+[Ozone RNA-seq analysis](ozone.qmd){.btn .btn-outline-secondary}
+[Olfactory bulb viewer · PM2.5](olfactory_viewer.qmd){.btn .btn-outline-secondary}
+[Gene products and functions](gene_profiles.qmd){.btn .btn-primary}
+
+::: {.model-note}
+**Measured reference beside a simulated regional scenario.** Each stratum of E-MTAB-14917 (starting age 3 or 17 months × APOE3 or APOE4) is a separate scenario with three filtered-air and three ozone libraries. Strata are not pooled. The atlas donor is not a matched control for the APOE-targeted-replacement animals.
+:::
+
+<iframe id="atlas-frame" class="viewer-frame" src="assets/viewer-hippocampus/index.html" title="Measured hippocampus and simulated regional ozone expression" loading="lazy"></iframe>
+
+<script>
+window.addEventListener("message", function(event) {
+  const frame = document.getElementById("atlas-frame");
+  if (frame && event.source === frame.contentWindow && (event.origin === window.location.origin || event.origin === "null") && event.data && event.data.type === "omics-atlas-height") {
+    frame.style.height = Math.min(9000, Math.max(1750, Number(event.data.height) + 30)) + "px";
+  }
+});
+</script>
+
+[Open standalone hippocampus viewer](assets/viewer-hippocampus/index.html){.btn .btn-outline-primary target="_blank"}
+
+## Strata and measured hits
+
+```{python}
+display(Markdown("\n".join(
+    f"- **{c['label_en']}**: {c['all_FDR_hits']} genes with BH q < 0.05 in the full fit; "
+    f"{c['measured_FDR_hits']} of them are in the MERFISH panel"
+    + (f" ({', '.join(c['measured_FDR_hit_symbols'])})." if c['measured_FDR_hit_symbols'] else ".")
+    for c in v["contrasts"])))
+```
+
+A stratum with no hits does not demonstrate absence of response: each stratum has three animals per group. The hippocampal miRNA study (GSE93967) is not projected because miRNAs are absent from the MERFISH panel.
+
+## Anatomical and statistical scope
+
+The mask is CCF division HPF restricted to CA1, CA2, CA3 and DG in one registered hemisphere. Effects are matched by unversioned Ensembl identifier. The central scene multiplies each reference cell by 2^(shrunken log₂FC); alternative scenarios use the unshrunken coefficient ± 1.96 SE at group level. No cell-type-specific effect, cell loss or migration is estimated.
+
+[Registered hippocampal cells](downloads/spatial_hippocampus/registered_hippocampus_cells.tsv.gz) ·
+[Panel coverage](downloads/spatial_hippocampus/gene_panel_coverage.tsv) ·
+[Anatomical definition and model](downloads/spatial_hippocampus/summary.json) ·
+[Reproducible extraction](downloads/code/build_hippocampus_spatial_viewer.py)

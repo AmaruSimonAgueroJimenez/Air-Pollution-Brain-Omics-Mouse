@@ -749,6 +749,27 @@
     "text": "Reproducibilidad y tablas fuente\nResumen del modelo · Validación de implementación/datos · Modelo y figuras reproducibles · Capítulo completo de reproducibilidad."
   },
   {
+    "objectID": "olfactory_viewer.html",
+    "href": "olfactory_viewer.html",
+    "title": "Visor 3D de bulbo olfatorio · PM2.5",
+    "section": "",
+    "text": "Células MOB registradas78,187Todas las capas del MOB · Zhuang-ABCA-2 macho\n\n\nGenes medidos del panel1,1221,111 emparejados por ID Ensembl\n\n\nHallazgos FDR · 3 mg/kg423 PM frente a 4 control · lote 1st\n\n\nHallazgos FDR · 10 mg/kg1433 PM frente a 3 control · lote 2nd\nVisor de hipocampo · ozono Productos y funciones génicas\nAbrir el visor independiente de bulbo olfatorio"
+  },
+  {
+    "objectID": "olfactory_viewer.html#resultados-de-rna-seq-de-tejido-completo-por-dosis",
+    "href": "olfactory_viewer.html#resultados-de-rna-seq-de-tejido-completo-por-dosis",
+    "title": "Visor 3D de bulbo olfatorio · PM2.5",
+    "section": "Resultados de RNA-seq de tejido completo por dosis",
+    "text": "Resultados de RNA-seq de tejido completo por dosis\nFuente: GEO GSE186404, ratones C57BL/6 machos de 7–8 semanas, PM2.5 cada tres días durante 28 días (3 o 10 mg/kg), conteos génicos del depositante (HISAT2, mm10). Análisis: prueba de Wald de PyDESeq2 dentro de cada lote, FDR de BH &lt; 0,05; un ajuste independiente con DESeq2 en R reproduce los hallazgos. Publicación: Wei et al., Environ Sci Technol 2024 (PMID 38436231).\n\n\n\n\n\n\n\nContraste\n\n\nn control / PM\n\n\nGenes evaluados\n\n\nFDR &lt; 0,05\n\n\nMayores en PM\n\n\nMenores en PM\n\n\nEn el panel MERFISH\n\n\n\n\n\n\nPM2.5 3 mg/kg frente a control (lote 1st)\n\n\n4 / 3\n\n\n17161\n\n\n42\n\n\n25\n\n\n17\n\n\nNpas4, Ccnd2, Aqp1\n\n\n\n\nPM2.5 10 mg/kg frente a control (lote 2nd)\n\n\n3 / 3\n\n\n17222\n\n\n143\n\n\n112\n\n\n31\n\n\nNpas4, Gfap, A2m, Egr2, Hrh3, Cxcl5, Lmo2, Kcnh8, Lama3, Lcp1, Lpl, Sla, Nov, Wisp1, Ctss, Ptprc, Crhr1, Ctsc, Cp, Fosb, Crym, Serpina3n\n\n\n\n\n\n\n\nGenes mejor clasificados — 3 mg/kg: Npas4, Atp6ap1, Rab7, Ccl12, Ier2, Il4ra, Sarm1, Hif3a, Bcl3, Btg2, C3, Osmr. 10 mg/kg: Icam1, Plin4, Ccl12, Acer2, Cxcl10, Npas4, Gfap, Fos, Nr4a1, Slc2a1, Tmem252, Lrg1.\n\n\n\n\n\n\n\nGráfico de volcán, PM2.5 3 mg/kg frente a controles del mismo lote. Triángulos naranjas: p ajustado por BH &lt; 0,05. SVG · PDF\n\n\n\n\n\n\n\nGráfico de volcán, PM2.5 10 mg/kg frente a controles del mismo lote. Triángulos naranjas: p ajustado por BH &lt; 0,05. SVG · PDF"
+  },
+  {
+    "objectID": "olfactory_viewer.html#alcance-anatómico-y-estadístico",
+    "href": "olfactory_viewer.html#alcance-anatómico-y-estadístico",
+    "title": "Visor 3D de bulbo olfatorio · PM2.5",
+    "section": "Alcance anatómico y estadístico",
+    "text": "Alcance anatómico y estadístico\nLa máscara corresponde a la división OLF del CCF, estructura MOB, con todas sus capas en un hemisferio registrado. La disección regional fue el bulbo olfatorio completo, que también contiene el bulbo accesorio; la proyección se restringe al MOB. La escena central multiplica cada célula de referencia por 2^(log₂FC regularizado); los escenarios alternativos usan el coeficiente sin regularizar ± 1,96 EE. No se estiman efectos específicos de tipos celulares, pérdida ni migración celular.\nExpresión diferencial · 3 mg/kg · Expresión diferencial · 10 mg/kg · Células MOB registradas · Cobertura del panel · Modelo y validación · Código del análisis · Constructor del visor"
+  },
+  {
     "objectID": "cortex_viewer.html",
     "href": "cortex_viewer.html",
     "title": "Visor 3D de corteza y genes prioritarios",
@@ -1426,6 +1447,27 @@
     "title": "Visores 3D · hipotálamo y corteza",
     "section": "Alternativas estáticas y datos",
     "text": "Alternativas estáticas y datos\n\n\n\n\n\nReferencia MERFISH medida de Tll1 y simulación regional uniforme de PM2.5. Se muestran las mismas 37,811 células registradas, con ceros medidos tenues y conteos medidos positivos destacados en ambas vistas. El multiplicador deriva del contraste regional regularizado de siete animales, no de un efecto de exposición medido en esas células. SVG · PDF\n\n\n\n\n\nCélulas registradas e identificadores originales\nPanel medido y efectos regionales válidos\nModelo espacial y procedencia\nComprobaciones de los datos espaciales\nGenerador reproducible del visor\n\nLa superficie del cerebro completo es contexto anatómico. No se refleja la expresión en el otro hemisferio, y no se asigna ningún efecto de PM2.5 fuera del hipotálamo. El modelo conserva la abundancia y geometría celulares y no puede identificar pérdida celular, migración ni vulnerabilidad específica de cada célula. Consulte los Métodos estadísticos y espaciales y el análisis de sensibilidad hipotalámica."
+  },
+  {
+    "objectID": "hippocampus_viewer.html",
+    "href": "hippocampus_viewer.html",
+    "title": "Visor 3D de hipocampo · ozono",
+    "section": "",
+    "text": "Células hipocampales registradas53,028CA1, CA2, CA3 y GD · Zhuang-ABCA-2 macho\n\n\nGenes medidos del panel1,1221,008 emparejados con el ajuste de ozono\n\n\nEstratos de ozono43 bibliotecas de aire filtrado y 3 de O₃ en cada uno\n\n\nHallazgos FDR medidos · estrato inicial6Edad inicial 3 meses · APOE4\nAnálisis de RNA-seq con ozono Visor de bulbo olfatorio · PM2.5 Productos y funciones génicas\nAbrir el visor independiente de hipocampo"
+  },
+  {
+    "objectID": "hippocampus_viewer.html#estratos-y-hallazgos-medidos",
+    "href": "hippocampus_viewer.html#estratos-y-hallazgos-medidos",
+    "title": "Visor 3D de hipocampo · ozono",
+    "section": "Estratos y hallazgos medidos",
+    "text": "Estratos y hallazgos medidos\n\n\n\nEdad inicial 3 meses · APOE3: 0 genes con q de BH &lt; 0,05 en el ajuste completo; 0 de ellos están en el panel MERFISH.\nEdad inicial 3 meses · APOE4: 399 genes con q de BH &lt; 0,05 en el ajuste completo; 6 de ellos están en el panel MERFISH (Epha6, Ntsr2, Id2, Ar, Fbn2, D7Ertd443e).\nEdad inicial 17 meses · APOE3: 2 genes con q de BH &lt; 0,05 en el ajuste completo; 0 de ellos están en el panel MERFISH.\nEdad inicial 17 meses · APOE4: 3 genes con q de BH &lt; 0,05 en el ajuste completo; 1 de ellos están en el panel MERFISH (Mme).\n\n\n\nUn estrato sin hallazgos no demuestra ausencia de respuesta: cada estrato tiene tres animales por grupo. El estudio de miRNA de hipocampo (GSE93967) no se proyecta porque los miRNA no forman parte del panel MERFISH."
+  },
+  {
+    "objectID": "hippocampus_viewer.html#alcance-anatómico-y-estadístico",
+    "href": "hippocampus_viewer.html#alcance-anatómico-y-estadístico",
+    "title": "Visor 3D de hipocampo · ozono",
+    "section": "Alcance anatómico y estadístico",
+    "text": "Alcance anatómico y estadístico\nLa máscara corresponde a la división HPF del CCF restringida a CA1, CA2, CA3 y GD en un hemisferio registrado. Los efectos se emparejan por identificador Ensembl sin versión. La escena central multiplica cada célula de referencia por 2^(log₂FC regularizado); los escenarios alternativos usan el coeficiente sin regularizar ± 1,96 EE a nivel de grupo. No se estiman efectos específicos de tipos celulares, pérdida ni migración celular.\nCélulas hipocampales registradas · Cobertura del panel · Definición anatómica y modelo · Extracción reproducible"
   },
   {
     "objectID": "spatial_explorer.html",

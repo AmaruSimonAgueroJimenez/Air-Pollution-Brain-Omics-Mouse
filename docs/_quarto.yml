@@ -17,6 +17,8 @@ project:
   - gene_profiles.qmd
   - viewer.qmd
   - cortex_viewer.qmd
+  - hippocampus_viewer.qmd
+  - olfactory_viewer.qmd
   - spatial_explorer.qmd
   - spatial_bayes.qmd
   - reproducibility.qmd
@@ -71,6 +73,10 @@ website:
         text: Hypothalamus & region selection
       - href: cortex_viewer.qmd
         text: Anterior cingulate cortex
+      - href: hippocampus_viewer.qmd
+        text: Hippocampus · ozone
+      - href: olfactory_viewer.qmd
+        text: Olfactory bulb · PM2.5
     - href: reproducibility.qmd
       text: Data & code
     - href: defense.qmd

@@ -18,8 +18,15 @@ const REGION = D.region_key || D.region || "HY";
 const isCortex = REGION === "ACA";
 const regionName = tr(D.region_label_en || "Hypothalamus", D.region_label_es || "Hipotálamo");
 const controlLabel = D.control_label || "FA", exposureLabel = D.exposure_label || "PM";
-const nControl = D.n_control ?? D.control_n ?? 4, nPM = D.n_PM ?? D.PM_n ?? 3;
-const nBulk = D.bulk_sample_n ?? (nControl + nPM);
+let nControl = D.n_control ?? D.control_n ?? 4, nPM = D.n_PM ?? D.PM_n ?? 3;
+let nBulk = D.bulk_sample_n ?? (nControl + nPM);
+const exposureDisplay = D.exposure_display || "PM2.5";
+const TRACTS = (window.ATLAS_TRACTS && Array.isArray(window.ATLAS_TRACTS.tracts)) ? window.ATLAS_TRACTS.tracts : [];
+let activeContrast = null;
+const STREAMS = (window.ATLAS_STREAMLINES && Array.isArray(window.ATLAS_STREAMLINES.experiments)) ? window.ATLAS_STREAMLINES : null;
+const MIDLINE = STREAMS?.midline_ml_mm ?? 5.7;
+// Reference cells cover one hemisphere; Allen injections were recorded in the right hemisphere.
+const cellsLeft = Array.isArray(D.x) && D.x.length ? D.x.reduce((a,v)=>a+v,0)/D.x.length < MIDLINE : false;
 const annotations = window.GENE_ANNOTATIONS || {};
 const priorityGroups = window.GENE_PRIORITIES || {};
 let comparisonGenes = [], comparisonVersion = 0, lastReportedHeight = null;
@@ -30,7 +37,7 @@ let currentGene = null, currentCounts = null, renderVersion = 0, sceneVersion = 
 let cameraSyncRunning = false, queuedCamera = null, activeCameraTarget = null;
 const cameraEchoes = new Map();
 let lastCamera = {eye:{x:1.2,y:1.2,z:.9},up:{x:0,y:0,z:1}};
-const config = {responsive:true,displaylogo:false,toImageButtonOptions:{format:"png",filename:(isCortex?"cingulate_cortex":"hypothalamus")+"_reference_scenario",scale:2},modeBarButtonsToRemove:["lasso2d","select2d"]};
+const config = {responsive:true,displaylogo:false,toImageButtonOptions:{format:"png",filename:(isCortex?"cingulate_cortex":REGION==="HIP"?"hippocampus":REGION==="MOB"?"olfactory_bulb":"hypothalamus")+(activeContrast?"_"+activeContrast.key:"")+"_reference_scenario",scale:2},modeBarButtonsToRemove:["lasso2d","select2d"]};
 if(spanish) config.locale="es";
 const colors = {[controlLabel]:"#0d7475",[exposureLabel]:"#c05b23"};
 const fnum = (v,d=3) => Number.isFinite(v) ? Number(v).toLocaleString(numberLocale,{maximumFractionDigits:d}) : tr("not estimable","no estimable");
@@ -76,6 +83,48 @@ function meshes(){
     {...D.meshes.brain,type:"mesh3d",name:tr("Whole-brain anatomy","Anatomía del cerebro completo"),color:"#b6c5ca",opacity:.075,flatshading:false,hoverinfo:"skip",showscale:false,lighting:{ambient:.8,diffuse:.6}},
     {...(D.meshes.region || D.meshes.hypothalamus),type:"mesh3d",name:regionName+tr(" anatomy"," · anatomía"),color:"#6a969a",opacity:.095,flatshading:false,hoverinfo:"skip",showscale:false,lighting:{ambient:.8,diffuse:.6}}
   ];
+}
+
+// White-matter tracts from the CCF annotation volume: anatomical context only.
+function tractSelection(){
+  const el=$('tracts');
+  if(!el||!TRACTS.length||el.value==="none")return [];
+  return TRACTS.filter(t=>el.value==="all"||(t.regions||[]).includes(REGION));
+}
+
+function tractMeshes(){
+  return tractSelection().map(t=>({type:"mesh3d",x:t.x,y:t.y,z:t.z,i:t.i,j:t.j,k:t.k,name:tr(t.name_en,t.name_es),color:t.color,opacity:.4,flatshading:false,showscale:false,
+    hovertemplate:tr(t.name_en,t.name_es)+tr(" · CCF fiber tract"," · tracto de fibras CCF")+"<extra></extra>",lighting:{ambient:.75,diffuse:.6}}));
+}
+
+function streamlineSelection(){
+  const el=$('streamlines');
+  if(!el||!STREAMS||el.value==="none")return [];
+  return STREAMS.experiments.filter(e=>el.value==="all"||e.region===REGION);
+}
+
+function streamlineTraces(){
+  const mirror=$('mirror-streamlines')?.checked;
+  return streamlineSelection().map(e=>{
+    const flip=mirror&&cellsLeft;
+    return {type:"scatter3d",mode:"lines",connectgaps:false,x:flip?e.x.map(v=>v===null?null:Math.round((2*MIDLINE-v)*100)/100):e.x,y:e.y,z:e.z,
+      name:"Allen "+e.id+" · "+e.injection,line:{color:e.color,width:2},opacity:.55,
+      hovertemplate:tr("Allen connectivity experiment ","Experimento de conectividad Allen ")+e.id+tr(" · injection: "," · inyección: ")+e.injection+tr(" (wild type)"," (silvestre)")+(flip?tr(" · mirrored"," · reflejado"):"")+"<extra></extra>"};
+  });
+}
+
+function updateTractLegend(){
+  const legend=$('tract-legend');
+  if(!legend)return;
+  const items=tractSelection().map(t=>{const span=document.createElement('span');span.className='tract-item';const sw=document.createElement('i');sw.style.background=t.color;span.append(sw,document.createTextNode(tr(t.name_en,t.name_es)));return span;});
+  for(const e of streamlineSelection()){
+    const span=document.createElement('span');span.className='tract-item stream-item';
+    const sw=document.createElement('i');sw.style.background=e.color;
+    const a=document.createElement('a');a.href=e.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Allen '+e.id+' · '+e.injection;
+    span.append(sw,a);items.push(span);
+  }
+  legend.replaceChildren(...items);
+  legend.hidden=!items.length;
 }
 
 function ranges(){
@@ -127,7 +176,7 @@ function updateMetrics(gene,indices,ratio){
   const detected=indices.reduce((n,i)=>n+(currentCounts[i]>0?1:0),0);
   $('coverage').textContent=tr("of ","de ")+D.cell_count.toLocaleString(numberLocale)+tr(" "," células ")+REGION+tr(" cells · "," · ")+detected.toLocaleString(numberLocale)+tr(" shown with measured count > 0"," mostradas con conteo medido > 0");
   $('scenario').disabled=!gene.estimable;
-  $('simulation-title').innerHTML=gene.estimable?tr('PM2.5 scenario <span class="sim-label">SIMULATED</span>','Escenario PM2.5 <span class="sim-label">SIMULADO</span>'):tr('Exposure fit unavailable <span>Reference cells in gray</span>','Estimación de exposición no disponible <span>Células de referencia en gris</span>');
+  $('simulation-title').innerHTML=gene.estimable?tr(exposureDisplay+' scenario <span class="sim-label">SIMULATED</span>','Escenario '+exposureDisplay+' <span class="sim-label">SIMULADO</span>'):tr('Exposure fit unavailable <span>Reference cells in gray</span>','Estimación de exposición no disponible <span>Células de referencia en gris</span>');
   updateGeneAnnotation(gene);
   refreshGeneButtons();
   const s=gene.leave_one_out;
@@ -139,7 +188,7 @@ function bulkPanel(gene){
   const label = row => row.label || row.sample;
   const traces=[controlLabel,exposureLabel].map(condition=>{
     const rows=values.filter(v=>v.condition===condition), control=condition===controlLabel;
-    const title=control?(controlLabel==="FA"?tr("Filtered air","Aire filtrado"):controlLabel):"PM2.5";
+    const title=control?(controlLabel==="FA"?tr("Filtered air","Aire filtrado"):controlLabel):exposureDisplay;
     return {type:"scatter",mode:"markers",name:title+" (n="+rows.length+")",x:rows.map(label),y:rows.map(v=>v.count),marker:{color:colors[condition],size:10,symbol:control?"circle":"diamond"},text:rows.map(v=>v.sample),hovertemplate:tr("%{x}<br>%{text}<br>Normalized count: %{y:.2f}<extra></extra>","%{x}<br>%{text}<br>Conteo normalizado: %{y:.2f}<extra></extra>")};
   });
   Plotly.react('bulk',traces,{margin:{t:15,l:65,b:45,r:15},height:280,font:{family:"Arial,sans-serif",size:11,color:"#173239"},paper_bgcolor:"white",plot_bgcolor:"white",xaxis:{title:tr("Independent bulk animal","Animal independiente"),categoryorder:"array",categoryarray:values.map(label)},yaxis:{title:tr("DESeq2-normalized counts","Conteos normalizados por DESeq2"),rangemode:"tozero",gridcolor:"#e8eff0"},legend:{orientation:"h",y:1.18}},config);
@@ -164,7 +213,8 @@ async function render(){
   const scaleMax=Math.max(.5,$('clip').checked?(positive.length?positive[Math.floor((positive.length-1)*.99)]:0):all[all.length-1]);
   const clipped=all.filter(v=>v>scaleMax).length;
   updateMetrics(gene,indices,ratio);
-  const common=meshes();
+  const common=[...meshes(),...tractMeshes(),...streamlineTraces()];
+  updateTractLegend();
   await Promise.all([Plotly.react('reference',[...common,pointTrace(indices,currentCounts,scaleMax,false,true)],layout(),config),Plotly.react('simulation',[...common,pointTrace(indices,predicted,scaleMax,true,gene.estimable)],layout(),config)]);
   if(gene!==currentGene||revision!==sceneVersion)return;
   $('scale-note').textContent=tr("Common color scale: log₂(1 + imaging count), 0–","Escala de color común: log₂(1 + conteo de imagen), 0–")+fnum(scaleMax)+". "+($('clip').checked?clipped.toLocaleString(numberLocale)+tr(" values across the full "," valores en la referencia y escenario completos de ")+REGION+tr(" reference/scenario exceed the common positive-value 99th-percentile cap; values are retained in hover and exports."," superan el límite común del percentil 99 de valores positivos; los valores se conservan al pasar el cursor y en las exportaciones."):tr("Full reference/scenario range; no color capping.","Rango completo de la referencia y el escenario; sin límite de color."))+tr(" Geometry is unchanged."," La geometría no cambia.");
@@ -258,19 +308,21 @@ function updateComparisonButton(){
 function initializeStudyUI(){
   $('region-title').textContent=tr("MOUSE BRAIN ATLAS · ","ATLAS CEREBRAL DE RATÓN · ")+regionName.toLocaleUpperCase(spanish?'es':'en');
   $('substructure-label').textContent=tr("Regional substructure","Subestructura regional");
-  $('focus-region').textContent=tr("Focus ","Centrar en ")+regionName.toLocaleLowerCase(spanish?'es':'en');
-  $('bulk-effect-label').textContent=tr("BULK PM / ","PM / ")+controlLabel+tr(" · SHRUNKEN"," REGIONAL · REGULARIZADO");
+  $('focus-region').textContent=tr("Focus ","Centrar en ")+regionName.charAt(0).toLocaleLowerCase(spanish?'es':'en')+regionName.slice(1);
+  const exposureShort=D.exposure_display||"PM";
+  $('bulk-effect-label').textContent=tr("BULK "+exposureShort+" / ",exposureShort+" / ")+controlLabel+(activeContrast?" · "+activeContrast.key:"")+tr(" · SHRUNKEN"," REGIONAL · REGULARIZADO");
   const controlDescription=controlLabel==='FA'?tr("filtered-air controls","controles de aire filtrado"):tr(controlLabel+" controls","controles "+controlLabel);
-  $('bulk-description').textContent=nBulk+tr(" independent "," bibliotecas independientes de ")+regionName+tr(" bulk libraries support this contrast: "," sustentan este contraste: ")+nControl+" "+controlDescription+tr(" and "," y ")+nPM+tr(" PM2.5 animals. Normalized RNA-seq counts and imaging counts have different units."," animales PM2.5. Los conteos normalizados de RNA-seq y de imagen tienen unidades diferentes.");
+  $('bulk-description').textContent=nBulk+tr(" independent "," bibliotecas independientes de ")+regionName+tr(" bulk libraries support this contrast: "," sustentan este contraste: ")+nControl+" "+controlDescription+tr(" and "," y ")+nPM+tr(" "+exposureDisplay+" animals"," animales "+exposureDisplay)+(activeContrast?" ("+tr(activeContrast.label_en,activeContrast.label_es)+")":"")+tr(". Normalized RNA-seq counts and imaging counts have different units.",". Los conteos normalizados de RNA-seq y de imagen tienen unidades diferentes.");
   $('bulk').setAttribute('aria-label',tr("Normalized expression in ","Expresión normalizada en ")+nBulk+tr(" independent animals"," animales independientes"));
   $('regional-model').textContent=tr("Only within ","Solo dentro de ")+REGION+tr(": E_scenario = E_reference × 2^(bulk log₂FC). The central scenario uses the shrunken coefficient.",": E_escenario = E_referencia × 2^(log₂FC regional). El escenario central utiliza el coeficiente regularizado.");
   $('outside-model').textContent=tr("Outside ","Fuera de ")+regionName+tr(", anatomical surfaces are context only. No exposure effect is assigned there.",", las superficies anatómicas son solo contexto. No se asigna allí un efecto de exposición.");
-  $('study-limit').textContent=isCortex?tr("The unexposed atlas donor is not a matched control for the eight humanized α-synuclein cortex animals. Regional tissue composition and source sample-quality questions remain unresolved; see the reproduction audit.","El donante del atlas sin exposición no es un control emparejado de los ocho animales corticales humanizados para α-sinucleína. Persisten incertidumbres de composición tisular y calidad muestral; consulte la auditoría de reproducción."):tr("The atlas donor is not a matched control for the seven bulk animals. The hypothalamic primary result is sensitive to individual animals; exploratory genes remain labeled.","El donante del atlas no es un control emparejado de los siete animales regionales. El resultado primario de hipotálamo es sensible a animales individuales; se identifican los genes exploratorios.");
+  $('study-limit').textContent=D.study_limit_en?tr(D.study_limit_en,D.study_limit_es||D.study_limit_en):isCortex?tr("The unexposed atlas donor is not a matched control for the eight humanized α-synuclein cortex animals. Regional tissue composition and source sample-quality questions remain unresolved; see the reproduction audit.","El donante del atlas sin exposición no es un control emparejado de los ocho animales corticales humanizados para α-sinucleína. Persisten incertidumbres de composición tisular y calidad muestral; consulte la auditoría de reproducción."):tr("The atlas donor is not a matched control for the seven bulk animals. The hypothalamic primary result is sensitive to individual animals; exploratory genes remain labeled.","El donante del atlas no es un control emparejado de los siete animales regionales. El resultado primario de hipotálamo es sensible a animales individuales; se identifican los genes exploratorios.");
   for(const a of document.querySelectorAll('[data-atlas-region]'))if(a.dataset.atlasRegion===REGION)a.setAttribute('aria-current','page');
 }
 
 function buildGeneGuide(){
   const featured=$('featured-genes');
+  featured.replaceChildren();
   for(const gene of measuredPriorities()){
     const button=document.createElement('button');button.type='button';button.dataset.gene=gene.symbol;button.className='gene-chip';
     button.textContent=gene.symbol;button.title=evidenceLabel(gene)+" · q="+fp(gene.effect?.padj);
@@ -368,7 +420,36 @@ function linkCameras(source,target){
   });
 }
 
+// Studies with several independent strata (e.g. ozone age x APOE) expose one
+// selectable contrast at a time; strata are never pooled.
+function applyContrast(key){
+  const contrast=(D.contrasts||[]).find(c=>c.key===key)||D.contrasts[0];
+  activeContrast=contrast;
+  for(const g of D.genes){
+    const e=(g.contrast_effects||{})[contrast.key]||{effect:{},estimable:false,significant:false};
+    g.effect=e.effect||{};g.estimable=!!e.estimable;g.significant=!!e.significant;g.ci_low=e.ci_low;g.ci_high=e.ci_high;
+    g.bulk_values=(g.bulk_counts||[]).length?D.bulk_samples.map((s,i)=>({sample:s.sample_id,label:s.sample_id,condition:s.exposure,group:s.group,count:g.bulk_counts[i]})).filter(v=>v.group===contrast.control_group||v.group===contrast.exposed_group):[];
+  }
+  nControl=contrast.n_control;nPM=contrast.n_exposed;nBulk=nControl+nPM;
+}
+
+function setupContrasts(){
+  const select=$('contrast');
+  if(!Array.isArray(D.contrasts)||!D.contrasts.length){if(select)select.closest('.field').hidden=true;return;}
+  for(const c of D.contrasts){const o=document.createElement('option');o.value=c.key;o.textContent=tr(c.label_en,c.label_es)+" · "+c.measured_FDR_hits+tr(" measured FDR hits"," hallazgos FDR medidos");select.appendChild(o);}
+  select.value=D.default_contrast||D.contrasts[0].key;
+  applyContrast(select.value);
+  D.default_gene=activeContrast.default_gene||D.default_gene;
+  select.addEventListener('change',async()=>{
+    applyContrast(select.value);
+    initializeStudyUI();buildGeneGuide();
+    comparisonGenes=comparisonGenes.filter(s=>geneBySymbol.has(s.toLowerCase()));
+    await applyGene();await renderComparison();
+  });
+}
+
 async function init(){
+  setupContrasts();
   initializeStudyUI();
   buildGeneGuide();
   // Observe intrinsic main content, not the iframe-dependent document height.
@@ -380,7 +461,7 @@ async function init(){
   $('gene').value=D.default_gene;
   $('apply').addEventListener('click',applyGene);
   $('gene').addEventListener('keydown',event=>{if(event.key==='Enter')applyGene();});
-  for(const id of ['scenario','cell-type','region','clip','hide-zero','anatomy'])$(id).addEventListener('change',()=>render().catch(error=>{$('loading').textContent=error.message;$('loading').classList.add('error');}));
+  for(const id of ['scenario','cell-type','region','clip','hide-zero','anatomy','tracts','streamlines','mirror-streamlines'].filter(id=>$(id)))$(id).addEventListener('change',()=>render().catch(error=>{$('loading').textContent=error.message;$('loading').classList.add('error');}));
   $('focus').addEventListener('change',()=>{lastCamera={eye:{x:1.2,y:1.2,z:.9},up:{x:0,y:0,z:1}};render();});
   $('reset').addEventListener('click',()=>{lastCamera={eye:{x:1.2,y:1.2,z:.9},up:{x:0,y:0,z:1}};render();});
   await applyGene();

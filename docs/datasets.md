@@ -82,3 +82,7 @@ Se conservan los archivos IDF/SDRF, el registro BioStudies, las tablas de runs E
 Estos conjuntos no incluyen datos humanos, de rata, ni transcriptómica espacial. Las dosis, rutas, regiones cerebrales, edades y técnicas difieren entre estudios; conservar esas diferencias al compararlos. El repositorio recopila datos y metadatos, sin atribuir de antemano cambios de expresión o efectos causales que requieran análisis.
 
 El manifiesto contiene URL, ruta local, tamaño esperado y MD5 cuando existe una suma disponible. La tabla `datasets.json` resume la selección; los SOFT/IDF/SDRF preservan la descripción fuente. El estado de integridad y descarga se registra en `logs/`, separado de los metadatos experimentales.
+
+## Candidatos adicionales (diciembre de 2026)
+
+Tres estudios GEO de material particulado en cerebro (GSE186404, GSE252133 y GSE292770) se revisaron por separado y no forman parte de la selección ni del manifiesto anteriores. Su diseño, archivos descargados, análisis y limitaciones están en [datasets_candidates_2026-12.md](datasets_candidates_2026-12.md).

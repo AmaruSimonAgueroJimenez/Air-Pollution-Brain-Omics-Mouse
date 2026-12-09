@@ -1,0 +1,181 @@
+{
+  "source": "Allen Mouse Brain Connectivity Atlas (Oh et al. 2014, Nature 508:207); streamlines via gs://allen_neuroglancer_ccf/allen_mesoscale (community copy, not an official Allen download)",
+  "selection": "Wild-type experiments injected in ACAd/ACAv, hypothalamic nuclei or CA1/CA3/DG; 120 highest-density streamlines per experiment; every 3rd vertex",
+  "frame": "plotted ML, AP, -DV in mm (CCF); injections recorded in the right hemisphere; the viewer may mirror ML about 5.7 mm",
+  "created_at": "2026-12-09T00:34:48.191023+00:00",
+  "midline_ml_mm": 5.7,
+  "experiments": [
+    {
+      "id": 146593590,
+      "region": "ACA",
+      "injection": "ACAd",
+      "url": "https://connectivity.brain-map.org/projection/experiment/146593590",
+      "n_streamlines_total": 2509,
+      "n_shown": 120,
+      "color": "#c0392b"
+    },
+    {
+      "id": 112514202,
+      "region": "ACA",
+      "injection": "ACAv",
+      "url": "https://connectivity.brain-map.org/projection/experiment/112514202",
+      "n_streamlines_total": 2345,
+      "n_shown": 120,
+      "color": "#e74c3c"
+    },
+    {
+      "id": 112458114,
+      "region": "ACA",
+      "injection": "ACAd",
+      "url": "https://connectivity.brain-map.org/projection/experiment/112458114",
+      "n_streamlines_total": 1818,
+      "n_shown": 120,
+      "color": "#d35400"
+    },
+    {
+      "id": 139426984,
+      "region": "ACA",
+      "injection": "ACAd",
+      "url": "https://connectivity.brain-map.org/projection/experiment/139426984",
+      "n_streamlines_total": 1413,
+      "n_shown": 120,
+      "color": "#e67e22"
+    },
+    {
+      "id": 139520203,
+      "region": "ACA",
+      "injection": "ACAv",
+      "url": "https://connectivity.brain-map.org/projection/experiment/139520203",
+      "n_streamlines_total": 1071,
+      "n_shown": 120,
+      "color": "#f39c12"
+    },
+    {
+      "id": 158258062,
+      "region": "HY",
+      "injection": "VMH",
+      "url": "https://connectivity.brain-map.org/projection/experiment/158258062",
+      "n_streamlines_total": 3115,
+      "n_shown": 120,
+      "color": "#1f618d"
+    },
+    {
+      "id": 114046440,
+      "region": "HY",
+      "injection": "LHA",
+      "url": "https://connectivity.brain-map.org/projection/experiment/114046440",
+      "n_streamlines_total": 2420,
+      "n_shown": 120,
+      "color": "#2874a6"
+    },
+    {
+      "id": 158738180,
+      "region": "HY",
+      "injection": "MPO",
+      "url": "https://connectivity.brain-map.org/projection/experiment/158738180",
+      "n_streamlines_total": 2233,
+      "n_shown": 120,
+      "color": "#2e86c1"
+    },
+    {
+      "id": 181057754,
+      "region": "HY",
+      "injection": "AHN",
+      "url": "https://connectivity.brain-map.org/projection/experiment/181057754",
+      "n_streamlines_total": 2804,
+      "n_shown": 120,
+      "color": "#3498db"
+    },
+    {
+      "id": 175374275,
+      "region": "HY",
+      "injection": "PH",
+      "url": "https://connectivity.brain-map.org/projection/experiment/175374275",
+      "n_streamlines_total": 3640,
+      "n_shown": 120,
+      "color": "#5dade2"
+    },
+    {
+      "id": 158314987,
+      "region": "HY",
+      "injection": "MM",
+      "url": "https://connectivity.brain-map.org/projection/experiment/158314987",
+      "n_streamlines_total": 3729,
+      "n_shown": 120,
+      "color": "#1abc9c"
+    },
+    {
+      "id": 175018829,
+      "region": "HY",
+      "injection": "ZI",
+      "url": "https://connectivity.brain-map.org/projection/experiment/175018829",
+      "n_streamlines_total": 2755,
+      "n_shown": 120,
+      "color": "#16a085"
+    },
+    {
+      "id": 113935285,
+      "region": "HIP",
+      "injection": "CA3",
+      "url": "https://connectivity.brain-map.org/projection/experiment/113935285",
+      "n_streamlines_total": 436,
+      "n_shown": 120,
+      "color": "#6c3483"
+    },
+    {
+      "id": 114429338,
+      "region": "HIP",
+      "injection": "CA3",
+      "url": "https://connectivity.brain-map.org/projection/experiment/114429338",
+      "n_streamlines_total": 450,
+      "n_shown": 120,
+      "color": "#7d3c98"
+    },
+    {
+      "id": 114430043,
+      "region": "HIP",
+      "injection": "DG",
+      "url": "https://connectivity.brain-map.org/projection/experiment/114430043",
+      "n_streamlines_total": 646,
+      "n_shown": 120,
+      "color": "#8e44ad"
+    },
+    {
+      "id": 112745787,
+      "region": "HIP",
+      "injection": "DG",
+      "url": "https://connectivity.brain-map.org/projection/experiment/112745787",
+      "n_streamlines_total": 399,
+      "n_shown": 120,
+      "color": "#a569bd"
+    },
+    {
+      "id": 116900714,
+      "region": "HIP",
+      "injection": "CA1",
+      "url": "https://connectivity.brain-map.org/projection/experiment/116900714",
+      "n_streamlines_total": 981,
+      "n_shown": 120,
+      "color": "#bb8fce"
+    },
+    {
+      "id": 100147861,
+      "region": "HIP",
+      "injection": "CA1",
+      "url": "https://connectivity.brain-map.org/projection/experiment/100147861",
+      "n_streamlines_total": 698,
+      "n_shown": 120,
+      "color": "#d2b4de"
+    },
+    {
+      "id": 100141222,
+      "region": "MOB",
+      "injection": "MOB",
+      "url": "https://connectivity.brain-map.org/projection/experiment/100141222",
+      "n_streamlines_total": 241,
+      "n_shown": 120,
+      "color": "#117a65"
+    }
+  ],
+  "asset_sha256": "d05f9d0ad122bc74abad329b74d8397206906fddc7981c5a9f07c6355829fb85"
+}
