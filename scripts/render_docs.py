@@ -133,6 +133,8 @@ def prepare_assets():
         "assets/defense-slides/defense.css", "assets/defense-slides/defense.js",
         "assets/defense-slides/inline-maps.js", "assets/defense-slides/inline-map.html",
         "assets/defense-slides/inline-map.js", "assets/defense-slides/inline-map.css",
+        "assets/findings-slides/findings.css", "assets/findings-slides/findings.js",
+        "assets/findings-slides/findings-data.js",
         "es/_quarto.yml", "es/_report_utils.py")]
     with zipfile.ZipFile(DOCS / "downloads/report-source.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for source in sources:

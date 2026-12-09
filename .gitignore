@@ -24,3 +24,4 @@ results/ozone/qc_subsamples/
 results/ozone/*.rds
 results/**/*.rds
 metadata/**/private_inputs/
+results/network_inference/_structure_expression_*.npz

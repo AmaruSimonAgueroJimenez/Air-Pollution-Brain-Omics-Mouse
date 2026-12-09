@@ -10,8 +10,8 @@
     },
     {
       "path": "advanced_results.html",
-      "bytes": 74193,
-      "sha256": "41c664df796388762f27867dab1ecba5ea7a744db95578cf84118bb2a8c02a19"
+      "bytes": 74653,
+      "sha256": "f55a2306f3cbb8c93a531cd162e90a6744d602b56461f4ffbbdbafa02e349265"
     },
     {
       "path": "assets/defense-slides/defense.css",
@@ -2532,6 +2532,21 @@
       "path": "assets/figures/spatial_viewer/reference_vs_simulation.svg",
       "bytes": 578313,
       "sha256": "86bf113d986f15a7c7a584d7d8238f4e42d4146c7ceed162a96f5e9c841bb1cd"
+    },
+    {
+      "path": "assets/findings-slides/findings-data.js",
+      "bytes": 671282,
+      "sha256": "46396da8d9427a021ba6d5029a4d0ac3b2033bcbee8e937a6d0bcb321ebeb78a"
+    },
+    {
+      "path": "assets/findings-slides/findings.css",
+      "bytes": 10075,
+      "sha256": "625be1a0b11cd2b357a02211f45ac39919aac39497824cf22460d02692dd28f2"
+    },
+    {
+      "path": "assets/findings-slides/findings.js",
+      "bytes": 23790,
+      "sha256": "9bd51f8ae9b834785453595656549b3b5d08fdbee1d7d439aa5ec87777827893"
     },
     {
       "path": "assets/report.css",
@@ -25365,13 +25380,13 @@
     },
     {
       "path": "cortex.html",
-      "bytes": 83166,
-      "sha256": "13b80df42d7ef2e043e15a3c9a3df1c9596877844731c06861d2a249d071eff3"
+      "bytes": 83626,
+      "sha256": "fd9445ab05ca8a72f54d393ba40f2cf89c0792f011c61800ccf1a031a9590f4f"
     },
     {
       "path": "cortex_viewer.html",
-      "bytes": 57536,
-      "sha256": "863c947940dbaad97a75320882debf7bf72f17fe4bee89e35add0a66eb34a807"
+      "bytes": 57996,
+      "sha256": "47e1a0337f72346e501401eb9142c9eecff9d704938bdcade7f89e7ab7e18069"
     },
     {
       "path": "defense.html",
@@ -25634,6 +25649,11 @@
       "sha256": "42b3095743e578d3526166a7b134e82ec51ccf8f9022f31a3fdf9f2966b1fd61"
     },
     {
+      "path": "downloads/code/build_findings_slides.py",
+      "bytes": 83474,
+      "sha256": "e926dcbbd2518ad1648ddfc7c2eb690b4eb59779099d30fed447b4cc91088508"
+    },
+    {
       "path": "downloads/code/build_gene_annotation_assets.py",
       "bytes": 3814,
       "sha256": "ddc1d1422261205d59d11452c8e6c24ffe1410bd5438ebfed5225d67bd95caf8"
@@ -25710,8 +25730,8 @@
     },
     {
       "path": "downloads/code/render_docs.py",
-      "bytes": 9984,
-      "sha256": "5b9cc014126f7175b21747b83c6702caaf0d8dfbf2f7b1752a134f5dd1a33006"
+      "bytes": 10120,
+      "sha256": "ee223f5ec693230c05c56b0ef2f2041968d9e482b22888e29b7174b7ec3ce06d"
     },
     {
       "path": "downloads/code/replicate_mirna_ozone.R",
@@ -26402,6 +26422,11 @@
       "path": "downloads/enrichment/validation_checks.json",
       "bytes": 36131,
       "sha256": "bd5981783b29c0e3bea588d50d62e66a7e4ea9e4a00d19cd02a2378264d32b00"
+    },
+    {
+      "path": "downloads/findings_slides/manifest.json",
+      "bytes": 8532,
+      "sha256": "c0345ae22c6e7611443124209ed8a06df938f8d72ac062d003ad9ef4d7b9a7c6"
     },
     {
       "path": "downloads/gene_priorities/annotations.json",
@@ -28340,8 +28365,8 @@
     },
     {
       "path": "downloads/report-source.zip",
-      "bytes": 416024,
-      "sha256": "92b7ec02e05783322b9f1002282967dfb47b342661d20a32429c130e1441c398"
+      "bytes": 658796,
+      "sha256": "3bb7e2ea05e4d85a4d09b350a6122f9c031be2b7b7ff6444a341294de631f9c7"
     },
     {
       "path": "downloads/report_validation/browser_checks.json",
@@ -28356,7 +28381,7 @@
     {
       "path": "downloads/report_validation/compiled_report_checks.json",
       "bytes": 614,
-      "sha256": "c7df4c256f86f9cfbacf501f070ae788ec61fef921cedc054b95d36b70f61835"
+      "sha256": "2cad9424d67eeed55184c0e473a27b18e2d2b1b2cbd0d5bf4d1dd9542444ddcf"
     },
     {
       "path": "downloads/report_validation/experimental_design_review.json",
@@ -28396,7 +28421,7 @@
     {
       "path": "downloads/report_validation/published_report_checks.json",
       "bytes": 608,
-      "sha256": "8a7425183af2d585fea203d5b3106faeff1a198d6b757f47ff42b1ca41643ae2"
+      "sha256": "15abc7ffd93c437ef562beacb7f8f37697cf8c9aefac8e519dcba5d457010bdb"
     },
     {
       "path": "downloads/report_validation/significant_gene_panel_match.json",
@@ -28945,23 +28970,23 @@
     },
     {
       "path": "enrichment.html",
-      "bytes": 139676,
-      "sha256": "4b26a47196f836f451f6b7720cd705f0f343d91b3eef03353058da25fc818d83"
+      "bytes": 140136,
+      "sha256": "f4372f014e8fa6ecf5e74d38534dcc8aa60dcbc311c7e9e29c8b76d17718a055"
     },
     {
       "path": "es/advanced_results.html",
-      "bytes": 76257,
-      "sha256": "4d70cfb5eb9edaba03d6fca30909c665842fe092a414f0636596b81396c165ac"
+      "bytes": 76738,
+      "sha256": "23ae112e973d6c9fa8b9daca952492d05497d0433fc7adeb7fb26cdd6bdedb80"
     },
     {
       "path": "es/cortex.html",
-      "bytes": 86532,
-      "sha256": "9af637d400726b73b2bcd90318f3563b5a24f33c2324148ec3dad5320983dbe0"
+      "bytes": 87013,
+      "sha256": "745690bf3dd21dc3a4935482a17bdde68ad106d5c40d5e0d64f485a7b2e26346"
     },
     {
       "path": "es/cortex_viewer.html",
-      "bytes": 58329,
-      "sha256": "023c669bdca515afb5431a8924acded60b78bb9ca8dfd63f3ae8dcea8ddf404c"
+      "bytes": 58810,
+      "sha256": "065e3a736520becebf59a4f05494819c7d3781d5a7049597f24bf4cd2785b2d0"
     },
     {
       "path": "es/defense.html",
@@ -28970,68 +28995,73 @@
     },
     {
       "path": "es/enrichment.html",
-      "bytes": 149557,
-      "sha256": "2183291a9d43192fb867c781f31bcc5237f146d873c8a5b9a8b82c3fde4a9338"
+      "bytes": 150038,
+      "sha256": "0c667c9a2fefb3d0c70156c3dd394eeab27fe8518cb4280aabfabe8d274fc1f8"
+    },
+    {
+      "path": "es/findings.html",
+      "bytes": 9534722,
+      "sha256": "73728787c3230476a93a2ada5fa558414ae2fbc95a96c41e86af493df718d36d"
     },
     {
       "path": "es/gene_profiles.html",
-      "bytes": 100130,
-      "sha256": "546047125146219c40b2125839238c5e97c6425c6dbde89673b38c3f4da677a9"
+      "bytes": 100611,
+      "sha256": "dddc34bfe9771f911ec92fdf7e8654e297e6324611a491db22e31f8808c8a025"
     },
     {
       "path": "es/hippocampus_viewer.html",
-      "bytes": 47893,
-      "sha256": "3ec19f810e6ce7a23d226fe79bec1b03bf90d66fa0b7caa24543268972744ae0"
+      "bytes": 48374,
+      "sha256": "f3fac7df00975dde5e70f08cb1c560150fdeb7ca4f20b3341a0ea4baaa95cc5f"
     },
     {
       "path": "es/index.html",
-      "bytes": 73988,
-      "sha256": "8ef3961d6e01b8fc1682c50d8aa9bcc0fe339248103805a11c9bf8ead357e0aa"
+      "bytes": 76313,
+      "sha256": "1839404ca67fdd7d5fd45a6182d5e661425b36023216fb4105f72ae9e17c41ee"
     },
     {
       "path": "es/introduction.html",
-      "bytes": 57662,
-      "sha256": "9aeec0bc11fd91b70658339380a2548b7fec8cc1343e05549d866c4a6282a9d1"
+      "bytes": 58143,
+      "sha256": "c3993689da96a05dcc279a3b5261368ca6bbb883fefd1ff7b4b7077ae00f19a2"
     },
     {
       "path": "es/methods.html",
-      "bytes": 109399,
-      "sha256": "1f9387c2dd30dfe550e692a26f798805abaf4e7f1cd43f25286fb49900c63fcb"
+      "bytes": 109880,
+      "sha256": "25f2891127e62c079fc6346bb2d6f9003f1cbe6859ecad5a890102e53942abbe"
     },
     {
       "path": "es/mirna.html",
-      "bytes": 97546,
-      "sha256": "96fc180068d51893f8ea5d62c4b690a12b782526c3defad15a6485bbd93c2b45"
+      "bytes": 98027,
+      "sha256": "d1d357c7a7f644ba8310fb5ea93285459ddeb150865a624f6aded6883aab4248"
     },
     {
       "path": "es/network_inference.html",
-      "bytes": 80619,
-      "sha256": "c51c57244240e59991bcd42b9dcfc6d8787ed2467c07be89422879485746ac3c"
+      "bytes": 81100,
+      "sha256": "3d92cd5d7bef71e2527b367777d3ec78a386e53ab2d9c63968146d9239936721"
     },
     {
       "path": "es/olfactory_viewer.html",
-      "bytes": 53927,
-      "sha256": "cbecd1bc960ad72027a26bafc53a5a0d26e137ce79c27503940bc0869b6765f1"
+      "bytes": 54408,
+      "sha256": "2b81ea6a0e82d794d65157e5889e9d69e8050bab40ba43d298c377dea6502ec6"
     },
     {
       "path": "es/ozone.html",
-      "bytes": 145739,
-      "sha256": "cad45d87657b85dad234456a4e39df580d51c1dd2e350914276d4b2a723a77b6"
+      "bytes": 146220,
+      "sha256": "78e5aa2cbfb4046c6dec34bccd47706f0fa492d6741f62570e22e949e0d36369"
     },
     {
       "path": "es/replication.html",
-      "bytes": 86451,
-      "sha256": "88885b00d83e37ca8bae8d5fe793952407e892bc1a721624671cb0896704cd35"
+      "bytes": 86932,
+      "sha256": "d1f0559e2d377eeebc4bef42b4341849d7f4e7cc8f1fc3c39ccd1aa1c88377a5"
     },
     {
       "path": "es/reproducibility.html",
-      "bytes": 140509,
-      "sha256": "2944916a1f98cbe40c98bafda004c9f60c0354737f73ca567986fcae2164a8a1"
+      "bytes": 140990,
+      "sha256": "80f6b78c2cda059af37f39c5412eead925b53bcc4c9df9cc77430e3bc5de037f"
     },
     {
       "path": "es/results.html",
-      "bytes": 86836,
-      "sha256": "84e244ca4fa668bf4b3cc8dcf63cbc3c7db9f7fb8931f0295ca713a991de6466"
+      "bytes": 87317,
+      "sha256": "a2a0287ca3b86b5c228350eea2f9a192a8996568b672c18bc9775630f780b5fa"
     },
     {
       "path": "es/robots.txt",
@@ -29040,8 +29070,8 @@
     },
     {
       "path": "es/search.json",
-      "bytes": 480495,
-      "sha256": "e7a43bfd3a4dc4fb3c2954687f4710d55619e7ef23f5a5d123a31e38fa396c6c"
+      "bytes": 522560,
+      "sha256": "5b0b189ff40d8593e4cac6956087a57cfe528b38ac1c5842d8120af6ba98d654"
     },
     {
       "path": "es/site_libs/bootstrap/bootstrap-5dd942ac47374bdb5320a9bbd29a7aa4.min.css",
@@ -29455,88 +29485,88 @@
     },
     {
       "path": "es/sitemap.xml",
-      "bytes": 3768,
-      "sha256": "84302776273f9491c8dff268ca2ef5d18f52508491f6ccacc36f4156aeeb1e3f"
+      "bytes": 3939,
+      "sha256": "689a9091236959865aca032dbe037efda294f88709d177c71e6596dbb73fa2f1"
     },
     {
       "path": "es/spatial_bayes.html",
-      "bytes": 123491,
-      "sha256": "2b247608b0927a556953c251f48c6d7eb7ebecb540987ffe46b91968dec1eca1"
+      "bytes": 123972,
+      "sha256": "5d73ae562738fcc993a0bf3e3225f66fb14a44f53e1e81570e017689e84fd5b6"
     },
     {
       "path": "es/spatial_explorer.html",
-      "bytes": 67993,
-      "sha256": "26b9d21b569e0d4f96c3cbbd01a01ec2b4089ebfe92ca0fd85ea1fc9871fc264"
+      "bytes": 68474,
+      "sha256": "3e626f3876cf89a0e0a0cd12dbb9d79a7f1eb5c9131ecefdb0c45ac7d7b7ab7c"
     },
     {
       "path": "es/spatial_reference.html",
-      "bytes": 70298,
-      "sha256": "a766517ee928f73ecf598fc63086a6cd5fa6bf917f2460d653e112a199252598"
+      "bytes": 70779,
+      "sha256": "8b7d48216468238d2dcc30d937514034420c18012ca0f454642062f874c47def"
     },
     {
       "path": "es/viewer.html",
-      "bytes": 55453,
-      "sha256": "44e0b9a73c4874ab8fe36ecb70813afcf57727b4475e5f123f4f259eba58c42e"
+      "bytes": 55934,
+      "sha256": "32da44e02693dee9188bea62f3f5bb14829f68fc1363b9c5e811cdd4d083b793"
     },
     {
       "path": "gene_profiles.html",
-      "bytes": 98657,
-      "sha256": "00ab91dc710d8215c158edc639c68b16333e3fee31304aa96f0d862539deb045"
+      "bytes": 99117,
+      "sha256": "d252ab5cd6ce04ddddd9d54a0ecfa91f0e6f4992a995f545e489a6020fffe1a1"
     },
     {
       "path": "hippocampus_viewer.html",
-      "bytes": 47330,
-      "sha256": "4cb4a37c0e557f0452c3028af640ecc98dbf96bb737e5701754a94b62b4f4278"
+      "bytes": 47790,
+      "sha256": "28b0860e4ed1fea34f4a9dfaf75adad6bcefba342df55668fa634572a9f9cb96"
     },
     {
       "path": "index.html",
-      "bytes": 71630,
-      "sha256": "dc6a90c279f1d7436977de93b1e06a9c34b52f0758464eef37191ffd0b099863"
+      "bytes": 73777,
+      "sha256": "3614e0b794de99b1da8f03de1c8a47ec2ec90f6ca8ee54336a015f41ff5c08ec"
     },
     {
       "path": "introduction.html",
-      "bytes": 55693,
-      "sha256": "741b3949580fc8a7cdd0fd25275eb65a5a5c67e7ac18a802200c800b12b37e61"
+      "bytes": 56153,
+      "sha256": "a7b1368da7365081e2468a98cf57b0a09a8cfef98b15dfa3b2130cde0f4cc3e6"
     },
     {
       "path": "methods.html",
-      "bytes": 102555,
-      "sha256": "a0a1ecc3e60959594c396066dda3ef0169b196dd32a63c28687c31e6ebe22817"
+      "bytes": 103015,
+      "sha256": "f20099dc7234a42d0b6d77c0e83c0a83649a7b53a198aa19cc24fc9f588eeaa1"
     },
     {
       "path": "mirna.html",
-      "bytes": 93184,
-      "sha256": "a9832f5ad5f612c6d353121cd7d815324ec8a04cc422cd5455558db5252b4cf8"
+      "bytes": 93644,
+      "sha256": "8eaf05ce46835e8db7c1373e8b396474a024beb706462f8cca93d67ad1ac1987"
     },
     {
       "path": "network_inference.html",
-      "bytes": 77887,
-      "sha256": "68f221630dc3d63c5628279a02707be5be58e9b40d2250e5bbb2f74a1ab12392"
+      "bytes": 78347,
+      "sha256": "e24f21a03693fe011d4a8ff20533e71c383a7c8a2b1665896dff72c64c02c6b1"
     },
     {
       "path": "olfactory_viewer.html",
-      "bytes": 52834,
-      "sha256": "15a04c27ddfc00edc44f224595cdafbb8838033431dcd1b2fdce6d9d31a8e3bd"
+      "bytes": 53294,
+      "sha256": "9f3b78b76a1b6a47f41e54b8115717b8ff8240afd23f0a9627c43507068f49be"
     },
     {
       "path": "ozone.html",
-      "bytes": 137637,
-      "sha256": "0f291d3c21188a300c2d76a8112d4a1fce9b78af9a8020af2ff0154bbace5768"
+      "bytes": 138097,
+      "sha256": "90d8f15890622ef849c4061500cc62c79dea22cf0499be257c404b6cda166c9c"
     },
     {
       "path": "replication.html",
-      "bytes": 85222,
-      "sha256": "5ce107bed7b29780324288f481eaf06b52c36103262b3bef1d3ef12c726f3e5f"
+      "bytes": 85682,
+      "sha256": "40ae9811961d1dda4bea53cad767c1b7f0e9f93a740d108b8950ef2ecf4c44cf"
     },
     {
       "path": "reproducibility.html",
-      "bytes": 128550,
-      "sha256": "5fcc901329246b6bf770875d73f961d3e8dd56540bc46a64d1861c79c9790ac3"
+      "bytes": 129010,
+      "sha256": "7361636d2891b8ea629fe248f8779a5bab99432e7ee876ca4a488b0bea82dee3"
     },
     {
       "path": "results.html",
-      "bytes": 83800,
-      "sha256": "8b623bb99be1709fb4b30ff1449473f51888312e746c278464e8c819db56e97c"
+      "bytes": 84260,
+      "sha256": "e01717c5e15d01bbe97d87d7771c8682b1d91257af49ec4dd7ccd7d896e816c3"
     },
     {
       "path": "robots.txt",
@@ -29545,8 +29575,8 @@
     },
     {
       "path": "search.json",
-      "bytes": 443769,
-      "sha256": "104ad3c453fae48704a1b10400d437b3d57a7c30ee617fc33450922fd9733ae6"
+      "bytes": 444404,
+      "sha256": "340555899e6539bb9d5ecd25df3fc85b7bff3cfee43239be5553ead9cd4da63a"
     },
     {
       "path": "site_libs/bootstrap/bootstrap-5dd942ac47374bdb5320a9bbd29a7aa4.min.css",
@@ -29961,30 +29991,30 @@
     {
       "path": "sitemap.xml",
       "bytes": 3705,
-      "sha256": "e65934487ee0f79c74a6057504b63251d6bdcc5f2ad3a83385e4bb517c2541a2"
+      "sha256": "aba7bd7b412704715a56e1cba4859bbf13913a089ac85fda58e40f2a5d4af275"
     },
     {
       "path": "spatial_bayes.html",
-      "bytes": 119789,
-      "sha256": "0e781ac95d82aa769e31dec7ee8a63ea79cf3c6678b58d402a5beb9e1b619f9c"
+      "bytes": 120249,
+      "sha256": "ce57ae6520771ff48ef0b6d7df0c5ff0cddd1af2b45bdfc9577001a8d728147f"
     },
     {
       "path": "spatial_explorer.html",
-      "bytes": 66657,
-      "sha256": "d192e02b8e56b7aff62b8d83e7e047889352441bec12ea24bfcc9be1e65d5c3d"
+      "bytes": 67117,
+      "sha256": "8bcb5b4c7ee051abfcaa0e6a1d2fbb3c2c611e319268e3ff1c2b532b253c9fff"
     },
     {
       "path": "spatial_reference.html",
-      "bytes": 67850,
-      "sha256": "85d32f4d6207be18814696dc2d018bd9c09c798d18b807ff7f9a63b6f61af54a"
+      "bytes": 68310,
+      "sha256": "4d5be2fa4219b8a4450442bd2648c906518fdc8bf6a6ed75d973d464cebe45e0"
     },
     {
       "path": "viewer.html",
-      "bytes": 53939,
-      "sha256": "3e258511d66ccc16a7d66369978bd1c530c8b7d7995963c65c2d5d79553f96fe"
+      "bytes": 54399,
+      "sha256": "75c8ec243bd0896cfe7509ba9d3459989e9057ca20408de568d40b6f471b01ed"
     }
   ],
-  "total_bytes": 657921722,
+  "total_bytes": 668561727,
   "excludes": [
     "original FASTQ/H5AD",
     "reference genomes",

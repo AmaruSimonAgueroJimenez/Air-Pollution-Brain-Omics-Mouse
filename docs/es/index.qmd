@@ -39,6 +39,12 @@ if not ozone_ready:
                      "no se infiere ningún resultado diferencial de ozono a partir de la tabla depositada que solo compara genotipos."))
 ```
 
+## Presentación de hallazgos principales
+
+Diapositivas interactivas que resumen los hallazgos principales del proyecto: resultados medidos en animales expuestos a PM2.5 y ozono, reproducciones de los artículos originales y resultados inferidos a partir de atlas y conectividad. Cada cifra se lee de los archivos de `results/` y las etiquetas de color separan los tres niveles de evidencia. Disponible solo en español.
+
+[Abrir la presentación de hallazgos (slides interactivas)](findings.qmd){.btn .btn-primary}
+
 ## Presentación para defensa
 
 La presentación HTML detalla diseños, reconstrucción de resultados originales, ecuaciones, validación y resultados nuevos del proyecto. Incluye 100 diapositivas por idioma, explicaciones visibles de los modelos y de cómo leer las figuras, notas del presentador y apéndice técnico. Los mapas de hipotálamo y corteza son interactivos dentro de las diapositivas: rote las escenas vinculadas, cambie de gen medido y amplíe el mapa sin salir de la presentación. Se conservan las vistas estáticas.

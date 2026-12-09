@@ -24,6 +24,7 @@ project:
   - spatial_bayes.qmd
   - reproducibility.qmd
   - defense.qmd
+  - findings.qmd
 website:
   title: Contaminación del aire · ómica cerebral
   description: Reanálisis reproducible de datos públicos de ómica cerebral de ratón, con una referencia espacial
@@ -79,8 +80,12 @@ website:
         text: Redes y tractos inferidos · INFERIDO
     - href: reproducibility.qmd
       text: Datos y código
-    - href: defense.qmd
-      text: Diapositivas
+    - text: Diapositivas
+      menu:
+      - href: findings.qmd
+        text: Hallazgos principales (interactivas)
+      - href: defense.qmd
+        text: Presentación de defensa
     right:
     - href: ../index.html
       text: English

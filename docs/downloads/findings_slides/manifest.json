@@ -1,0 +1,306 @@
+{
+  "built": "2026-12-09",
+  "language": "es",
+  "slides": 30,
+  "slide_ids": [
+    "title-slide",
+    "guia",
+    "contexto",
+    "pregunta",
+    "sec-datos",
+    "workflow",
+    "estudios",
+    "descartados",
+    "referencias-espaciales",
+    "metodos",
+    "sec-hallazgos",
+    "panorama",
+    "volcan",
+    "hipotalamo",
+    "corteza",
+    "reproduccion",
+    "mirna",
+    "ozono",
+    "ryr3",
+    "bulbo",
+    "espacial",
+    "tractos",
+    "red",
+    "visores",
+    "sec-interpretacion",
+    "mensajes",
+    "limitaciones",
+    "no-concluir",
+    "reproducibilidad",
+    "bibliografia"
+  ],
+  "references": [
+    {
+      "n": 1,
+      "key": "Livingston2020",
+      "doi": "https://doi.org/10.1016/S0140-6736(20)30367-6"
+    },
+    {
+      "n": 2,
+      "key": "Block2009",
+      "doi": "https://doi.org/10.1016/j.tins.2009.05.009"
+    },
+    {
+      "n": 3,
+      "key": "Oberdorster2004",
+      "doi": "https://doi.org/10.1080/08958370490439597"
+    },
+    {
+      "n": 4,
+      "key": "Rajagopalan2020",
+      "doi": "https://doi.org/10.1172/JCI137315"
+    },
+    {
+      "n": 5,
+      "key": "Zhang2025",
+      "doi": "https://doi.org/10.1126/science.adu4132"
+    },
+    {
+      "n": 6,
+      "key": "Ku2017",
+      "doi": "https://doi.org/10.1186/s12989-017-0215-3"
+    },
+    {
+      "n": 7,
+      "key": "Nakamya2025",
+      "doi": "https://doi.org/10.3390/ijms26062407"
+    },
+    {
+      "n": 8,
+      "key": "Wei2024",
+      "doi": "https://doi.org/10.1021/acs.est.3c08506"
+    },
+    {
+      "n": 9,
+      "key": "Zenodo2025",
+      "doi": "https://doi.org/10.5281/zenodo.15374632"
+    },
+    {
+      "n": 10,
+      "key": "Eom2026",
+      "doi": "https://doi.org/10.1016/j.envint.2026.110270"
+    },
+    {
+      "n": 11,
+      "key": "Yan2020",
+      "doi": "https://doi.org/10.1016/j.envint.2020.105659"
+    },
+    {
+      "n": 12,
+      "key": "Li2026",
+      "doi": "https://doi.org/10.1016/j.neuro.2026.103527"
+    },
+    {
+      "n": 13,
+      "key": "Zhang2023",
+      "doi": "https://doi.org/10.1038/s41586-023-06808-9"
+    },
+    {
+      "n": 14,
+      "key": "Yao2023",
+      "doi": "https://doi.org/10.1038/s41586-023-06812-z"
+    },
+    {
+      "n": 15,
+      "key": "Wang2020",
+      "doi": "https://doi.org/10.1016/j.cell.2020.04.007"
+    },
+    {
+      "n": 16,
+      "key": "Oh2014",
+      "doi": "https://doi.org/10.1038/nature13186"
+    },
+    {
+      "n": 17,
+      "key": "Chen2018",
+      "doi": "https://doi.org/10.1093/bioinformatics/bty560"
+    },
+    {
+      "n": 18,
+      "key": "Patro2017",
+      "doi": "https://doi.org/10.1038/nmeth.4197"
+    },
+    {
+      "n": 19,
+      "key": "Soneson2015",
+      "doi": "https://doi.org/10.12688/f1000research.7563.2"
+    },
+    {
+      "n": 20,
+      "key": "Love2014",
+      "doi": "https://doi.org/10.1186/s13059-014-0550-8"
+    },
+    {
+      "n": 21,
+      "key": "Muzellec2023",
+      "doi": "https://doi.org/10.1093/bioinformatics/btad547"
+    },
+    {
+      "n": 22,
+      "key": "Benjamini1995",
+      "doi": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+    },
+    {
+      "n": 23,
+      "key": "Zhu2019",
+      "doi": "https://doi.org/10.1093/bioinformatics/bty895"
+    },
+    {
+      "n": 24,
+      "key": "Ritchie2015",
+      "doi": "https://doi.org/10.1093/nar/gkv007"
+    },
+    {
+      "n": 25,
+      "key": "Ashburner2000",
+      "doi": "https://doi.org/10.1038/75556"
+    },
+    {
+      "n": 26,
+      "key": "Subramanian2005",
+      "doi": "https://doi.org/10.1073/pnas.0506580102"
+    },
+    {
+      "n": 27,
+      "key": "Fang2023",
+      "doi": "https://doi.org/10.1093/bioinformatics/btac757"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "metadata/analysis_environment.json",
+      "sha256": "b025341387a2520a1e667bc7a2d9add6e03f9f76e4d2ba2ee5dac6e1d61278c8"
+    },
+    {
+      "path": "metadata/download_manifest.csv",
+      "sha256": "895af86caf12d221cd2cbd2c6300b5c46020006db993ecfef0c9c207b4a6481a"
+    },
+    {
+      "path": "results/advanced_omics/summary.json",
+      "sha256": "0e82fe3ca922b3a12af4a562d9ec25dda27f4cfd19d31032f49d459466858623"
+    },
+    {
+      "path": "results/cortex/DE_PM_vs_PBS.tsv",
+      "sha256": "83f4a885a8ff58b69203f7f035dda49ef06eae747089a3f521ad736e44aedc4a"
+    },
+    {
+      "path": "results/cortex/summary.json",
+      "sha256": "6a47f9951cafdf466d660ccae1b164a1f1ad52d5b3f1032b28c32bd8d7c901f8"
+    },
+    {
+      "path": "results/enrichment/summary_counts.tsv",
+      "sha256": "0f1e5f0ec91d1c6c9a1bd5fa0631c20c843d90504f1a72d146d67b33d6001c70"
+    },
+    {
+      "path": "results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv",
+      "sha256": "38cc48124ef11e2ca318cc5b4f67167a6a9889c6df9036e4c42e7ed373903ab1"
+    },
+    {
+      "path": "results/hippocampus_prenatal_pm/summary.json",
+      "sha256": "c22db1164c33ebf5cfbbfe8fd9042ca205e612d9c7aa654ba4f7e5de74a276fb"
+    },
+    {
+      "path": "results/hypothalamus/differential_expression.tsv",
+      "sha256": "4c6809b0b2abe171c9e4eb0b3d5488a73b3e0a8cd8d97ffe1f362b06a4b30806"
+    },
+    {
+      "path": "results/hypothalamus/summary.json",
+      "sha256": "b08e6f7acf761990ca69226ad7e6d753c2b62088b05d8dac4f53bbba6621e211"
+    },
+    {
+      "path": "results/mirna/DE_PM1_vs_Control.tsv",
+      "sha256": "08a7bcebc3e34c55616b5f8b63f7725955ac65cac075731c44205a7893f535d1"
+    },
+    {
+      "path": "results/mirna/DE_PM5_vs_Control.tsv",
+      "sha256": "2b7e62b138eb2eaf75a92009ce67eb8520af1545d9cabb42b397d3b7520ee30d"
+    },
+    {
+      "path": "results/mirna/summary.json",
+      "sha256": "ab0668eae99bd11ab505a681e686243012a5e81c533641e0a1e3835207d328e8"
+    },
+    {
+      "path": "results/network_inference/network_scores.tsv",
+      "sha256": "7d087eff220b0e94c397660eafd7280cabf2e5dbfedace8c94a6d3b18c75c58f"
+    },
+    {
+      "path": "results/network_inference/resumen.json",
+      "sha256": "65933c76cce01ca70634b246741a485329b0259ce697f634285c1835c626f71b"
+    },
+    {
+      "path": "results/olfactory_bulb/PM10_vs_Ctrl_batch2/DE.tsv",
+      "sha256": "8dc6c6e97abd88a9a9b1814fffad771c7c017f623c89a4fdd479d9ef2e11b2a7"
+    },
+    {
+      "path": "results/olfactory_bulb/PM3_vs_Ctrl_batch1/DE.tsv",
+      "sha256": "5054cbe19ad508a7fe65cfb7f127bdcbb2b5318bdf207dcad12090fcbf7cc130"
+    },
+    {
+      "path": "results/olfactory_bulb/summary.json",
+      "sha256": "955341656349b3f9bc10c2a76a7b3b9ec4202d4b4a9edb784b33505ef174f151"
+    },
+    {
+      "path": "results/ozone/de_M17_E3_O3_vs_FA.csv",
+      "sha256": "aa8702919f49c643379b0fa149ef81f0e0abb099322bc7d853a93de0eeb639cc"
+    },
+    {
+      "path": "results/ozone/de_M17_E4_O3_vs_FA.csv",
+      "sha256": "59f3c30a82eed64be5c977c93077e4cf475c6cf42e56129e62ad97f056ad0519"
+    },
+    {
+      "path": "results/ozone/de_M3_E3_O3_vs_FA.csv",
+      "sha256": "919e87d5d56502dce9c844a29a4a58d550af4dc805c1cc5db4509cdf2d1cdb5a"
+    },
+    {
+      "path": "results/ozone/de_M3_E4_O3_vs_FA.csv",
+      "sha256": "903b0afe260773492c050603d627396956b4b1552302b32bb6dad36ea9be591b"
+    },
+    {
+      "path": "results/ozone/de_global_ozone_LRT.csv",
+      "sha256": "c8b4ba69f88a7a76e8e5b941ec932781f530e1dc6c51b3945e24007e717bd340"
+    },
+    {
+      "path": "results/ozone/normalized_counts.csv.gz",
+      "sha256": "2686632bfeae347a1de41c403e11f1ab04849d56b5497cbf5230533b6ae1b324"
+    },
+    {
+      "path": "results/ozone/samples.csv",
+      "sha256": "d98c4366ca916d2307ebea60cc30434e13091206151367ac47843a31b74918e3"
+    },
+    {
+      "path": "results/ozone/summary.json",
+      "sha256": "4c0892ce4327ab2dfa1fed43457454715549dbd38739a73f707cadbfd7812888"
+    },
+    {
+      "path": "results/replication_pm/summary.json",
+      "sha256": "e7a3ec9fba5ef292c6a294c9a42205f8388d5326e6986cf8c4cc4fbd57b268e6"
+    },
+    {
+      "path": "results/spatial_cortex/summary.json",
+      "sha256": "05bbb34320bbcf1f75db93cae5b1d7b02a2a55498441d79db1a749d27a824581"
+    },
+    {
+      "path": "results/spatial_hippocampus/summary.json",
+      "sha256": "5b2dbbaeebccedca1486fb7d69b1193472b945bcea5118a908eb108ca061593d"
+    },
+    {
+      "path": "results/spatial_olfactory/summary.json",
+      "sha256": "2d7ccedd123af418472e3370e22312edde484958a8e264328f4ec3efa680ae41"
+    },
+    {
+      "path": "results/spatial_reference/summary.json",
+      "sha256": "bffca597d99617bba3b6628c990b88ba5575f4a957acc437fb62b75a3fc49f0c"
+    },
+    {
+      "path": "results/spatial_tracts/summary.json",
+      "sha256": "87e293e722b06a73145b5ce3cecf21e7e9d7e7b389159ebab0bd5f91ab9fe023"
+    }
+  ],
+  "scientific_models_refitted": false,
+  "base_commit": "71caa4c"
+}

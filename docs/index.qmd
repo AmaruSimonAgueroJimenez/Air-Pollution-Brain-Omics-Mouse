@@ -40,6 +40,12 @@ if not ozone_ready:
                      "no ozone differential result is inferred from the deposited genotype-only table."))
 ```
 
+## Main findings presentation
+
+Interactive slides summarizing the project's main findings: measured results in PM2.5- and ozone-exposed animals, reproductions of the original studies, and results inferred from atlas and connectivity data. Every number is read from the `results/` files, and colour tags separate the three levels of evidence. Available in Spanish only.
+
+[Open the main findings slides (Spanish)](es/findings.html){.btn .btn-primary}
+
 ## Defense presentation
 
 The detailed HTML presentation covers study designs, original-result reconstruction, model equations, validation and new project results. It includes 100 slides in each language, visible explanations of the models and figure interpretation, detailed presenter notes and a technical appendix. The hypothalamus and cortex maps are interactive inside the slides: rotate the linked scenes, change measured genes and enlarge the map without leaving the presentation. Static views remain available.

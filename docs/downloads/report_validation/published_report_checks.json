@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-10-29T13:46:54.063920+00:00",
+  "checked_at": "2026-12-09T04:38:00.125552+00:00",
   "scope": "Compiled local targets, source syntax and required artifacts; visual review is separate",
   "site_root": "docs",
   "allows_incomplete_ozone": false,
   "checks": {
-    "qmd_pages": 36,
-    "html_documents": 45,
-    "local_links_checked": 8187,
+    "qmd_pages": 43,
+    "html_documents": 60,
+    "local_links_checked": 9233,
     "bayesian_mathml_equations": {
       "spatial_bayes.html": 16,
       "es/spatial_bayes.html": 16

@@ -82,8 +82,12 @@ website:
         text: Inferred networks & tracts · INFERRED
     - href: reproducibility.qmd
       text: Data & code
-    - href: defense.qmd
-      text: Defense slides
+    - text: Slides
+      menu:
+      - href: es/findings.html
+        text: Main findings (Spanish, interactive)
+      - href: defense.qmd
+        text: Defense presentation
     right:
     - href: es/index.html
       text: Español
