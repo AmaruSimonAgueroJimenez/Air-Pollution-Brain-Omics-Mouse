@@ -475,6 +475,11 @@ def workflow(S):
 
 # ---------------------------------------------------------------- slides
 SLIDES = []
+RLAB = {"HY": "hipotálamo", "ACA": "corteza", "HIP": "hipocampo", "MOB": "bulbo"}
+BLAB = {"HY|primary": "Hipotálamo · PM", "ACA|primary": "Corteza · PM", "HIP|M3_E3": "Hipocampo O₃ · 3 m APOE3",
+        "HIP|M3_E4": "Hipocampo O₃ · 3 m APOE4", "HIP|M17_E3": "Hipocampo O₃ · 17 m APOE3",
+        "HIP|M17_E4": "Hipocampo O₃ · 17 m APOE4", "MOB|PM3_vs_Ctrl_batch1": "Bulbo · 3 mg/kg",
+        "MOB|PM10_vs_Ctrl_batch2": "Bulbo · 10 mg/kg"}
 
 
 def slide(sid, title, body, notes, cls="", attrs="", oe=()):
@@ -499,11 +504,11 @@ SECTIONS = [
      "De los repositorios públicos a cada número, paso a paso y ligado a cada objetivo",
      ["workflow", "estudios", "referencias-espaciales", "sec-modelos", "modelos-ruta", "modelos-1-datos",
       "modelos-2-reanalisis", "modelos-3-atlas", "modelos-4-medido-simulado", "modelos-5-tractos",
-      "modelos-6-conectividad", "modelos-7-red"]),
+      "modelos-6-conectividad", "modelos-7-red", "formulas-metodo", "bayes-modelo", "bayes-posterior"]),
     ("resultados", "5", "Resultados",
      "Por objetivo y por región, con su tamaño muestral y sus límites",
      ["panorama", "volcan", "hipotalamo", "corteza", "mirna", "ozono", "ryr3", "bulbo", "reproduccion",
-      "espacial", "tractos", "red", "descartados", "visores"]),
+      "espacial", "tractos", "red", "bayes-comparacion", "bayes-tipos", "bayes-recuperacion", "descartados", "visores"]),
     ("conclusiones", "6", "Conclusiones",
      "Respuesta a la pregunta, a cada objetivo y mensajes clave",
      ["conclusion-objetivos", "mensajes"]),
@@ -528,7 +533,8 @@ OE_TEXT = {
 OE_MAP = {
     "workflow": [1, 6], "estudios": [1], "referencias-espaciales": [3, 4, 5], "modelos-ruta": [1, 2, 3, 4, 5],
     "modelos-1-datos": [1], "modelos-2-reanalisis": [1, 2], "modelos-3-atlas": [3], "modelos-4-medido-simulado": [3],
-    "modelos-5-tractos": [4], "modelos-6-conectividad": [4], "modelos-7-red": [5],
+    "modelos-5-tractos": [4], "modelos-6-conectividad": [4], "modelos-7-red": [5], "formulas-metodo": [1, 5],
+    "bayes-modelo": [3], "bayes-posterior": [3], "bayes-comparacion": [3], "bayes-tipos": [3], "bayes-recuperacion": [3],
     "panorama": [1], "volcan": [1], "hipotalamo": [1], "corteza": [1], "mirna": [1], "ozono": [1], "ryr3": [1],
     "bulbo": [1], "reproduccion": [2], "espacial": [3], "tractos": [4], "red": [5], "descartados": [6], "visores": [3, 4, 5],
 }
@@ -1067,6 +1073,93 @@ def build(S):
 {srcline(script("analyze_network_inference.py", "build_network_viewer.py"))}
 """, """Séptimo y último paso: la red inferida, que es la capa más alejada del dato y la que más cuidado requiere al presentar. Para cada región fuente se combina cuánto proyecta a cada destino, w, con cuánto se expresan basalmente allí los genes afectados por la exposición, V. La pregunta es si los destinos de la proyección expresan esos genes más de lo esperado por azar, y se contesta con diez mil conjuntos aleatorios del mismo tamaño emparejados por nivel de expresión. La respuesta es que no: ningún conjunto llega a p menor que 0,05, los valores más bajos son 0,055 en corteza y 0,059 en bulbo con 10 mg/kg, y al excluir la propia región fuente suben a alrededor de 0,4, lo que indica que gran parte del peso estaba dentro de la región de origen. Es explícitamente una herramienta de generación de hipótesis.""", cls="fx-wide")
 
+    # Bayesian complement (methods) ---------------------------------------
+    B = S["bayes"]
+    def tx(expr):
+        return r"\[" + expr + r"\]"
+    def ti(expr):
+        return r"\(" + expr + r"\)"
+    breg = B["regions"]
+    grp_line = " · ".join(f"{RLAB[r]} {len(breg[r]['groups'])}" for r in ("HY", "ACA", "HIP", "MOB"))
+    slide("bayes-modelo", "Complemento bayesiano · del multiplicador único a un efecto por tipo celular", f"""
+{eyebrow("Complemento bayesiano · 1 de 2 · modelo")}
+<div class="fx-two wide-left">
+<div class="fx-math">
+<p class="fx-mlab">Modelo determinista actual (pasos 3–4, sin cambios)</p>
+{tx(r"E^{\mathrm{esc}}_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\beta_g}\quad\Longleftrightarrow\quad \delta_{gk}=\beta_g\ \ \text{para todo tipo } k\text{, sin incertidumbre}")}
+<p class="fx-mlab">Mezcla: peso de cada tipo celular en la señal bulk del gen</p>
+{tx(r"w_{gk}=\frac{\pi_k\,\mu_{gk}}{\sum_{j}\pi_j\,\mu_{gj}}")}
+<p class="fx-mlab">Likelihood (linealización del log₂ de la mezcla)</p>
+{tx(r"\hat\beta_g\mid\delta_{g\cdot}\;\sim\;\mathcal N\!\Big(\sum_{k} w_{gk}\,\delta_{gk},\;s_g^{2}\Big)")}
+<p class="fx-mlab">Prior jerárquico</p>
+{tx(r"\delta_{gk}=\theta_g+u_{gk},\qquad \theta_g\sim\mathcal N(0,\tau^{2}),\qquad u_{gk}\sim\mathcal N(0,\sigma_u^{2}),\qquad \tau,\sigma_u\sim\mathrm{HalfNormal}(1)")}
+</div>
+<div class="fx-callout fx-bcall">
+<h3>Qué es cada término</h3>
+<ul class="fx-tight">
+<li>{ti(r"\hat\beta_g,\ s_g")}: log₂FC <b>MLE</b> y su error estándar (DESeq2 / limma) de cada contraste; no el valor regularizado.</li>
+<li>{ti(r"\pi_k")}: composición por <b>clase</b> celular de la región CCF; {ti(r"\mu_{{gk}}")}: conteo MERFISH medio del gen en la clase {c("Zhang2023")}.</li>
+<li>Clases con &lt; 1 % o &lt; 50 células se agrupan: {grp_line} grupos.</li>
+<li>{ti(r"\theta_g")}: efecto compartido del gen; {ti(r"u_{{gk}}")}: desviación propia del tipo.</li>
+<li>{ti(r"\tau,\ \sigma_u")}: en grilla de {B['config']['grid_points']}×{B['config']['grid_points']} puntos con prior semi-normal; se reportan también sus máximos de verosimilitud marginal.</li>
+</ul>
+{SIM}</div>
+</div>
+{srcline(script("simulate_bayesian_celltype.py"), f'<a href="{GH}results/bayesian_simulation/summary.json" target="_blank" rel="noopener"><code>results/bayesian_simulation/summary.json</code></a>')}
+""", f"""Este complemento no reemplaza el escenario determinista de los pasos 3 y 4, que se mantiene igual y sigue siendo la opción por defecto de los visores; lo agrega al lado. El escenario determinista asigna a todas las células de la región el mismo log2FC, sin incertidumbre. El modelo bayesiano se pregunta qué se puede decir de un efecto distinto por tipo celular a partir del mismo dato bulk. La señal bulk de un gen es una mezcla: cada tipo celular contribuye según cuántas células hay de ese tipo y cuánto expresa el gen. Esos pesos w se calculan del atlas MERFISH no expuesto. La observación es el log2FC MLE con su error estándar, y se modela como el promedio ponderado de los efectos por tipo. El prior separa un efecto compartido del gen, theta, de una desviación propia de cada tipo, u, con varianzas tau al cuadrado y sigma u al cuadrado que se estiman de todos los genes del contraste. Los grupos celulares son clases de la taxonomía del atlas; las clases muy pequeñas se agrupan, lo que deja {grp_line} grupos.""", cls="fx-wide")
+
+    comp = breg["ACA"]["composition"]
+    slide("bayes-posterior", "Complemento bayesiano · posterior e incertidumbre de la composición", f"""
+{eyebrow("Complemento bayesiano · 2 de 2 · inferencia")}
+<div class="fx-two wide-left">
+<div class="fx-math">
+<p class="fx-mlab">Verosimilitud marginal de los hiperparámetros</p>
+{tx(r"\hat\beta_g\sim\mathcal N(0,v_g),\qquad v_g=s_g^{2}+\tau^{2}+\sigma_u^{2}\,\lVert w_g\rVert^{2}")}
+<p class="fx-mlab">Posterior conjugada, cerrada, dado w</p>
+{tx(r"\mathbb E[\delta_{gk}\mid\hat\beta_g]=\frac{\tau^{2}+\sigma_u^{2}w_{gk}}{v_g}\,\hat\beta_g,\qquad \mathrm{Var}[\delta_{gk}\mid\hat\beta_g]=\tau^{2}+\sigma_u^{2}-\frac{(\tau^{2}+\sigma_u^{2}w_{gk})^{2}}{v_g}")}
+<p class="fx-mlab">Composición incierta: Dirichlet calibrada con varios donantes del atlas</p>
+{tx(r"\pi\sim\mathrm{Dir}\big(\alpha_0\,\hat p^{\,\mathrm{ABCA\text{-}2}}\big),\qquad \alpha_0+1=\frac{\sum_k\bar p_k(1-\bar p_k)}{\sum_k\big[\widehat{\mathrm{Var}}_{\mathrm{donantes}}(p_k)-\bar p_k(1-\bar p_k)/n\big]}")}
+<p class="fx-mlab">Integración Monte Carlo ({fmt(B['config']['n_draws'])} extracciones) y salidas</p>
+{tx(r"p(\delta_{gk}\mid\hat\beta)\approx\frac1D\sum_{d=1}^{D}\mathcal N\big(m^{(d)}_{gk},V^{(d)}_{gk}\big),\quad P(\delta_{gk}>0)=\frac1D\sum_{d}\Phi\!\Big(\tfrac{m^{(d)}_{gk}}{\sqrt{V^{(d)}_{gk}}}\Big),\quad \tilde E_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\mathbb E[\delta_{g,k(c)}]}")}
+</div>
+<div class="fx-callout fx-bcall">
+<h3>Cómo se calcula</h3>
+<ul class="fx-tight">
+<li>Cada extracción d combina una composición {ti(r"\pi^{{(d)}}")} y un par {ti(r"(\tau,\sigma_u)^{{(d)}}")} de su posterior en grilla.</li>
+<li>{ti(r"\alpha_0")} sale de la varianza entre los donantes Zhuang que cubren la región (p. ej. corteza: {len(comp['donors_used'])} donantes, {ti(r"\alpha_0")} ≈ {fmt(round(comp['alpha0_used']))}). Sensibilidad: {ti(r"\alpha_k=n_k+\tfrac12")}.</li>
+<li><b>Chequeo de recuperación</b>: se simulan δ conocidos, se genera {ti(r"\hat\beta")} con los {ti(r"s_g")} y w reales, se reajusta todo y se mide la cobertura del IC 95 %.</li>
+</ul>
+<p class="fx-small">Con una sola observación bulk por gen, {ti(r"u_{{gk}}")} está <b>poco identificado</b>: sólo lo mueven los pesos w.</p>
+{SIM}</div>
+</div>
+""", """Como todo es gaussiano, dado w la posterior es cerrada. La varianza marginal de cada log2FC observado suma el error de medición, la varianza compartida y la específica de tipo ponderada por la suma de pesos al cuadrado. Esa expresión es la que permite estimar tau y sigma u con todos los genes, y también muestra el límite del modelo: sigma u sólo se distingue de tau porque unos genes se concentran en un tipo y otros se reparten. La media posterior de delta para un tipo es el log2FC observado multiplicado por un factor de contracción que crece con el peso del tipo. La composición celular no se conoce sin error: se usa una Dirichlet centrada en la composición del donante ABCA-2 y con una concentración calibrada con la variación entre los donantes del atlas que cubren la misma región. Se integran ambas incertidumbres por Monte Carlo y se obtiene, para cada gen y tipo, la media, el intervalo de credibilidad del 95 por ciento y la probabilidad de aumento. Para cada célula, la expresión simulada es su conteo medido por dos elevado a la media posterior de su tipo. Por último, un chequeo con datos simulados mide si los intervalos cubren el valor verdadero el 95 por ciento de las veces.""", cls="fx-wide")
+
+    slide("formulas-metodo", "Fórmulas de los pasos 2 y 7", f"""
+{eyebrow("Metodología en fórmulas")}
+<div class="fx-two">
+<div class="fx-math">
+<p class="fx-mlab">Binomial negativa (DESeq2 {c("Love2014")}) y prueba de Wald</p>
+{tx(r"K_{gi}\sim\mathrm{NB}(\mu_{gi},\alpha_g),\quad \mu_{gi}=s_i\,q_{gi},\quad \log_2 q_{gi}=x_i^{\top}\beta_g,\qquad z_g=\frac{\hat\beta_g}{\mathrm{SE}(\hat\beta_g)}")}
+<p class="fx-mlab">Razón de verosimilitudes (ozono: global e interacciones)</p>
+{tx(r"\Lambda_g=2\big(\ell_g^{\mathrm{completo}}-\ell_g^{\mathrm{reducido}}\big)\;\sim\;\chi^{2}_{\Delta p}")}
+<p class="fx-mlab">t moderado de limma (miRNA) {c("Ritchie2015")}</p>
+{tx(r"\tilde t_g=\frac{\hat\beta_g}{\tilde s_g\sqrt{c_g}},\qquad \tilde s_g^{2}=\frac{d_0 s_0^{2}+d_g s_g^{2}}{d_0+d_g}")}
+<p class="fx-mlab">Benjamini–Hochberg por contraste {c("Benjamini1995")}</p>
+{tx(r"q_{(i)}=\min_{j\ge i}\ \min\!\Big(1,\ \frac{m}{j}\,p_{(j)}\Big)")}
+</div>
+<div class="fx-math">
+<p class="fx-mlab">Red inferida (paso 7): expresión basal estandarizada del conjunto G en el destino t</p>
+{tx(r"z_g(t)=\frac{\bar x_g(t)-\bar x_g^{\mathrm{cerebro}}}{\mathrm{sd}_g^{\mathrm{cerebro}}},\qquad V(t)=\frac{1}{|G|}\sum_{g\in G} z_g(t)")}
+<p class="fx-mlab">Puntuación ponderada por la proyección w (ipsi + contralateral) {c("Oh2014")}</p>
+{tx(r"S=\sum_{t} w(s,t)\,V(t)")}
+<p class="fx-mlab">Nula de permutación: {fmt(10000)} conjuntos emparejados por decil de expresión</p>
+{tx(r"p=\frac{1+\#\{b:\ S^{(b)}\ge S^{\mathrm{obs}}\}}{1+B},\qquad B=10\,000")}
+<p class="fx-small">Por destino se usa el mismo p con {ti(r"V(t)")} y BH entre destinos.</p>
+</div>
+</div>
+{srcline(script("analyze_hypothalamus.py", "analyze_ozone.R", "analyze_mirna.R", "analyze_network_inference.py"))}
+""", """Esta diapositiva escribe como fórmulas lo que los pasos 2 y 7 describen en texto. Para conteos, cada gen sigue un modelo binomial negativo con factores de tamaño por muestra y un modelo lineal en escala log2; la prueba de Wald divide el coeficiente por su error estándar. En ozono, además, se compara el modelo completo con modelos reducidos mediante razón de verosimilitudes. En miRNA, limma modera la varianza de cada gen con una varianza previa común. En todos los casos la corrección de Benjamini-Hochberg se aplica dentro de cada contraste. Para la red, la expresión basal de cada gen en cada destino se estandariza contra todo el cerebro, se promedia en el conjunto de genes afectados y se pondera por el volumen de proyección; la significancia se obtiene contra diez mil conjuntos aleatorios emparejados por nivel de expresión.""", cls="fx-wide")
+
     # 20 spatial ---------------------------------------------------------
     slide("espacial", "Integración espacial: dónde se expresan los genes afectados", f"""
 {eyebrow("Atlas MERFISH " + c("Zhang2023"))}
@@ -1119,6 +1212,74 @@ def build(S):
 </div>
 </div>
 """, """La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.""")
+
+    # Bayesian complement (results) ---------------------------------------
+    rows_b = ""
+    for x in B["contrasts"]:
+        h = x["hyper"]
+        rows_b += (f"<tr><td>{BLAB[x['key']]}</td><td>{x['genes']}</td><td>{x['groups']}</td>"
+                   f"<td>{dec(h['tau_post_median'],2)} <span class='fx-small'>[{dec(h['tau_post_95'][0],2)}–{dec(h['tau_post_95'][1],2)}]</span></td>"
+                   f"<td>{dec(h['sigma_u_post_median'],2)} <span class='fx-small'>[{dec(h['sigma_u_post_95'][0],2)}–{dec(h['sigma_u_post_95'][1],2)}]</span></td>"
+                   f"<td>{dec(x['median_abs_eta_over_abs_bhat'],2)}</td><td>{x['fdr_genes_in_panel']}</td><td>{x['eta_p95_genes']}</td></tr>")
+    aca_b = next(x for x in B["contrasts"] if x["key"] == "ACA|primary")
+    slide("bayes-comparacion", "Determinista frente a bayesiano: el efecto regional se contrae hacia 0", f"""
+{eyebrow("Complemento bayesiano · comparación")}
+<div class="fx-two">
+<div>
+<table class="fx-table compact fx-btab">
+<thead><tr><th>Contraste</th><th>Genes</th><th>Grupos</th><th>τ (IC 95 %)</th><th>σ<sub>u</sub> (IC 95 %)</th><th>|E[η]| / |β̂|</th><th>FDR &lt; 0,05</th><th>P(η&gt;0) &gt; 0,975 o &lt; 0,025</th></tr></thead>
+<tbody>{rows_b}</tbody></table>
+
+</div>
+<div><div class="fx-controls"><label>Contraste <select id="bayes-select"></select></label></div><div class="fx-plot" id="plot-bayes" style="height:470px"></div><p class="fx-cap">Cada punto, un gen del panel: log₂FC MLE (x) frente a la media posterior del efecto regional η (y) con su IC 95 %. Línea discontinua: identidad (escenario determinista).</p><p class="fx-small">{ti(r"\eta_g=\sum_k w_{{gk}}\delta_{{gk}}")}: efecto regional implícito. |E[η]|/|β̂|: mediana de la contracción. Determinista: {ti(r"\delta_{{gk}}=\hat\beta_g")} para todo k (razón 1, sin intervalo por tipo).</p></div>
+</div>
+""", f"""Esta comparación muestra qué cambia al pasar del escenario determinista al bayesiano. En el determinista, el efecto de cada tipo celular es exactamente el log2FC observado. En el bayesiano, el efecto regional implícito, eta, se contrae hacia cero en proporción al ruido de cada gen y a la dispersión de efectos de todo el contraste: la mediana de la razón es {dec(aca_b['median_abs_eta_over_abs_bhat'],2)} en corteza y mucho menor en los estratos de ozono sin señal, donde tau es casi cero y todo se contrae. Los genes con evidencia fuerte por FDR siguen siendo los que el modelo bayesiano separa de cero. La tabla da tau y sigma u con su intervalo de credibilidad: en corteza la heterogeneidad específica de tipo es mayor que la compartida, pero en la mayoría de los contrastes sigma u es compatible con cero.""", cls="fx-wide")
+
+    rows_t = ""
+    for x in B["contrasts"]:
+        if x["pairs_p_gt_095"] + x["pairs_p_lt_005"] == 0:
+            continue
+        doms = ", ".join(f"{g} ({n})" for g, n in x["strong_groups"][:3])
+        rows_t += (f"<tr><td>{BLAB[x['key']]}</td><td>{x['pairs_p_gt_095']}</td><td>{x['pairs_p_lt_005']}</td>"
+                   f"<td>{x['genes_with_any_strong_type']}</td><td>{x['genes_strong_in_all_types']}</td><td class='fx-small'>{doms}</td></tr>")
+    zero_b = [BLAB[x["key"]] for x in B["contrasts"] if x["pairs_p_gt_095"] + x["pairs_p_lt_005"] == 0]
+    fos = B["fosb"]
+    slide("bayes-tipos", "Tipos celulares con P(δ > 0) > 0,95 o < 0,05: los decide el peso, no el dato", f"""
+{eyebrow("Complemento bayesiano · por tipo celular")}
+<div class="fx-two">
+<div>
+<table class="fx-table compact fx-btab">
+<thead><tr><th>Contraste</th><th>Pares gen×tipo P&gt;0,95</th><th>P&lt;0,05</th><th>Genes</th><th>…en todos los tipos</th><th>Grupos más frecuentes (pares)</th></tr></thead>
+<tbody>{rows_t}</tbody></table>
+<p class="fx-small">Sin ningún par: {", ".join(zero_b)}.</p>
+
+</div>
+<div><div class="fx-shots">{shot("3d_10_corteza_Fosb_bayes_media", "Corteza cingulada · <i>Fosb</i> · media posterior por tipo", f"IT-ET Glut (w = {dec(fos['w'],2)}): E[δ] = {dec(fos['mean'],2)} [{dec(fos['lo'],2)}, {dec(fos['hi'],2)}]; resto de los tipos ≈ {dec(fos['other'],2)}, con IC que incluyen 0. Escala divergente centrada en 0.", M + " " + SIM, cls="big")}</div>
+<ul class="fx-tight fx-bnote">
+<li>La fracción de la varianza a priori de {ti(r"u_{{gk}}")} que explican los datos es de <b>{dec(100*B['u_red_max_mean'],1)} %</b> como máximo (media por contraste): la parte específica de tipo casi no se aprende.</li>
+<li>Por eso P(δ&gt;0) extrema aparece en el tipo con <b>mayor peso</b> w (en corteza, glutamatérgicas IT-ET): reasigna la señal bulk, no demuestra respuesta de ese tipo.</li>
+</ul>
+</div>
+</div>
+""", f"""Esta diapositiva responde qué tipos celulares quedan con probabilidad posterior extrema de aumento o disminución. Hay pares gen por tipo con P mayor que 0,95 o menor que 0,05 en varios contrastes, pero hay que leerlos con cuidado. Los datos sólo informan de una pequeñísima fracción de la varianza a priori de la desviación específica de tipo. En la práctica, la probabilidad extrema aparece en el tipo celular que domina la expresión del gen en el atlas, como las neuronas glutamatérgicas IT-ET para Fosb en corteza: el modelo atribuye la señal bulk a quien más contribuye a ella, que es una consecuencia de los pesos y no una medición de qué célula respondió. En los estratos de ozono sin señal ningún par alcanza esos umbrales. La captura muestra Fosb: el visor colorea cada célula por la media posterior de su tipo, en una escala divergente.""", cls="fx-wide")
+
+    ov = B["recovery"]["overall"]
+    slide("bayes-recuperacion", "Chequeo de recuperación: cobertura de los intervalos del 95 %", f"""
+{eyebrow("Complemento bayesiano · validación con datos simulados")}
+<div class="fx-two wide-right">
+<div>
+<div class="fx-stat fx-bstat"><b>{dec(100*ov['well_specified']['coverage_delta'],1)}&nbsp;%</b><span>cobertura media del IC 95 % de δ<sub>gk</sub> cuando los datos siguen el modelo</span></div>
+<div class="fx-stat fx-bstat"><b>{dec(100*ov['sparse_type_specific']['coverage_delta'],1)}&nbsp;%</b><span>con efecto concentrado en un solo tipo (modelo mal especificado)</span></div>
+<ul class="fx-tight">
+<li>Efecto regional η: {dec(100*ov['well_specified']['coverage_eta'],1)} % y {dec(100*ov['sparse_type_specific']['coverage_eta'],1)} %.</li>
+<li>Intervalo determinista {ti(r"\hat\beta_g\pm1{{,}}96\,s_g")} aplicado a cada tipo: {dec(100*ov['well_specified']['coverage_deterministic_wald'],1)} % y {dec(100*ov['sparse_type_specific']['coverage_deterministic_wald'],1)} %.</li>
+<li>Error cuadrático medio de δ: bayesiano {dec(ov['well_specified']['rmse_bayes'],3)} frente a determinista {dec(ov['well_specified']['rmse_deterministic'],3)} (modelo correcto).</li>
+</ul>
+<p class="fx-small">{B['config']['recovery_replicates']} réplicas por contraste y escenario; δ, π y β̂ simulados con los τ, σ<sub>u</sub>, s<sub>g</sub> y pesos reales; reajuste completo. Cobertura &gt; 95 % donde τ ≈ 0: intervalos conservadores.</p>
+</div>
+<div><div class="fx-plot" id="plot-bayes-cov" style="height:540px"></div><p class="fx-cap">Cobertura del IC 95 % de δ por contraste. Línea: 0,95 nominal.</p></div>
+</div>
+""", """El chequeo de recuperación simula efectos verdaderos conocidos con los mismos errores estándar, pesos y composición incierta de cada contraste, genera log2FC observados, vuelve a ajustar todo el procedimiento, incluidos los hiperparámetros, y cuenta cuántas veces el intervalo del 95 por ciento contiene el valor verdadero. Se prueban dos escenarios: uno que sigue el modelo y otro deliberadamente mal especificado, con el efecto concentrado en un solo tipo celular. La cobertura bayesiana queda cerca del 95 por ciento nominal, y por encima en los estratos sin señal, donde los intervalos son conservadores. En cambio, aplicar el intervalo determinista a cada tipo celular, como si todos tuvieran el mismo efecto, cubre mucho menos cuando hay heterogeneidad entre tipos. Es decir: el modelo bayesiano es honesto sobre su incertidumbre, aunque no aprenda mucho sobre los tipos individuales.""", cls="fx-wide")
 
     # 23 viewers ---------------------------------------------------------
     slide("visores", "Visores 3D", f"""
@@ -1178,8 +1339,9 @@ def build(S):
 <div class="fx-lim"><h3>Atlas sin exposición</h3><p>Un donante macho no expuesto; panel de 1.122 genes; conectividad de ratones silvestres no expuestos.</p></div>
 <div class="fx-lim"><h3>Insumos incompletos</h3><p>Hipotálamo: sin factores RUVg; corteza: sexo no informado y marcadores Y discordantes; NO₂: sin datos por muestra.</p></div>
 <div class="fx-lim"><h3>Tejido bulk</h3><p>Cambios de composición celular y de regulación no pueden separarse.</p></div>
+<div class="fx-lim"><h3>Identificabilidad (bayesiano)</h3><p>Una observación bulk por gen: el efecto por tipo celular apenas se aprende (≤ {dec(100*S['bayes']['u_red_max_mean'],1)} % de su varianza a priori) y lo ordenan los pesos del atlas no expuesto.</p></div>
 </div>
-""", """Las limitaciones son estructurales de los datos públicos disponibles y no se resuelven con más análisis de los mismos archivos. Las más importantes para la discusión: tamaño muestral, confusión dosis-lote en bulbo olfatorio, el descarte de GSE292770 por confusión técnica y que todas las referencias espaciales son de animales no expuestos.""")
+""", """Las limitaciones son estructurales de los datos públicos disponibles y no se resuelven con más análisis de los mismos archivos. El complemento bayesiano lo hace explícito: con una sola observación bulk por gen, la parte del efecto específica de cada tipo celular está casi sin identificar y queda determinada por los pesos del atlas. Las más importantes para la discusión: tamaño muestral, confusión dosis-lote en bulbo olfatorio, el descarte de GSE292770 por confusión técnica y que todas las referencias espaciales son de animales no expuestos.""")
 
     # 27 cannot conclude --------------------------------------------------
     slide("no-concluir", "Lo que NO se puede concluir", f"""
@@ -1311,6 +1473,7 @@ format:
     css:
       - ../assets/defense-slides/defense.css
       - ../assets/findings-slides/findings.css
+      - ../assets/katex/katex.min.css
     width: 1600
     height: 900
     margin: 0.04
@@ -1336,6 +1499,9 @@ format:
         <script src="../assets/viewer/plotly.min.js"></script>
         <script src="../assets/findings-slides/findings-data.js"></script>
         <script src="../assets/findings-slides/findings.js"></script>
+        <script src="../assets/katex/katex.min.js"></script>
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+        <script>renderMathInElement(document.querySelector(".reveal .slides"),{{delimiters:[{{left:"\\\\[",right:"\\\\]",display:true}},{{left:"\\\\(",right:"\\\\)",display:false}}],throwOnError:true}});</script>
 execute:
   echo: false
   eval: false
@@ -1364,6 +1530,40 @@ def example_multipliers():
         out[symbol] = dict(mult=2 ** row.log2FoldChange_shrunk,
                            lo=2 ** (row.log2FoldChange - 1.96 * row.lfcSE),
                            hi=2 ** (row.log2FoldChange + 1.96 * row.lfcSE))
+    return out
+
+
+def bayes_stats():
+    """Frozen outputs of scripts/simulate_bayesian_celltype.py (no model is refitted here)."""
+    B = J("results/bayesian_simulation/summary.json")
+    if not B.get("complete") or "recovery" not in B:
+        raise ValueError("Run scripts/simulate_bayesian_celltype.py without --skip-recovery first")
+    t = T("results/bayesian_simulation/posterior_gene_by_celltype.tsv.gz")
+    for x in B["contrasts"]:
+        s = t[(t.contrast == x["key"]) & ((t.P_gt0 > .95) | (t.P_gt0 < .05))]
+        x["strong_groups"] = list(s.group.value_counts().items())
+    B["u_red_max_mean"] = max(x["mean_u_variance_reduction"] for x in B["contrasts"])
+    f = t[(t.contrast == "ACA|primary") & (t.symbol == "Fosb")].set_index("group")
+    top = f.w.idxmax()
+    assert top == "01 IT-ET Glut", top
+    B["fosb"] = dict(w=f.at[top, "w"], mean=f.at[top, "mean"], lo=f.at[top, "lo95"], hi=f.at[top, "hi95"],
+                     other=f.drop(top)["mean"].median())
+    return B
+
+
+def bayes_chart(B):
+    g = T("results/bayesian_simulation/posterior_regional_by_gene.tsv.gz")
+    out = {"order": [x["key"] for x in B["contrasts"]], "label": {}, "genes": {}}
+    for key in out["order"]:
+        d = g[g.contrast == key]
+        out["genes"][key] = {"g": d.symbol.tolist(), "b": d.bhat_MLE.round(3).tolist(), "e": d.eta_mean.round(3).tolist(),
+                             "lo": d.eta_lo95.round(3).tolist(), "hi": d.eta_hi95.round(3).tolist(),
+                             "q": [None if not np.isfinite(v) else float(f"{v:.3g}") for v in d.padj]}
+    rec = pd.DataFrame(B["recovery"]["by_contrast"])
+    out["cov"] = {sc: [float(rec[(rec.contrast == k) & (rec.scenario == sc)].coverage_delta.iloc[0]) for k in out["order"]]
+                  for sc in ("well_specified", "sparse_type_specific")}
+    out["cov_det"] = {sc: [float(rec[(rec.contrast == k) & (rec.scenario == sc)].coverage_deterministic_wald.iloc[0]) for k in out["order"]]
+                      for sc in ("well_specified", "sparse_type_specific")}
     return out
 
 
@@ -1457,6 +1657,7 @@ def stats():
         ACA=J("results/spatial_cortex/summary.json")["exact_Ensembl_ID_matches"],
         HIP=J("results/spatial_hippocampus/summary.json")["genes_matched_to_ozone_fit"],
         MOB=J("results/spatial_olfactory/summary.json")["genes_matched_to_bulk_fit"])
+    S["bayes"] = bayes_stats()
     S["examples"] = example_multipliers()
     S["captures"] = captures()
     S["commit"] = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
@@ -1510,7 +1711,7 @@ def main():
     ]
     rep = S["rep"]
     data = dict(workflow=S["workflow"], overview=overview, volcano=vol, forest=forest, aca_top=aca_top, ryr3=ryr3, mob=mob,
-                gse292770=qc, network=network,
+                gse292770=qc, network=network, bayes=dict(bayes_chart(S["bayes"]), labels=BLAB),
                 ozone=dict(labels=["3 m · APOE3", "3 m · APOE4", "17 m · APOE3", "17 m · APOE4"],
                            up=[o3c[k]["up_fdr_005"] for k in ("M3_E3_O3_vs_FA", "M3_E4_O3_vs_FA", "M17_E3_O3_vs_FA", "M17_E4_O3_vs_FA")],
                            down=[o3c[k]["down_fdr_005"] for k in ("M3_E3_O3_vs_FA", "M3_E4_O3_vs_FA", "M17_E3_O3_vs_FA", "M17_E4_O3_vs_FA")]),

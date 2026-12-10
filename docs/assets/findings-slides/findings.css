@@ -257,3 +257,18 @@ body[data-defense-dark=true] .reveal .slide-number { color: #cce3fd; }
 .reveal .fx-excl.ok { border-left: 6px solid #0aac23; }
 .reveal .fx-grid3.big .fx-card .fx-tight li, .reveal .fx-grid3.big .fx-card p { font-size: 25px; }
 .reveal .fx-grid3.big .fx-card p.fx-small { font-size: 21px; }
+
+/* Bayesian complement: rendered formulas (KaTeX, offline copy in docs/assets/katex) */
+.reveal .fx-math { background: #f6f9fd; border: 1px solid var(--def-line); border-radius: 10px; padding: 10px 18px; }
+.reveal .fx-math .fx-mlab { font-size: 18px; color: var(--def-muted); text-transform: uppercase; letter-spacing: .04em; margin: 10px 0 0; }
+.reveal .fx-math .katex-display { margin: 6px 0 8px; font-size: 24px; overflow-x: auto; overflow-y: hidden; }
+.reveal .fx-callout .katex, .reveal .fx-small .katex, .reveal .fx-tight .katex { font-size: 1em; }
+.reveal table.fx-table.fx-btab th { text-transform: none; letter-spacing: 0; font-size: 16px; padding: 4px 6px; }
+.reveal table.fx-table.fx-btab td { font-size: 17px; padding: 4px 6px; line-height: 1.25; }
+.reveal table.fx-table.fx-btab td .fx-small { font-size: 14px; }
+.reveal .fx-callout.fx-bcall { font-size: 19px; }
+.reveal .fx-callout.fx-bcall .fx-tight li { font-size: 20px; margin-bottom: 5px; }
+.reveal .fx-two .fx-shots .fx-shot.big img { max-height: 330px; }
+.reveal .fx-tight.fx-bnote li { font-size: 21px; }
+.reveal .katex .accent { color: inherit; background: none; font-weight: inherit; }
+.reveal .fx-stat.fx-bstat b { font-size: 60px; white-space: nowrap; }

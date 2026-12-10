@@ -1,0 +1,26 @@
+donor compositions …
+  donor Zhuang-ABCA-1: 2,616,328 registered cells
+  donor Zhuang-ABCA-2: 1,056,520 registered cells
+  donor Zhuang-ABCA-3: 1,566,842 registered cells
+  donor Zhuang-ABCA-4: 162,361 registered cells
+region HY
+  HY|primary: G=1003 K=11 tau=0.282 sigma_u=0.070 pairs>0.95=2 <0.05=71 u-red=0.0009
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.978, 'well_specified': 0.99}, 'coverage_eta': {'sparse_type_specific': 0.948, 'well_specified': 0.951}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.946, 'well_specified': 0.945}}
+region ACA
+  ACA|primary: G=916 K=9 tau=0.064 sigma_u=0.241 pairs>0.95=54 <0.05=47 u-red=0.0469
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.983, 'well_specified': 0.935}, 'coverage_eta': {'sparse_type_specific': 0.951, 'well_specified': 0.947}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.945, 'well_specified': 0.663}}
+region HIP
+  HIP|M3_E3: G=1008 K=8 tau=0.010 sigma_u=0.017 pairs>0.95=0 <0.05=0 u-red=0.0004
+   recovery: {'coverage_delta': {'sparse_type_specific': 1.0, 'well_specified': 1.0}, 'coverage_eta': {'sparse_type_specific': 1.0, 'well_specified': 1.0}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.953, 'well_specified': 0.947}}
+  HIP|M3_E4: G=1008 K=8 tau=0.212 sigma_u=0.226 pairs>0.95=10 <0.05=20 u-red=0.0134
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.976, 'well_specified': 0.944}, 'coverage_eta': {'sparse_type_specific': 0.947, 'well_specified': 0.944}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.945, 'well_specified': 0.894}}
+  HIP|M17_E3: G=1008 K=8 tau=0.023 sigma_u=0.052 pairs>0.95=0 <0.05=0 u-red=0.0018
+   recovery: {'coverage_delta': {'sparse_type_specific': 1.0, 'well_specified': 0.986}, 'coverage_eta': {'sparse_type_specific': 1.0, 'well_specified': 0.991}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.949, 'well_specified': 0.949}}
+  HIP|M17_E4: G=1008 K=8 tau=0.178 sigma_u=0.060 pairs>0.95=18 <0.05=45 u-red=0.0024
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.985, 'well_specified': 0.979}, 'coverage_eta': {'sparse_type_specific': 0.951, 'well_specified': 0.944}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.942, 'well_specified': 0.946}}
+region MOB
+  MOB|PM3_vs_Ctrl_batch1: G=886 K=8 tau=0.037 sigma_u=0.111 pairs>0.95=18 <0.05=8 u-red=0.0275
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.979, 'well_specified': 0.938}, 'coverage_eta': {'sparse_type_specific': 0.953, 'well_specified': 0.948}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.946, 'well_specified': 0.856}}
+  MOB|PM10_vs_Ctrl_batch2: G=933 K=8 tau=0.198 sigma_u=0.086 pairs>0.95=75 <0.05=72 u-red=0.0080
+   recovery: {'coverage_delta': {'sparse_type_specific': 0.964, 'well_specified': 0.959}, 'coverage_eta': {'sparse_type_specific': 0.942, 'well_specified': 0.946}, 'coverage_deterministic_wald': {'sparse_type_specific': 0.938, 'well_specified': 0.927}}
+done in 310.7 s

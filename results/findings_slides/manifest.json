@@ -1,7 +1,7 @@
 {
   "built": "2026-12-09",
   "language": "es",
-  "slides": 50,
+  "slides": 56,
   "slide_ids": [
     "title-slide",
     "guia",
@@ -25,6 +25,9 @@
     "modelos-5-tractos",
     "modelos-6-conectividad",
     "modelos-7-red",
+    "formulas-metodo",
+    "bayes-modelo",
+    "bayes-posterior",
     "sec-resultados",
     "panorama",
     "volcan",
@@ -38,6 +41,9 @@
     "espacial",
     "tractos",
     "red",
+    "bayes-comparacion",
+    "bayes-tipos",
+    "bayes-recuperacion",
     "descartados",
     "visores",
     "sec-conclusiones",
@@ -278,6 +284,18 @@
       "sha256": "0e82fe3ca922b3a12af4a562d9ec25dda27f4cfd19d31032f49d459466858623"
     },
     {
+      "path": "results/bayesian_simulation/posterior_gene_by_celltype.tsv.gz",
+      "sha256": "e7b8a47536f890e85ba13605fa21ee5792d4259ec170a2005fb563024c00e098"
+    },
+    {
+      "path": "results/bayesian_simulation/posterior_regional_by_gene.tsv.gz",
+      "sha256": "aa5e858390ecf9d1dc1770029f79bb66c08715f3382b19c01d5b45a540e54b0e"
+    },
+    {
+      "path": "results/bayesian_simulation/summary.json",
+      "sha256": "530ae806b706d20f3f9563e1f671108f99eaa629e6b868b6b678ec968bc46e91"
+    },
+    {
       "path": "results/cortex/DE_PM_vs_PBS.tsv",
       "sha256": "83f4a885a8ff58b69203f7f035dda49ef06eae747089a3f521ad736e44aedc4a"
     },
@@ -326,8 +344,16 @@
       "sha256": "91859786ad7612d23d397051a1b09a3c5e50140b83c978a8fe4764080f8cc340"
     },
     {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_10_corteza_Fosb_bayes_media.png",
+      "sha256": "6966da33439755e50a33a422a0839a9af78d7da213a3107a5f096d0a8335f578"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_11_corteza_Fosb_bayes_prob.png",
+      "sha256": "62951dbd6a0f8a9789f890a21a629d68c7bc55cd4497c0d55e5caa70f20b6ffc"
+    },
+    {
       "path": "results/findings_slides/captures_3d_hidezero/captures_3d.json",
-      "sha256": "2164a17534ac318f2a0f763aa0ca733e33b12724e302c49d7f80a67df43ca76c"
+      "sha256": "43f022873bdf010bc2a24cf762254ad111d954ebae51b07ec786c1d10edbb200"
     },
     {
       "path": "results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv",
@@ -435,5 +461,5 @@
     }
   ],
   "scientific_models_refitted": false,
-  "base_commit": "06670a9"
+  "base_commit": "555c83f"
 }

@@ -273,6 +273,44 @@
         { type: "scatter", mode: "markers", name: "Observado", y: n.label, x: n.obs, marker: { color: C.orange, size: 16, symbol: "diamond", line: { color: "#fff", width: 1 } }, text: n.label.map(function (l, i) { return l + "<br>observado " + n.obs[i] + "<br>p permutación = " + n.p[i]; }), hoverinfo: "text" }
       ], base({ margin: { l: 230, r: 20, t: 30, b: 60 }, xaxis: { title: { text: "vulnerabilidad ponderada (unidades z)" }, zeroline: true, zerolinecolor: C.zero, gridcolor: C.grid }, legend: { orientation: "h", x: .5, xanchor: "center", y: 1.1 } }));
     },
+    "plot-bayes": function () {
+      var B = D.bayes, sel = document.getElementById("bayes-select");
+      if (!sel.options.length) {
+        B.order.forEach(function (k) { sel.appendChild(el("option", { value: k }, B.labels[k])); });
+        sel.value = "ACA|primary";
+        sel.addEventListener("change", draw);
+      }
+      function draw() {
+        var g = B.genes[sel.value], sig = { x: [], y: [], lo: [], hi: [], t: [] }, ns = { x: [], y: [], lo: [], hi: [], t: [] };
+        for (var i = 0; i < g.g.length; i++) {
+          var tgt = g.q[i] !== null && g.q[i] < 0.05 ? sig : ns;
+          tgt.x.push(g.b[i]); tgt.y.push(g.e[i]); tgt.lo.push(g.e[i] - g.lo[i]); tgt.hi.push(g.hi[i] - g.e[i]);
+          tgt.t.push("<b>" + g.g[i] + "</b><br>log2FC MLE " + g.b[i] + "<br>E[η] " + g.e[i] + " [" + g.lo[i] + ", " + g.hi[i] + "]<br>q = " + g.q[i]);
+        }
+        var lim = Math.max.apply(null, g.b.map(Math.abs).concat(g.hi.map(Math.abs), g.lo.map(Math.abs))) * 1.05;
+        plot("plot-bayes", [
+          { type: "scattergl", mode: "markers", name: "FDR ≥ 0,05", x: ns.x, y: ns.y, text: ns.t, hoverinfo: "text", marker: { color: C.ns, size: 6 } },
+          { type: "scatter", mode: "markers", name: "FDR < 0,05", x: sig.x, y: sig.y, text: sig.t, hoverinfo: "text",
+            error_y: { type: "data", symmetric: false, array: sig.hi, arrayminus: sig.lo, color: C.grey, thickness: 1.2, width: 0 },
+            marker: { size: 10, color: sig.y.map(function (v) { return v > 0 ? C.up : C.down; }), line: { color: "#fff", width: 1 } } },
+          { type: "scatter", mode: "lines", name: "determinista (δ = β̂)", x: [-lim, lim], y: [-lim, lim], line: { color: C.muted, dash: "dash", width: 1.5 }, hoverinfo: "skip" }
+        ], base({ xaxis: { title: { text: "log2FC MLE (β̂)" }, range: [-lim, lim], gridcolor: C.grid, zerolinecolor: C.zero },
+                  yaxis: { title: { text: "media posterior de η" }, range: [-lim, lim], gridcolor: C.grid, zerolinecolor: C.zero },
+                  legend: { orientation: "h", x: 0, y: 1.08 } }));
+      }
+      draw();
+    },
+    "plot-bayes-cov": function () {
+      var B = D.bayes, lab = B.order.map(function (k) { return B.labels[k]; });
+      plot("plot-bayes-cov", [
+        { type: "bar", orientation: "h", name: "bayesiano · datos según el modelo", y: lab, x: B.cov.well_specified, marker: { color: C.blue }, hovertemplate: "%{y}<br>cobertura %{x:.3f}<extra></extra>" },
+        { type: "bar", orientation: "h", name: "bayesiano · efecto en un solo tipo", y: lab, x: B.cov.sparse_type_specific, marker: { color: C.orange }, hovertemplate: "%{y}<br>cobertura %{x:.3f}<extra></extra>" },
+        { type: "bar", orientation: "h", name: "determinista β̂ ± 1,96 s · datos según el modelo", y: lab, x: B.cov_det.well_specified, marker: { color: C.grey }, hovertemplate: "%{y}<br>cobertura %{x:.3f}<extra></extra>" }
+      ], base({ barmode: "group", margin: { l: 260, r: 24, t: 120, b: 60 }, yaxis: { autorange: "reversed", gridcolor: C.grid },
+                xaxis: { title: { text: "cobertura del IC 95 % de δ" }, range: [0, 1.02], gridcolor: C.grid },
+                shapes: [{ type: "line", x0: .95, x1: .95, y0: -0.5, y1: lab.length - 0.5, line: { color: C.ink, dash: "dot", width: 1.5 } }],
+                legend: { orientation: "h", x: 0, y: 1.25 } }));
+    },
     "plot-gse292770": function () {
       var q = D.gse292770;
       plot("plot-gse292770", [{ type: "bar", x: q.sample, y: q.f, marker: { color: q.sample.map(function (s) { return /^PM/.test(s) ? C.orange : C.blue; }) }, text: q.f.map(function (f) { return f.toFixed(2).replace(".", ","); }), textposition: "outside", hovertemplate: "%{x}<br>fracción asignada %{y}<extra></extra>" }],

@@ -66,6 +66,14 @@ CAPTURES = [
     dict(name="3d_09_bulbo_10mgkg_Gfap_cerebro", page="assets/viewer-olfactory/index-es.html",
          gene="Gfap", contrast="10", state={"focus": "brain", "tracts": "region", "streamlines": "region"},
          crop="plots", nature="medido + simulado + tractos CCF + conectividad Allen (1 experimento MOB)"),
+    # Bayesian cell-type layer (scripts/simulate_bayesian_celltype.py); added next to the deterministic
+    # captures above, which are unchanged. Capture with --only bayes.
+    dict(name="3d_10_corteza_Fosb_bayes_media", page="assets/viewer-cortex/index-es.html",
+         gene="Fosb", state={"scenario": "bayes_mean", "focus": "hypothalamus", "tracts": "none", "streamlines": "none"},
+         crop="plots", nature="medido (referencia) + simulado bayesiano (media posterior de δ por tipo celular)"),
+    dict(name="3d_11_corteza_Fosb_bayes_prob", page="assets/viewer-cortex/index-es.html",
+         gene="Fosb", state={"scenario": "bayes_prob", "focus": "hypothalamus", "tracts": "none", "streamlines": "none"},
+         crop="plots", nature="medido (referencia) + simulado bayesiano (P(δ > 0) por tipo celular)"),
 ]
 
 

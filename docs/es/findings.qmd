@@ -12,6 +12,7 @@ format:
     css:
       - ../assets/defense-slides/defense.css
       - ../assets/findings-slides/findings.css
+      - ../assets/katex/katex.min.css
     width: 1600
     height: 900
     margin: 0.04
@@ -37,6 +38,9 @@ format:
         <script src="../assets/viewer/plotly.min.js"></script>
         <script src="../assets/findings-slides/findings-data.js"></script>
         <script src="../assets/findings-slides/findings.js"></script>
+        <script src="../assets/katex/katex.min.js"></script>
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+        <script>renderMathInElement(document.querySelector(".reveal .slides"),{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:true});</script>
 execute:
   echo: false
   eval: false
@@ -429,6 +433,102 @@ Sexto paso: la conectividad. Se usan experimentos de trazado anterógrado del Al
 Séptimo y último paso: la red inferida, que es la capa más alejada del dato y la que más cuidado requiere al presentar. Para cada región fuente se combina cuánto proyecta a cada destino, w, con cuánto se expresan basalmente allí los genes afectados por la exposición, V. La pregunta es si los destinos de la proyección expresan esos genes más de lo esperado por azar, y se contesta con diez mil conjuntos aleatorios del mismo tamaño emparejados por nivel de expresión. La respuesta es que no: ningún conjunto llega a p menor que 0,05, los valores más bajos son 0,055 en corteza y 0,059 en bulbo con 10 mg/kg, y al excluir la propia región fuente suben a alrededor de 0,4, lo que indica que gran parte del peso estaba dentro de la región de origen. Es explícitamente una herramienta de generación de hipótesis.
 :::
 
+## Fórmulas de los pasos 2 y 7 {#formulas-metodo .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">4 · Metodología</span> · Metodología en fórmulas <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 1: Reanalizar de forma reproducible">OE1</span><span class="fx-oe" title="Objetivo específico 5: Inferir redes potencialmente afectadas">OE5</span></div>
+<div class="fx-two">
+<div class="fx-math">
+<p class="fx-mlab">Binomial negativa (DESeq2 <span class="cite-group">[<a class="cite" href="https://doi.org/10.1186/s13059-014-0550-8" target="_blank" rel="noopener" data-full="Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15:550.">26</a>]</span>) y prueba de Wald</p>
+\[K_{gi}\sim\mathrm{NB}(\mu_{gi},\alpha_g),\quad \mu_{gi}=s_i\,q_{gi},\quad \log_2 q_{gi}=x_i^{\top}\beta_g,\qquad z_g=\frac{\hat\beta_g}{\mathrm{SE}(\hat\beta_g)}\]
+<p class="fx-mlab">Razón de verosimilitudes (ozono: global e interacciones)</p>
+\[\Lambda_g=2\big(\ell_g^{\mathrm{completo}}-\ell_g^{\mathrm{reducido}}\big)\;\sim\;\chi^{2}_{\Delta p}\]
+<p class="fx-mlab">t moderado de limma (miRNA) <span class="cite-group">[<a class="cite" href="https://doi.org/10.1093/nar/gkv007" target="_blank" rel="noopener" data-full="Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43(7):e47.">32</a>]</span></p>
+\[\tilde t_g=\frac{\hat\beta_g}{\tilde s_g\sqrt{c_g}},\qquad \tilde s_g^{2}=\frac{d_0 s_0^{2}+d_g s_g^{2}}{d_0+d_g}\]
+<p class="fx-mlab">Benjamini–Hochberg por contraste <span class="cite-group">[<a class="cite" href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" target="_blank" rel="noopener" data-full="Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc B. 1995;57(1):289–300.">28</a>]</span></p>
+\[q_{(i)}=\min_{j\ge i}\ \min\!\Big(1,\ \frac{m}{j}\,p_{(j)}\Big)\]
+</div>
+<div class="fx-math">
+<p class="fx-mlab">Red inferida (paso 7): expresión basal estandarizada del conjunto G en el destino t</p>
+\[z_g(t)=\frac{\bar x_g(t)-\bar x_g^{\mathrm{cerebro}}}{\mathrm{sd}_g^{\mathrm{cerebro}}},\qquad V(t)=\frac{1}{|G|}\sum_{g\in G} z_g(t)\]
+<p class="fx-mlab">Puntuación ponderada por la proyección w (ipsi + contralateral) <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/nature13186" target="_blank" rel="noopener" data-full="Oh SW, Harris JA, Ng L, et al. A mesoscale connectome of the mouse brain. Nature. 2014;508:207–214.">25</a>]</span></p>
+\[S=\sum_{t} w(s,t)\,V(t)\]
+<p class="fx-mlab">Nula de permutación: 10.000 conjuntos emparejados por decil de expresión</p>
+\[p=\frac{1+\#\{b:\ S^{(b)}\ge S^{\mathrm{obs}}\}}{1+B},\qquad B=10\,000\]
+<p class="fx-small">Por destino se usa el mismo p con \(V(t)\) y BH entre destinos.</p>
+</div>
+</div>
+<p class="fx-src"><span>Fuente y código</span> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_hypothalamus.py" target="_blank" rel="noopener"><code>analyze_hypothalamus.py</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_ozone.R" target="_blank" rel="noopener"><code>analyze_ozone.R</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_mirna.R" target="_blank" rel="noopener"><code>analyze_mirna.R</code></a> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/analyze_network_inference.py" target="_blank" rel="noopener"><code>analyze_network_inference.py</code></a></p>
+```
+
+::: {.notes}
+Esta diapositiva escribe como fórmulas lo que los pasos 2 y 7 describen en texto. Para conteos, cada gen sigue un modelo binomial negativo con factores de tamaño por muestra y un modelo lineal en escala log2; la prueba de Wald divide el coeficiente por su error estándar. En ozono, además, se compara el modelo completo con modelos reducidos mediante razón de verosimilitudes. En miRNA, limma modera la varianza de cada gen con una varianza previa común. En todos los casos la corrección de Benjamini-Hochberg se aplica dentro de cada contraste. Para la red, la expresión basal de cada gen en cada destino se estandariza contra todo el cerebro, se promedia en el conjunto de genes afectados y se pondera por el volumen de proyección; la significancia se obtiene contra diez mil conjuntos aleatorios emparejados por nivel de expresión.
+:::
+
+## Complemento bayesiano · del multiplicador único a un efecto por tipo celular {#bayes-modelo .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">4 · Metodología</span> · Complemento bayesiano · 1 de 2 · modelo <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 3: Proyectar efectos a un atlas espacial">OE3</span></div>
+<div class="fx-two wide-left">
+<div class="fx-math">
+<p class="fx-mlab">Modelo determinista actual (pasos 3–4, sin cambios)</p>
+\[E^{\mathrm{esc}}_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\beta_g}\quad\Longleftrightarrow\quad \delta_{gk}=\beta_g\ \ \text{para todo tipo } k\text{, sin incertidumbre}\]
+<p class="fx-mlab">Mezcla: peso de cada tipo celular en la señal bulk del gen</p>
+\[w_{gk}=\frac{\pi_k\,\mu_{gk}}{\sum_{j}\pi_j\,\mu_{gj}}\]
+<p class="fx-mlab">Likelihood (linealización del log₂ de la mezcla)</p>
+\[\hat\beta_g\mid\delta_{g\cdot}\;\sim\;\mathcal N\!\Big(\sum_{k} w_{gk}\,\delta_{gk},\;s_g^{2}\Big)\]
+<p class="fx-mlab">Prior jerárquico</p>
+\[\delta_{gk}=\theta_g+u_{gk},\qquad \theta_g\sim\mathcal N(0,\tau^{2}),\qquad u_{gk}\sim\mathcal N(0,\sigma_u^{2}),\qquad \tau,\sigma_u\sim\mathrm{HalfNormal}(1)\]
+</div>
+<div class="fx-callout fx-bcall">
+<h3>Qué es cada término</h3>
+<ul class="fx-tight">
+<li>\(\hat\beta_g,\ s_g\): log₂FC <b>MLE</b> y su error estándar (DESeq2 / limma) de cada contraste; no el valor regularizado.</li>
+<li>\(\pi_k\): composición por <b>clase</b> celular de la región CCF; \(\mu_{{gk}}\): conteo MERFISH medio del gen en la clase <span class="cite-group">[<a class="cite" href="https://doi.org/10.1038/s41586-023-06808-9" target="_blank" rel="noopener" data-full="Zhang M, Pan X, Jung W, et al. Molecularly defined and spatially resolved cell atlas of the whole mouse brain. Nature. 2023;624:343–354.">22</a>]</span>.</li>
+<li>Clases con &lt; 1 % o &lt; 50 células se agrupan: hipotálamo 11 · corteza 9 · hipocampo 8 · bulbo 8 grupos.</li>
+<li>\(\theta_g\): efecto compartido del gen; \(u_{{gk}}\): desviación propia del tipo.</li>
+<li>\(\tau,\ \sigma_u\): en grilla de 81×81 puntos con prior semi-normal; se reportan también sus máximos de verosimilitud marginal.</li>
+</ul>
+<span class="tag t-simulated">simulado</span></div>
+</div>
+<p class="fx-src"><span>Fuente y código</span> <a class="script" href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/scripts/simulate_bayesian_celltype.py" target="_blank" rel="noopener"><code>simulate_bayesian_celltype.py</code></a> · <a href="https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse/blob/main/results/bayesian_simulation/summary.json" target="_blank" rel="noopener"><code>results/bayesian_simulation/summary.json</code></a></p>
+```
+
+::: {.notes}
+Este complemento no reemplaza el escenario determinista de los pasos 3 y 4, que se mantiene igual y sigue siendo la opción por defecto de los visores; lo agrega al lado. El escenario determinista asigna a todas las células de la región el mismo log2FC, sin incertidumbre. El modelo bayesiano se pregunta qué se puede decir de un efecto distinto por tipo celular a partir del mismo dato bulk. La señal bulk de un gen es una mezcla: cada tipo celular contribuye según cuántas células hay de ese tipo y cuánto expresa el gen. Esos pesos w se calculan del atlas MERFISH no expuesto. La observación es el log2FC MLE con su error estándar, y se modela como el promedio ponderado de los efectos por tipo. El prior separa un efecto compartido del gen, theta, de una desviación propia de cada tipo, u, con varianzas tau al cuadrado y sigma u al cuadrado que se estiman de todos los genes del contraste. Los grupos celulares son clases de la taxonomía del atlas; las clases muy pequeñas se agrupan, lo que deja hipotálamo 11 · corteza 9 · hipocampo 8 · bulbo 8 grupos.
+:::
+
+## Complemento bayesiano · posterior e incertidumbre de la composición {#bayes-posterior .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">4 · Metodología</span> · Complemento bayesiano · 2 de 2 · inferencia <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 3: Proyectar efectos a un atlas espacial">OE3</span></div>
+<div class="fx-two wide-left">
+<div class="fx-math">
+<p class="fx-mlab">Verosimilitud marginal de los hiperparámetros</p>
+\[\hat\beta_g\sim\mathcal N(0,v_g),\qquad v_g=s_g^{2}+\tau^{2}+\sigma_u^{2}\,\lVert w_g\rVert^{2}\]
+<p class="fx-mlab">Posterior conjugada, cerrada, dado w</p>
+\[\mathbb E[\delta_{gk}\mid\hat\beta_g]=\frac{\tau^{2}+\sigma_u^{2}w_{gk}}{v_g}\,\hat\beta_g,\qquad \mathrm{Var}[\delta_{gk}\mid\hat\beta_g]=\tau^{2}+\sigma_u^{2}-\frac{(\tau^{2}+\sigma_u^{2}w_{gk})^{2}}{v_g}\]
+<p class="fx-mlab">Composición incierta: Dirichlet calibrada con varios donantes del atlas</p>
+\[\pi\sim\mathrm{Dir}\big(\alpha_0\,\hat p^{\,\mathrm{ABCA\text{-}2}}\big),\qquad \alpha_0+1=\frac{\sum_k\bar p_k(1-\bar p_k)}{\sum_k\big[\widehat{\mathrm{Var}}_{\mathrm{donantes}}(p_k)-\bar p_k(1-\bar p_k)/n\big]}\]
+<p class="fx-mlab">Integración Monte Carlo (2.000 extracciones) y salidas</p>
+\[p(\delta_{gk}\mid\hat\beta)\approx\frac1D\sum_{d=1}^{D}\mathcal N\big(m^{(d)}_{gk},V^{(d)}_{gk}\big),\quad P(\delta_{gk}>0)=\frac1D\sum_{d}\Phi\!\Big(\tfrac{m^{(d)}_{gk}}{\sqrt{V^{(d)}_{gk}}}\Big),\quad \tilde E_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\mathbb E[\delta_{g,k(c)}]}\]
+</div>
+<div class="fx-callout fx-bcall">
+<h3>Cómo se calcula</h3>
+<ul class="fx-tight">
+<li>Cada extracción d combina una composición \(\pi^{{(d)}}\) y un par \((\tau,\sigma_u)^{{(d)}}\) de su posterior en grilla.</li>
+<li>\(\alpha_0\) sale de la varianza entre los donantes Zhuang que cubren la región (p. ej. corteza: 3 donantes, \(\alpha_0\) ≈ 231). Sensibilidad: \(\alpha_k=n_k+\tfrac12\).</li>
+<li><b>Chequeo de recuperación</b>: se simulan δ conocidos, se genera \(\hat\beta\) con los \(s_g\) y w reales, se reajusta todo y se mide la cobertura del IC 95 %.</li>
+</ul>
+<p class="fx-small">Con una sola observación bulk por gen, \(u_{{gk}}\) está <b>poco identificado</b>: sólo lo mueven los pesos w.</p>
+<span class="tag t-simulated">simulado</span></div>
+</div>
+```
+
+::: {.notes}
+Como todo es gaussiano, dado w la posterior es cerrada. La varianza marginal de cada log2FC observado suma el error de medición, la varianza compartida y la específica de tipo ponderada por la suma de pesos al cuadrado. Esa expresión es la que permite estimar tau y sigma u con todos los genes, y también muestra el límite del modelo: sigma u sólo se distingue de tau porque unos genes se concentran en un tipo y otros se reparten. La media posterior de delta para un tipo es el log2FC observado multiplicado por un factor de contracción que crece con el peso del tipo. La composición celular no se conoce sin error: se usa una Dirichlet centrada en la composición del donante ABCA-2 y con una concentración calibrada con la variación entre los donantes del atlas que cubren la misma región. Se integran ambas incertidumbres por Monte Carlo y se obtiene, para cada gen y tipo, la media, el intervalo de credibilidad del 95 por ciento y la probabilidad de aumento. Para cada célula, la expresión simulada es su conteo medido por dos elevado a la media posterior de su tipo. Por último, un chequeo con datos simulados mide si los intervalos cubren el valor verdadero el 95 por ciento de las veces.
+:::
+
 ## Resultados {#sec-resultados .section-slide data-background-color="#0e3d7e"}
 
 ```{=html}
@@ -694,6 +794,73 @@ Los tractos se extraen del volumen de anotación CCFv3 2020 a 25 µm y se muestr
 La pregunta es si las dianas a las que proyecta cada región expresan, de forma basal, más de lo esperado los genes afectados por la exposición. La respuesta es no a nivel de p < 0,05: los valores más bajos son 0,055 (corteza, genes ↑) y 0,059 (bulbo 10 mg/kg, genes ↓). Además, gran parte del peso queda dentro de la propia región fuente, y al excluirla los p suben a ~0,4. Es una herramienta de generación de hipótesis, explícitamente no causal: combina conectividad de ratones no expuestos con un atlas no expuesto.
 :::
 
+## Determinista frente a bayesiano: el efecto regional se contrae hacia 0 {#bayes-comparacion .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">5 · Resultados</span> · Complemento bayesiano · comparación <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 3: Proyectar efectos a un atlas espacial">OE3</span></div>
+<div class="fx-two">
+<div>
+<table class="fx-table compact fx-btab">
+<thead><tr><th>Contraste</th><th>Genes</th><th>Grupos</th><th>τ (IC 95 %)</th><th>σ<sub>u</sub> (IC 95 %)</th><th>|E[η]| / |β̂|</th><th>FDR &lt; 0,05</th><th>P(η&gt;0) &gt; 0,975 o &lt; 0,025</th></tr></thead>
+<tbody><tr><td>Hipotálamo · PM</td><td>1003</td><td>11</td><td>0,28 <span class='fx-small'>[0,23–0,34]</span></td><td>0,07 <span class='fx-small'>[0,00–0,24]</span></td><td>0,22</td><td>1</td><td>4</td></tr><tr><td>Corteza · PM</td><td>916</td><td>9</td><td>0,06 <span class='fx-small'>[0,00–0,14]</span></td><td>0,24 <span class='fx-small'>[0,14–0,29]</span></td><td>0,56</td><td>76</td><td>113</td></tr><tr><td>Hipocampo O₃ · 3 m APOE3</td><td>1008</td><td>8</td><td>0,01 <span class='fx-small'>[0,00–0,04]</span></td><td>0,02 <span class='fx-small'>[0,00–0,06]</span></td><td>0,00</td><td>0</td><td>0</td></tr><tr><td>Hipocampo O₃ · 3 m APOE4</td><td>1008</td><td>8</td><td>0,21 <span class='fx-small'>[0,05–0,27]</span></td><td>0,23 <span class='fx-small'>[0,01–0,43]</span></td><td>0,28</td><td>6</td><td>30</td></tr><tr><td>Hipocampo O₃ · 17 m APOE3</td><td>1008</td><td>8</td><td>0,02 <span class='fx-small'>[0,00–0,07]</span></td><td>0,05 <span class='fx-small'>[0,00–0,12]</span></td><td>0,02</td><td>0</td><td>0</td></tr><tr><td>Hipocampo O₃ · 17 m APOE4</td><td>1008</td><td>8</td><td>0,18 <span class='fx-small'>[0,12–0,22]</span></td><td>0,06 <span class='fx-small'>[0,00–0,20]</span></td><td>0,18</td><td>1</td><td>9</td></tr><tr><td>Bulbo · 3 mg/kg</td><td>886</td><td>8</td><td>0,04 <span class='fx-small'>[0,00–0,09]</span></td><td>0,11 <span class='fx-small'>[0,04–0,14]</span></td><td>0,26</td><td>3</td><td>14</td></tr><tr><td>Bulbo · 10 mg/kg</td><td>933</td><td>8</td><td>0,20 <span class='fx-small'>[0,13–0,23]</span></td><td>0,09 <span class='fx-small'>[0,00–0,22]</span></td><td>0,44</td><td>22</td><td>39</td></tr></tbody></table>
+
+</div>
+<div><div class="fx-controls"><label>Contraste <select id="bayes-select"></select></label></div><div class="fx-plot" id="plot-bayes" style="height:470px"></div><p class="fx-cap">Cada punto, un gen del panel: log₂FC MLE (x) frente a la media posterior del efecto regional η (y) con su IC 95 %. Línea discontinua: identidad (escenario determinista).</p><p class="fx-small">\(\eta_g=\sum_k w_{{gk}}\delta_{{gk}}\): efecto regional implícito. |E[η]|/|β̂|: mediana de la contracción. Determinista: \(\delta_{{gk}}=\hat\beta_g\) para todo k (razón 1, sin intervalo por tipo).</p></div>
+</div>
+```
+
+::: {.notes}
+Esta comparación muestra qué cambia al pasar del escenario determinista al bayesiano. En el determinista, el efecto de cada tipo celular es exactamente el log2FC observado. En el bayesiano, el efecto regional implícito, eta, se contrae hacia cero en proporción al ruido de cada gen y a la dispersión de efectos de todo el contraste: la mediana de la razón es 0,56 en corteza y mucho menor en los estratos de ozono sin señal, donde tau es casi cero y todo se contrae. Los genes con evidencia fuerte por FDR siguen siendo los que el modelo bayesiano separa de cero. La tabla da tau y sigma u con su intervalo de credibilidad: en corteza la heterogeneidad específica de tipo es mayor que la compartida, pero en la mayoría de los contrastes sigma u es compatible con cero.
+:::
+
+## Tipos celulares con P(δ > 0) > 0,95 o < 0,05: los decide el peso, no el dato {#bayes-tipos .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">5 · Resultados</span> · Complemento bayesiano · por tipo celular <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 3: Proyectar efectos a un atlas espacial">OE3</span></div>
+<div class="fx-two">
+<div>
+<table class="fx-table compact fx-btab">
+<thead><tr><th>Contraste</th><th>Pares gen×tipo P&gt;0,95</th><th>P&lt;0,05</th><th>Genes</th><th>…en todos los tipos</th><th>Grupos más frecuentes (pares)</th></tr></thead>
+<tbody><tr><td>Hipotálamo · PM</td><td>2</td><td>71</td><td>16</td><td>4</td><td class='fx-small'>14 HY Glut (11), 12 HY GABA (9), 11 CNU-HYa GABA (7)</td></tr><tr><td>Corteza · PM</td><td>54</td><td>47</td><td>99</td><td>0</td><td class='fx-small'>01 IT-ET Glut (78), 30 Astro-Epen (11), 02 NP-CT-L6b Glut (3)</td></tr><tr><td>Hipocampo O₃ · 3 m APOE4</td><td>10</td><td>20</td><td>30</td><td>0</td><td class='fx-small'>01 IT-ET Glut (12), 30 Astro-Epen (7), 31 OPC-Oligo (6)</td></tr><tr><td>Hipocampo O₃ · 17 m APOE4</td><td>18</td><td>45</td><td>13</td><td>6</td><td class='fx-small'>01 IT-ET Glut (12), 04 DG-IMN Glut (8), 07 CTX-MGE GABA (8)</td></tr><tr><td>Bulbo · 3 mg/kg</td><td>18</td><td>8</td><td>26</td><td>0</td><td class='fx-small'>05 OB-IMN GABA (23), 32 OEC (2), 34 Immune (1)</td></tr><tr><td>Bulbo · 10 mg/kg</td><td>75</td><td>72</td><td>63</td><td>11</td><td class='fx-small'>05 OB-IMN GABA (52), 03 OB-CR Glut (18), 33 Vascular (16)</td></tr></tbody></table>
+<p class="fx-small">Sin ningún par: Hipocampo O₃ · 3 m APOE3, Hipocampo O₃ · 17 m APOE3.</p>
+
+</div>
+<div><div class="fx-shots"><figure class="fx-shot big"><img src="../assets/findings-slides/img/3d_10_corteza_Fosb_bayes_media.jpg" alt="Corteza cingulada · Fosb · media posterior por tipo" loading="lazy"><figcaption><b>Corteza cingulada · <i>Fosb</i> · media posterior por tipo</b> IT-ET Glut (w = 0,69): E[δ] = 1,02 [0,73, 1,32]; resto de los tipos ≈ 0,18, con IC que incluyen 0. Escala divergente centrada en 0. <span class="fx-zero">Células con conteo medido 0 excluidas de la visualización (n = 13.164 de 14.582; se dibujan 1.418), no del análisis.</span> <span class="tag t-measured">medido</span> <span class="tag t-simulated">simulado</span></figcaption></figure></div>
+<ul class="fx-tight fx-bnote">
+<li>La fracción de la varianza a priori de \(u_{{gk}}\) que explican los datos es de <b>4,7 %</b> como máximo (media por contraste): la parte específica de tipo casi no se aprende.</li>
+<li>Por eso P(δ&gt;0) extrema aparece en el tipo con <b>mayor peso</b> w (en corteza, glutamatérgicas IT-ET): reasigna la señal bulk, no demuestra respuesta de ese tipo.</li>
+</ul>
+</div>
+</div>
+```
+
+::: {.notes}
+Esta diapositiva responde qué tipos celulares quedan con probabilidad posterior extrema de aumento o disminución. Hay pares gen por tipo con P mayor que 0,95 o menor que 0,05 en varios contrastes, pero hay que leerlos con cuidado. Los datos sólo informan de una pequeñísima fracción de la varianza a priori de la desviación específica de tipo. En la práctica, la probabilidad extrema aparece en el tipo celular que domina la expresión del gen en el atlas, como las neuronas glutamatérgicas IT-ET para Fosb en corteza: el modelo atribuye la señal bulk a quien más contribuye a ella, que es una consecuencia de los pesos y no una medición de qué célula respondió. En los estratos de ozono sin señal ningún par alcanza esos umbrales. La captura muestra Fosb: el visor colorea cada célula por la media posterior de su tipo, en una escala divergente.
+:::
+
+## Chequeo de recuperación: cobertura de los intervalos del 95 % {#bayes-recuperacion .fx-wide }
+
+```{=html}
+<div class="fx-eyebrow"><span class="fx-secno">5 · Resultados</span> · Complemento bayesiano · validación con datos simulados <span class="fx-oe-lead">→</span><span class="fx-oe" title="Objetivo específico 3: Proyectar efectos a un atlas espacial">OE3</span></div>
+<div class="fx-two wide-right">
+<div>
+<div class="fx-stat fx-bstat"><b>96,6&nbsp;%</b><span>cobertura media del IC 95 % de δ<sub>gk</sub> cuando los datos siguen el modelo</span></div>
+<div class="fx-stat fx-bstat"><b>98,3&nbsp;%</b><span>con efecto concentrado en un solo tipo (modelo mal especificado)</span></div>
+<ul class="fx-tight">
+<li>Efecto regional η: 95,9 % y 96,1 %.</li>
+<li>Intervalo determinista \(\hat\beta_g\pm1{{,}}96\,s_g\) aplicado a cada tipo: 89,1 % y 94,5 %.</li>
+<li>Error cuadrático medio de δ: bayesiano 0,166 frente a determinista 0,507 (modelo correcto).</li>
+</ul>
+<p class="fx-small">10 réplicas por contraste y escenario; δ, π y β̂ simulados con los τ, σ<sub>u</sub>, s<sub>g</sub> y pesos reales; reajuste completo. Cobertura &gt; 95 % donde τ ≈ 0: intervalos conservadores.</p>
+</div>
+<div><div class="fx-plot" id="plot-bayes-cov" style="height:540px"></div><p class="fx-cap">Cobertura del IC 95 % de δ por contraste. Línea: 0,95 nominal.</p></div>
+</div>
+```
+
+::: {.notes}
+El chequeo de recuperación simula efectos verdaderos conocidos con los mismos errores estándar, pesos y composición incierta de cada contraste, genera log2FC observados, vuelve a ajustar todo el procedimiento, incluidos los hiperparámetros, y cuenta cuántas veces el intervalo del 95 por ciento contiene el valor verdadero. Se prueban dos escenarios: uno que sigue el modelo y otro deliberadamente mal especificado, con el efecto concentrado en un solo tipo celular. La cobertura bayesiana queda cerca del 95 por ciento nominal, y por encima en los estratos sin señal, donde los intervalos son conservadores. En cambio, aplicar el intervalo determinista a cada tipo celular, como si todos tuvieran el mismo efecto, cubre mucho menos cuando hay heterogeneidad entre tipos. Es decir: el modelo bayesiano es honesto sobre su incertidumbre, aunque no aprenda mucho sobre los tipos individuales.
+:::
+
 ## Nuevos datasets: qué se integró y qué no {#descartados  }
 
 ```{=html}
@@ -796,11 +963,12 @@ Sección 7: Limitaciones. Qué limita estos resultados y qué no se puede conclu
 <div class="fx-lim"><h3>Atlas sin exposición</h3><p>Un donante macho no expuesto; panel de 1.122 genes; conectividad de ratones silvestres no expuestos.</p></div>
 <div class="fx-lim"><h3>Insumos incompletos</h3><p>Hipotálamo: sin factores RUVg; corteza: sexo no informado y marcadores Y discordantes; NO₂: sin datos por muestra.</p></div>
 <div class="fx-lim"><h3>Tejido bulk</h3><p>Cambios de composición celular y de regulación no pueden separarse.</p></div>
+<div class="fx-lim"><h3>Identificabilidad (bayesiano)</h3><p>Una observación bulk por gen: el efecto por tipo celular apenas se aprende (≤ 4,7 % de su varianza a priori) y lo ordenan los pesos del atlas no expuesto.</p></div>
 </div>
 ```
 
 ::: {.notes}
-Las limitaciones son estructurales de los datos públicos disponibles y no se resuelven con más análisis de los mismos archivos. Las más importantes para la discusión: tamaño muestral, confusión dosis-lote en bulbo olfatorio, el descarte de GSE292770 por confusión técnica y que todas las referencias espaciales son de animales no expuestos.
+Las limitaciones son estructurales de los datos públicos disponibles y no se resuelven con más análisis de los mismos archivos. El complemento bayesiano lo hace explícito: con una sola observación bulk por gen, la parte del efecto específica de cada tipo celular está casi sin identificar y queda determinada por los pesos del atlas. Las más importantes para la discusión: tamaño muestral, confusión dosis-lote en bulbo olfatorio, el descarte de GSE292770 por confusión técnica y que todas las referencias espaciales son de animales no expuestos.
 :::
 
 ## Lo que NO se puede concluir {#no-concluir  }
@@ -897,7 +1065,7 @@ python3 scripts/build_findings_slides.py --render</code></pre>
 <tr><td>R</td><td>R 4.5.2 · DESeq2 1.50.2 · limma · apeglm</td></tr>
 <tr><td>Cuantificación</td><td>fastp · Salmon 2.5.1 · GENCODE M25</td></tr>
 <tr><td>Render</td><td>Quarto 1.10 · Reveal.js</td></tr>
-<tr><td>Estas diapositivas</td><td>commit base <code>06670a9</code>; números leídos de 44 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
+<tr><td>Estas diapositivas</td><td>commit base <code>555c83f</code>; números leídos de 48 archivos de <code>results/</code> con SHA-256 en <code>results/findings_slides/manifest.json</code></td></tr>
 </tbody></table>
 </div>
 </div>

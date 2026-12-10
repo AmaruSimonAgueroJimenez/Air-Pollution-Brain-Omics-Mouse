@@ -23,6 +23,10 @@ let nBulk = D.bulk_sample_n ?? (nControl + nPM);
 const exposureDisplay = D.exposure_display || "PM2.5";
 const TRACTS = (window.ATLAS_TRACTS && Array.isArray(window.ATLAS_TRACTS.tracts)) ? window.ATLAS_TRACTS.tracts : [];
 let activeContrast = null;
+// Optional Bayesian cell-type layer (bayes.js, scripts/simulate_bayesian_celltype.py). The
+// deterministic scenario stays the default; Bayesian views are extra entries of the scenario menu.
+let BAYES = null;
+const DIVERGING = [[0,"#1757ac"],[.5,"#efefef"],[1,"#dc3c3d"]];
 const STREAMS = (window.ATLAS_STREAMLINES && Array.isArray(window.ATLAS_STREAMLINES.experiments)) ? window.ATLAS_STREAMLINES : null;
 const MIDLINE = STREAMS?.midline_ml_mm ?? 5.7;
 // Reference cells cover one hemisphere; Allen injections were recorded in the right hemisphere.
@@ -148,8 +152,47 @@ function selectedIndices(){
   return selected;
 }
 
+function isBayes(){return /^bayes_/.test($('scenario').value);}
+function bayesFor(gene){
+  if(!BAYES||!gene)return null;
+  const c=BAYES.contrasts[activeContrast?activeContrast.key:"primary"];
+  return c&&c.genes[gene.id]?{mean:c.genes[gene.id][0],p:c.genes[gene.id][1],lo:c.genes[gene.id][2],hi:c.genes[gene.id][3],tau:c.tau,sigma:c.sigma_u}:null;
+}
+const groupOf=i=>BAYES.type_group[D.type_codes[i]];
+function groupLabel(k){const l=BAYES.groups[k];return l==="Other classes"?tr("Other classes (pooled)","Otras clases (agrupadas)"):l;}
+
+function loadBayes(){
+  return new Promise(resolve=>{
+    const script=document.createElement('script');
+    script.src="bayes.js";
+    script.onload=()=>{BAYES=(window.ATLAS_BAYES&&Array.isArray(window.ATLAS_BAYES.type_group)&&window.ATLAS_BAYES.type_group.length===D.type_labels.length)?window.ATLAS_BAYES:null;script.remove();resolve(BAYES);};
+    script.onerror=()=>{script.remove();resolve(null);};
+    document.head.appendChild(script);
+  });
+}
+
+function addBayesOptions(){
+  const select=$('scenario');
+  if(!BAYES||!select||select.querySelector('option[value="bayes_mean"]'))return;
+  for(const [value,en,es] of [["bayes_mean","Bayesian · posterior mean by cell type","Bayesiano: media posterior por tipo celular"],["bayes_prob","Bayesian · P(increase) by cell type","Bayesiano: P(aumento) por tipo celular"]]){
+    const o=document.createElement('option');o.value=value;o.textContent=tr(en,es);select.appendChild(o);
+  }
+}
+
+function bayesTrace(indices,b,mode,available){
+  const choose=a=>indices.map(i=>a[i]);
+  const custom=indices.map(i=>{const k=groupOf(i);return b?[D.cell_ids[i],D.type_labels[D.type_codes[i]],D.region_labels[D.region_codes[i]],groupLabel(k),b.mean[k],b.lo[k],b.hi[k],b.p[k],currentCounts[i]*2**b.mean[k],b.hi[k]-b.lo[k]]:[D.cell_ids[i],D.type_labels[D.type_codes[i]],D.region_labels[D.region_codes[i]]];});
+  const values=b?indices.map(i=>mode==="bayes_prob"?b.p[groupOf(i)]:b.mean[groupOf(i)]):null;
+  const meanAbs=b?Math.max(.05,...b.mean.map(Math.abs)):1;
+  return {type:"scatter3d",mode:"markers",name:tr("Bayesian scenario · ","Escenario bayesiano · ")+REGION,x:choose(D.x),y:choose(D.y),z:choose(D.z),customdata:custom,
+    marker:{size:2.3,opacity:.86,color:available?values:"#b8c3c8",colorscale:DIVERGING,cmin:mode==="bayes_prob"?0:-meanAbs,cmax:mode==="bayes_prob"?1:meanAbs,cmid:mode==="bayes_prob"?.5:0,showscale:available,
+      colorbar:{title:{text:mode==="bayes_prob"?tr("P(δ > 0)","P(δ > 0)"):tr("E[δ] (log₂FC)","E[δ] (log₂FC)"),font:{size:10}},thickness:10,len:.6,tickfont:{size:9},x:.96}},
+    hovertemplate:available?"%{customdata[1]}<br>"+tr("Bayesian group: ","Grupo bayesiano: ")+"%{customdata[3]}<br>"+tr("Region: ","Región: ")+"%{customdata[2]}<br>E[δ] = %{customdata[4]:.3f} log₂FC<br>"+tr("95% CrI ","IC 95 % de credibilidad ")+"[%{customdata[5]:.3f}, %{customdata[6]:.3f}] · "+tr("width ","anchura ")+"%{customdata[9]:.3f}<br>P(δ > 0) = %{customdata[7]:.3f}<br>"+tr("Simulated value E_ref × 2^E[δ]: ","Valor simulado E_ref × 2^E[δ]: ")+"%{customdata[8]:.3f}<br>"+tr("Cell ","Célula ")+"%{customdata[0]}<extra></extra>":"%{customdata[1]}<br>"+tr("No Bayesian posterior for this gene","Sin posterior bayesiana para este gen")+"<extra></extra>"};
+}
+
 function exponent(gene){
   if(!gene.estimable) return null;
+  if(isBayes()) return null;
   if($('scenario').value==="lower") return gene.ci_low;
   if($('scenario').value==="upper") return gene.ci_high;
   return gene.effect.log2FoldChange_shrunk;
@@ -168,15 +211,19 @@ function updateMetrics(gene,indices,ratio){
   $('evidence').textContent=gene.significant?(isCortex?tr("Primary cortical bulk FDR < 0.05","FDR primaria de corteza < 0.05"):tr("Primary bulk FDR < 0.05 · small-n sensitive","FDR primaria regional < 0.05 · sensible a animales individuales")):gene.estimable?tr("Exploratory · not FDR-significant","Exploratorio · no significativo por FDR"):tr("Reference only · no eligible matched effect","Solo referencia · sin efecto coincidente válido");
   $('effect').textContent=gene.estimable?fnum(gene.effect.log2FoldChange_shrunk)+" log₂FC":tr("Not estimable","No estimable");
   $('fdr').textContent=tr("Bulk Wald FDR: ","FDR de Wald regional: ")+fp(gene.effect.padj);
-  $('scenario-label').textContent=tr('SCENARIO MULTIPLIER · ','MULTIPLICADOR DEL ESCENARIO · ')+(gene.estimable?{central:tr('CENTRAL','CENTRAL'),lower:tr('LOWER BOUND','LÍMITE INFERIOR'),upper:tr('UPPER BOUND','LÍMITE SUPERIOR')}[$('scenario').value]:tr('UNAVAILABLE','NO DISPONIBLE'));
+  $('scenario-label').textContent=tr('SCENARIO MULTIPLIER · ','MULTIPLICADOR DEL ESCENARIO · ')+(gene.estimable?{central:tr('CENTRAL','CENTRAL'),lower:tr('LOWER BOUND','LÍMITE INFERIOR'),upper:tr('UPPER BOUND','LÍMITE SUPERIOR'),bayes_mean:tr('BAYESIAN · BY CELL TYPE','BAYESIANO · POR TIPO CELULAR'),bayes_prob:tr('BAYESIAN · BY CELL TYPE','BAYESIANO · POR TIPO CELULAR')}[$('scenario').value]:tr('UNAVAILABLE','NO DISPONIBLE'));
   $('multiplier').textContent=ratio===null?tr("Unavailable","No disponible"):fnum(ratio)+"×";
-  $('interval').textContent=gene.estimable?tr("Group MLE 95% CI: [","IC del 95% de la MLE grupal: [")+fnum(gene.ci_low)+", "+fnum(gene.ci_high)+"] log₂FC":tr("No exposure effect is assigned","No se asigna un efecto de exposición");
+  const bayes=isBayes()?bayesFor(gene):null;
+  if(isBayes())$('multiplier').textContent=bayes?fnum(2**Math.min(...bayes.mean))+"–"+fnum(2**Math.max(...bayes.mean))+"×":tr("Unavailable","No disponible");
+  if(isBayes())$('interval').textContent=bayes?tr("Range of 2^E[δ] across cell groups · τ = ","Rango de 2^E[δ] entre grupos celulares · τ = ")+fnum(bayes.tau)+", σᵤ = "+fnum(bayes.sigma)+tr(" (hover: 95% CrI and P(δ > 0))"," (cursor: IC 95 % y P(δ > 0))"):tr("No Bayesian posterior for this gene","Sin posterior bayesiana para este gen");
+  else $('interval').textContent=gene.estimable?tr("Group MLE 95% CI: [","IC del 95% de la MLE grupal: [")+fnum(gene.ci_low)+", "+fnum(gene.ci_high)+"] log₂FC":tr("No exposure effect is assigned","No se asigna un efecto de exposición");
   $('cells').textContent=indices.length.toLocaleString(numberLocale);
   $('selection-note').hidden=indices.length>0;
   const detected=indices.reduce((n,i)=>n+(currentCounts[i]>0?1:0),0);
   $('coverage').textContent=tr("of ","de ")+D.cell_count.toLocaleString(numberLocale)+tr(" "," células ")+REGION+tr(" cells · "," · ")+detected.toLocaleString(numberLocale)+tr(" shown with measured count > 0"," mostradas con conteo medido > 0");
   $('scenario').disabled=!gene.estimable;
-  $('simulation-title').innerHTML=gene.estimable?tr(exposureDisplay+' scenario <span class="sim-label">SIMULATED</span>','Escenario '+exposureDisplay+' <span class="sim-label">SIMULADO</span>'):tr('Exposure fit unavailable <span>Reference cells in gray</span>','Estimación de exposición no disponible <span>Células de referencia en gris</span>');
+  if(isBayes())$('simulation-title').innerHTML=bayes?(($('scenario').value==="bayes_prob")?tr('Bayesian scenario · P(δ > 0) <span class="sim-label">SIMULATED</span>','Escenario bayesiano · P(δ > 0) <span class="sim-label">SIMULADO</span>'):tr('Bayesian scenario · E[δ] <span class="sim-label">SIMULATED</span>','Escenario bayesiano · E[δ] <span class="sim-label">SIMULADO</span>')):tr('No Bayesian posterior <span>Reference cells in gray</span>','Sin posterior bayesiana <span>Células de referencia en gris</span>');
+  else $('simulation-title').innerHTML=gene.estimable?tr(exposureDisplay+' scenario <span class="sim-label">SIMULATED</span>','Escenario '+exposureDisplay+' <span class="sim-label">SIMULADO</span>'):tr('Exposure fit unavailable <span>Reference cells in gray</span>','Estimación de exposición no disponible <span>Células de referencia en gris</span>');
   updateGeneAnnotation(gene);
   refreshGeneButtons();
   const s=gene.leave_one_out;
@@ -206,7 +253,8 @@ async function render(){
   const gene=currentGene,indices=selectedIndices();
   const beta=exponent(gene),ratio=beta===null?null:2**beta;
   if(ratio!==null&&!Number.isFinite(ratio))throw new Error(tr("The selected coefficient interval is numerically unstable. Use the central scenario.","El intervalo seleccionado del coeficiente es numéricamente inestable. Use el escenario central."));
-  const predicted=Array.from(currentCounts,v=>v*(ratio===null?1:ratio));
+  const bayes=isBayes()?bayesFor(gene):null;
+  const predicted=bayes?Array.from(currentCounts,(v,i)=>v*2**bayes.mean[groupOf(i)]):Array.from(currentCounts,v=>v*(ratio===null?1:ratio));
   const all=[];for(let i=0;i<D.cell_count;i++){all.push(Math.log2(1+currentCounts[i]));all.push(Math.log2(1+predicted[i]));}
   all.sort((a,b)=>a-b);
   const positive=all.filter(v=>v>0);
@@ -215,9 +263,10 @@ async function render(){
   updateMetrics(gene,indices,ratio);
   const common=[...meshes(),...tractMeshes(),...streamlineTraces()];
   updateTractLegend();
-  await Promise.all([Plotly.react('reference',[...common,pointTrace(indices,currentCounts,scaleMax,false,true)],layout(),config),Plotly.react('simulation',[...common,pointTrace(indices,predicted,scaleMax,true,gene.estimable)],layout(),config)]);
+  await Promise.all([Plotly.react('reference',[...common,pointTrace(indices,currentCounts,scaleMax,false,true)],layout(),config),Plotly.react('simulation',[...common,isBayes()?bayesTrace(indices,bayes,$('scenario').value,!!bayes):pointTrace(indices,predicted,scaleMax,true,gene.estimable)],layout(),config)]);
   if(gene!==currentGene||revision!==sceneVersion)return;
   $('scale-note').textContent=tr("Common color scale: log₂(1 + imaging count), 0–","Escala de color común: log₂(1 + conteo de imagen), 0–")+fnum(scaleMax)+". "+($('clip').checked?clipped.toLocaleString(numberLocale)+tr(" values across the full "," valores en la referencia y escenario completos de ")+REGION+tr(" reference/scenario exceed the common positive-value 99th-percentile cap; values are retained in hover and exports."," superan el límite común del percentil 99 de valores positivos; los valores se conservan al pasar el cursor y en las exportaciones."):tr("Full reference/scenario range; no color capping.","Rango completo de la referencia y el escenario; sin límite de color."))+tr(" Geometry is unchanged."," La geometría no cambia.");
+  if(isBayes())$('scale-note').textContent=tr("Left: log₂(1 + imaging count), 0–","Izquierda: log₂(1 + conteo de imagen), 0–")+fnum(scaleMax)+". "+($('scenario').value==="bayes_prob"?tr("Right: posterior probability that the cell group's effect is positive (diverging scale centred at 0.5).","Derecha: probabilidad posterior de que el efecto del grupo celular sea positivo (escala divergente centrada en 0,5)."):tr("Right: posterior mean log₂FC of the cell group (diverging scale centred at 0).","Derecha: log₂FC medio posterior del grupo celular (escala divergente centrada en 0)."))+tr(" One value per cell group: the bulk estimate cannot resolve individual cells. Geometry is unchanged."," Un valor por grupo celular: el dato bulk no resuelve células individuales. La geometría no cambia.");
   if(!gene.estimable)$('scale-note').textContent=tr("Reference color scale: log₂(1 + imaging count), 0–","Escala de color de referencia: log₂(1 + conteo de imagen), 0–")+fnum(scaleMax)+tr(". The right panel shows reference positions in gray; no exposure simulation is available.",". El panel derecho muestra las posiciones de referencia en gris; no se dispone de una simulación de exposición.");
   notifyParentHeight();
 }
@@ -460,6 +509,7 @@ function applyUrlOptions(search){
 
 async function init(){
   applyUrlOptions(typeof location!=="undefined"?location.search:"");
+  await loadBayes();addBayesOptions();
   setupContrasts();
   initializeStudyUI();
   buildGeneGuide();
