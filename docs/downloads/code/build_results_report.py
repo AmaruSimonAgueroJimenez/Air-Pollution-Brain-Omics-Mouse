@@ -8,7 +8,7 @@ reports/informe_resultados_2026-12/fuentes_sha256.json and in Appendix B.
 Outputs (reports/informe_resultados_2026-12/):
   informe.md            Markdown source (pandoc)
   informe.html          self-contained HTML (pandoc --embed-resources)
-  informe.pdf           A4 PDF printed from the HTML with headless Chrome (DevTools protocol)
+  informe.pdf           optional (--pdf): A4 PDF printed from the HTML with headless Chrome; not linked from the site
   figures/              new matplotlib figures, copies of existing result figures, 3D captures
   fuentes_sha256.json   source files and hashes
 
@@ -16,7 +16,7 @@ The 3D captures are produced beforehand by scripts/capture_report_3d.py.
 
 Usage:
   .venv-analysis/bin/python scripts/capture_report_3d.py     # 3D screenshots (once)
-  .venv-analysis/bin/python scripts/build_results_report.py  # md + html + pdf
+  .venv-analysis/bin/python scripts/build_results_report.py  # md + html (add --pdf for the PDF)
 """
 from pathlib import Path
 import argparse
@@ -43,6 +43,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/informe_resultados_2026-12"
 FIG = OUT / "figures"
+KATEX = ROOT / "docs/assets/katex"  # local KaTeX copy, embedded by pandoc --embed-resources
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 DATE = "9 de diciembre de 2026"
 SOURCES = {}
@@ -289,6 +290,249 @@ def fig_gse292770(qc):
     return p
 
 
+# ---------------------------------------------------------------- Bayesian cell-type complement
+BLAB = {"HY|primary": "Hipotálamo · PM", "ACA|primary": "Corteza · PM", "HIP|M3_E3": "Hipocampo O₃ · 3 m APOE3",
+        "HIP|M3_E4": "Hipocampo O₃ · 3 m APOE4", "HIP|M17_E3": "Hipocampo O₃ · 17 m APOE3",
+        "HIP|M17_E4": "Hipocampo O₃ · 17 m APOE4", "MOB|PM3_vs_Ctrl_batch1": "Bulbo · 3 mg/kg",
+        "MOB|PM10_vs_Ctrl_batch2": "Bulbo · 10 mg/kg"}
+RLAB = {"HY": "hipotálamo", "ACA": "corteza cingulada", "HIP": "hipocampo", "MOB": "bulbo olfatorio"}
+
+
+def mpl_lab(s):
+    """Unicode subscripts/hats that the figure font lacks -> mathtext."""
+    return s.replace("O₃", "O$_3$").replace("log₂", r"$\log_2$").replace("β̂", r"$\hat\beta$")
+
+
+def TX(expr):
+    """Display formula, rendered by KaTeX (pandoc --katex, local copy embedded)."""
+    return '\n<div class="formula-k">\n\\[' + expr + '\\]\n</div>\n'
+
+
+def TI(expr):
+    return "\\(" + expr + "\\)"
+
+
+def bayes_prep(S):
+    """Derived summaries of the frozen outputs of scripts/simulate_bayesian_celltype.py (no refit)."""
+    B, t, g = S["bsim"], S["bsim_t"], S["bsim_g"]
+    if not B.get("complete") or "recovery" not in B:
+        raise ValueError("Run scripts/simulate_bayesian_celltype.py without --skip-recovery first")
+    for x in B["contrasts"]:
+        s = t[(t.contrast == x["key"]) & ((t.P_gt0 > .95) | (t.P_gt0 < .05))]
+        x["strong_groups"] = list(s.group.value_counts().items())
+        d = g[g.contrast == x["key"]]
+        e = d[(d.eta_P_gt0 > .975) | (d.eta_P_gt0 < .025)]
+        x["eta_genes_list"] = e.assign(a=(e.eta_P_gt0 - .5).abs()).sort_values("a", ascending=False).symbol.tolist()
+        x["eta_and_fdr"] = int(((d.padj < .05) & ((d.eta_P_gt0 > .975) | (d.eta_P_gt0 < .025))).sum())
+    B["u_red_max_mean"] = max(x["mean_u_variance_reduction"] for x in B["contrasts"])
+    f = t[(t.contrast == "ACA|primary") & (t.symbol == "Fosb")].set_index("group")
+    top = f.w.idxmax()
+    assert top == "01 IT-ET Glut", top
+    B["fosb"] = dict(group=top, w=f.at[top, "w"], mean=f.at[top, "mean"], lo=f.at[top, "lo95"], hi=f.at[top, "hi95"],
+                     p=f.at[top, "P_gt0"], other=f.drop(top)["mean"].median(), n_groups=len(f),
+                     bhat=float(g[(g.contrast == "ACA|primary") & (g.symbol == "Fosb")].bhat_MLE.iloc[0]))
+    return B
+
+
+def fig_bayes_shrink(S):
+    setup_mpl()
+    g = S["bsim_g"]
+    keys = ["ACA|primary", "HIP|M3_E4", "MOB|PM10_vs_Ctrl_batch2"]
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.9))
+    for ax, k in zip(axes, keys):
+        d = g[g.contrast == k]
+        sig = d.padj.fillna(1) < .05
+        lim = float(np.nanmax(np.abs(d.bhat_MLE))) * 1.05
+        ax.plot([-lim, lim], [-lim, lim], ls="--", color=AXIS, lw=1, zorder=1)
+        ax.axhline(0, color=AXIS, lw=.6, zorder=1)
+        ax.axvline(0, color=AXIS, lw=.6, zorder=1)
+        ax.vlines(d.bhat_MLE[~sig], d.eta_lo95[~sig], d.eta_hi95[~sig], color="#d4d4d4", lw=.5, zorder=2)
+        ax.scatter(d.bhat_MLE[~sig], d.eta_mean[~sig], s=6, color="#9a9a9a", lw=0, zorder=3, label="FDR ≥ 0,05")
+        ax.vlines(d.bhat_MLE[sig], d.eta_lo95[sig], d.eta_hi95[sig], color="#f6b48f", lw=.7, zorder=4)
+        ax.scatter(d.bhat_MLE[sig], d.eta_mean[sig], s=10, color=CAT[1], lw=0, zorder=5, label="FDR < 0,05")
+        ax.set_xlim(-lim, lim)
+        ax.set_ylim(-lim, lim)
+        ax.set_title(mpl_lab(BLAB[k]), fontsize=10, loc="left")
+        ax.set_xlabel(mpl_lab("log₂FC MLE (β̂)"), fontsize=9)
+        style_axes(ax)
+        ax.grid(axis="y", color=GRID, lw=.8)
+    axes[0].set_ylabel("Media posterior de η (IC 95 %)", fontsize=9)
+    axes[0].legend(frameon=False, fontsize=8, loc="upper left")
+    fig.tight_layout()
+    p = FIG / "fig_bayes_contraccion.png"
+    fig.savefig(p, facecolor="white")
+    plt.close(fig)
+    return p
+
+
+def fig_bayes_cov(S):
+    setup_mpl()
+    B = S["bsim"]
+    rec = pd.DataFrame(B["recovery"]["by_contrast"])
+    keys = [x["key"] for x in B["contrasts"]]
+    fig, ax = plt.subplots(figsize=(9.5, 4.6))
+    x = np.arange(len(keys))
+    series = [("well_specified", "coverage_delta", CAT[0], "o", "Bayesiano · modelo correcto"),
+              ("sparse_type_specific", "coverage_delta", CAT[0], "s", "Bayesiano · efecto en un solo tipo"),
+              ("well_specified", "coverage_deterministic_wald", CAT[1], "o", mpl_lab("Determinista β̂ ± 1,96 s · modelo correcto")),
+              ("sparse_type_specific", "coverage_deterministic_wald", CAT[1], "s", "Determinista · efecto en un solo tipo")]
+    for i, (sc, col, colr, mk, lab) in enumerate(series):
+        v = [float(rec[(rec.contrast == k) & (rec.scenario == sc)][col].iloc[0]) for k in keys]
+        ax.plot(x + (i - 1.5) * 0.12, v, mk, color=colr, ms=6, mfc=colr if sc == "well_specified" else "white", mew=1.4, label=lab)
+    ax.axhline(.95, color=INK2, lw=1, ls="--", label="0,95 nominal")
+    ax.set_xticks(x)
+    ax.set_xticklabels([mpl_lab(BLAB[k]).replace(" · ", "\n", 1) for k in keys], fontsize=8)
+    ax.set_ylabel("Cobertura del IC 95 % de δ")
+    style_axes(ax)
+    ax.grid(axis="y", color=GRID, lw=.8)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(.5, -.2))
+    fig.tight_layout()
+    p = FIG / "fig_bayes_recuperacion.png"
+    fig.savefig(p, facecolor="white")
+    plt.close(fig)
+    return p
+
+
+def bayes_methods_md(S):
+    B = S["bsim"]
+    cfg, reg = B["config"], B["regions"]
+    grp = " · ".join(f"{RLAB[r]} {len(reg[r]['groups'])}" for r in ("HY", "ACA", "HIP", "MOB"))
+    alph = "; ".join(f"{RLAB[r]} {len(reg[r]['composition']['donors_used'])} donantes, α₀ ≈ {fmt(reg[r]['composition']['alpha0_used'])}"
+                     for r in ("HY", "ACA", "HIP", "MOB"))
+    md = []
+    A = md.append
+    A("## Complemento bayesiano por tipo celular del escenario\n")
+    A("<span class=\"tag t-inf\">simulado</span>\n")
+    A(f"""`scripts/simulate_bayesian_celltype.py` agrega, **al lado** del escenario determinista anterior (que no cambia y sigue
+siendo la opción por defecto de los visores), una versión bayesiana que reemplaza el multiplicador único por un efecto propio de
+cada tipo celular con su incertidumbre. La pregunta es qué se puede decir de un efecto distinto por tipo celular a partir del
+**mismo** dato bulk. El escenario determinista equivale a fijar el mismo efecto en todos los tipos:
+""")
+    A(TX(r"E^{\mathrm{esc}}_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\beta_g}\quad\Longleftrightarrow\quad \delta_{gk}=\beta_g\ \ \text{para todo tipo } k\text{, sin incertidumbre}"))
+    A("**Mezcla.** La señal bulk de un gen es una mezcla: cada tipo celular contribuye según su abundancia en la región y cuánto expresa el gen.\n")
+    A(TX(r"w_{gk}=\frac{\pi_k\,\mu_{gk}}{\sum_{j}\pi_j\,\mu_{gj}}"))
+    A("**Verosimilitud** (linealización de primer orden del log₂ de la mezcla):\n")
+    A(TX(r"\hat\beta_g\mid\delta_{g\cdot}\;\sim\;\mathcal N\!\Big(\sum_{k} w_{gk}\,\delta_{gk},\;s_g^{2}\Big)"))
+    A("**Prior jerárquico** (unidades log₂):\n")
+    A(TX(r"\delta_{gk}=\theta_g+u_{gk},\qquad \theta_g\sim\mathcal N(0,\tau^{2}),\qquad u_{gk}\sim\mathcal N(0,\sigma_u^{2}),\qquad \tau,\sigma_u\sim\mathrm{HalfNormal}(1)"))
+    A(tbl(["Término", "Significado"], [
+        [TI(r"\hat\beta_g,\ s_g"), "log₂FC **MLE** y su error estándar (DESeq2 / limma) del contraste; nunca el valor regularizado"],
+        [TI(r"\pi_k"), "composición por **clase** celular de la región CCF en el donante ABCA-2"],
+        [TI(r"\mu_{gk}"), f"conteo MERFISH medio del gen en la clase {c('Zhang2023')}"],
+        [TI(r"k"), f"clases de la taxonomía del atlas; las de < {pct(cfg['group_min_share'], 0)} o < {cfg['group_min_cells']} células se agrupan: {grp} grupos"],
+        [TI(r"\theta_g,\ u_{gk}"), "efecto compartido del gen y desviación propia del tipo celular"],
+        [TI(r"\tau,\ \sigma_u"), f"hiperparámetros comunes a todos los genes del contraste; grilla de {cfg['grid_points']}×{cfg['grid_points']} puntos en [0, {dec(cfg['grid_max'], 0)}] con prior semi-normal; también se reportan sus máximos de verosimilitud marginal"],
+    ]))
+    A("**Verosimilitud marginal de los hiperparámetros**, que permite estimarlos con todos los genes del contraste:\n")
+    A(TX(r"\hat\beta_g\sim\mathcal N(0,v_g),\qquad v_g=s_g^{2}+\tau^{2}+\sigma_u^{2}\,\lVert w_g\rVert^{2}"))
+    A("**Posterior conjugada, cerrada, dado w** (con " + TI(r"c_{gk}=\tau^{2}+\sigma_u^{2}w_{gk}") + "):\n")
+    A(TX(r"\mathbb E[\delta_{gk}\mid\hat\beta_g]=\frac{c_{gk}}{v_g}\,\hat\beta_g,\qquad \mathrm{Var}[\delta_{gk}\mid\hat\beta_g]=\tau^{2}+\sigma_u^{2}-\frac{c_{gk}^{2}}{v_g}"))
+    A("La media posterior de cada tipo es el log₂FC observado multiplicado por un factor de **contracción** que crece con el peso "
+      "del tipo. El efecto regional implícito es " + TI(r"\eta_g=\sum_k w_{gk}\delta_{gk}") + ".\n")
+    A("**Composición incierta.** La composición no se conoce sin error: se usa una Dirichlet centrada en el donante ABCA-2 cuya "
+      "concentración se calibra por momentos con la varianza entre los donantes Zhuang que cubren la misma región:\n")
+    A(TX(r"\pi\sim\mathrm{Dir}\big(\alpha_0\,\hat p^{\,\mathrm{ABCA\text{-}2}}\big),\qquad \alpha_0+1=\frac{\sum_k\bar p_k(1-\bar p_k)}{\sum_k\big[\widehat{\mathrm{Var}}_{\mathrm{donantes}}(p_k)-\bar p_k(1-\bar p_k)/n\big]}"))
+    A(f"({alph}; sensibilidad con " + TI(r"\alpha_k=n_k+\tfrac12") + " a partir de los conteos de ABCA-2.)\n")
+    A(f"**Integración Monte Carlo** ({fmt(cfg['n_draws'])} extracciones, semilla {cfg['seed']}). Cada extracción *d* combina una "
+      "composición " + TI(r"\pi^{(d)}") + " y un par " + TI(r"(\tau,\sigma_u)^{(d)}") + " de su posterior en grilla; la posterior "
+      "de δ es la mezcla equiponderada de las *D* normales (cuantiles por bisección de su función de distribución):\n")
+    A(TX(r"p(\delta_{gk}\mid\hat\beta)\approx\frac1D\sum_{d=1}^{D}\mathcal N\big(m^{(d)}_{gk},V^{(d)}_{gk}\big),\qquad P(\delta_{gk}>0)=\frac1D\sum_{d}\Phi\!\Big(\tfrac{m^{(d)}_{gk}}{\sqrt{V^{(d)}_{gk}}}\Big)"))
+    A("Para cada célula *c* del tipo *k(c)*, la expresión simulada que muestran los visores en modo bayesiano es:\n")
+    A(TX(r"\tilde E_{c,g}=E^{\mathrm{ref}}_{c,g}\;2^{\,\mathbb E[\delta_{g,k(c)}\mid\hat\beta]}"))
+    A(f"""**Chequeo de recuperación.** Se simulan efectos verdaderos δ conocidos con los τ, σ<sub>u</sub>, s<sub>g</sub>, pesos y
+composición incierta reales de cada contraste, se generan β̂, se **reajusta todo** el procedimiento (hiperparámetros incluidos) y
+se mide la cobertura del IC 95 % ({cfg['recovery_replicates']} réplicas por contraste y escenario, {cfg['recovery_draws']}
+extracciones). Dos escenarios: uno que sigue el modelo y otro deliberadamente mal especificado, con el efecto concentrado en un
+solo tipo celular. Se compara con el intervalo determinista β̂ ± 1,96 s aplicado a cada tipo.
+""")
+    return "\n".join(md)
+
+
+def bayes_results_md(S):
+    B = S["bsim"]
+    md = []
+    A = md.append
+    A("## Complemento bayesiano por tipo celular\n")
+    A("<span class=\"tag t-inf\">simulado</span>\n")
+    rows = []
+    for x in B["contrasts"]:
+        h = x["hyper"]
+        rows.append([BLAB[x["key"]], fmt(x["genes"]), x["groups"],
+                     f"{dec(h['tau_post_median'])} [{dec(h['tau_post_95'][0])}–{dec(h['tau_post_95'][1])}]",
+                     f"{dec(h['sigma_u_post_median'])} [{dec(h['sigma_u_post_95'][0])}–{dec(h['sigma_u_post_95'][1])}]",
+                     f"{dec(h['tau_ML'])} / {dec(h['sigma_u_ML'])}",
+                     dec(x["median_abs_eta_over_abs_bhat"]), x["fdr_genes_in_panel"],
+                     f"{x['eta_p95_genes']} ({x['eta_p95_up']} ↑, {x['eta_p95_down']} ↓)"])
+    A("### Hiperparámetros y contracción\n")
+    A(tbl(["Contraste", "Genes", "Grupos", "τ mediana [IC 95 %]", "σ<sub>u</sub> mediana [IC 95 %]", "Máx. verosimilitud τ / σ<sub>u</sub>",
+           "Contracción: mediana de ∣E[η]∣ / ∣β̂∣", "FDR < 0,05", "P(η>0) > 0,975 o < 0,025"], rows,
+          ["l", "r", "r", "r", "r", "r", "r", "r", "r"]))
+    aca = next(x for x in B["contrasts"] if x["key"] == "ACA|primary")
+    hip = next(x for x in B["contrasts"] if x["key"] == "HIP|M3_E4")
+    zero = [BLAB[x["key"]] for x in B["contrasts"] if x["eta_p95_genes"] == 0]
+    A(f"""En el escenario determinista el efecto de cada tipo celular es exactamente β̂ (razón 1, sin intervalo por tipo). En el
+bayesiano, el efecto regional η se **contrae hacia 0** en proporción al ruido de cada gen y a la dispersión de efectos del contraste:
+la mediana de |E[η]|/|β̂| es {dec(aca['median_abs_eta_over_abs_bhat'])} en corteza y mucho menor en los estratos de ozono sin señal, donde
+τ es casi cero y todo se contrae. En corteza σ<sub>u</sub> (heterogeneidad específica de tipo) es mayor que τ; en la mayoría de los
+contrastes σ<sub>u</sub> es compatible con cero. Los genes con evidencia fuerte por FDR siguen siendo los que el modelo separa de cero:
+en corteza {aca['eta_and_fdr']} de los {aca['eta_p95_genes']} genes con P(η>0) > 0,975 o < 0,025 tienen además FDR < 0,05
+(de {aca['fdr_genes_in_panel']} con FDR en el panel); en hipocampo 3 m · APOE4, {hip['eta_and_fdr']} de {hip['eta_p95_genes']}.
+Sin ningún gen con esa probabilidad extrema: {', '.join(zero)}.
+""")
+    A(tbl(["Contraste", "Genes con P(η>0) > 0,975 o < 0,025 (ordenados por |P − 0,5|)"],
+          [[BLAB[x["key"]], ", ".join(f"*{s}*" for s in x["eta_genes_list"][:10]) + (f" … (+{len(x['eta_genes_list']) - 10})" if len(x["eta_genes_list"]) > 10 else "")]
+           for x in B["contrasts"] if x["eta_genes_list"]]))
+    t, _ = figure(fig_bayes_shrink(S), "Determinista frente a bayesiano: cada punto es un gen del panel, log₂FC MLE (x) frente a la media "
+                  "posterior del efecto regional η (y) con su IC 95 %. Línea discontinua: identidad (escenario determinista). Naranja: "
+                  "FDR < 0,05 en el análisis bulk. Fuente: `results/bayesian_simulation/posterior_regional_by_gene.tsv.gz`. "
+                  "<span class='tag t-inf'>simulado</span>")
+    A(t)
+    A("### Pares gen × tipo celular\n")
+    rows = []
+    for x in B["contrasts"]:
+        if x["pairs_p_gt_095"] + x["pairs_p_lt_005"] == 0:
+            continue
+        rows.append([BLAB[x["key"]], x["pairs_p_gt_095"], x["pairs_p_lt_005"], x["genes_with_any_strong_type"],
+                     x["genes_strong_in_all_types"], ", ".join(f"{gname} ({n})" for gname, n in x["strong_groups"][:3]),
+                     pct(x["mean_u_variance_reduction"], 2)])
+    zero_p = [BLAB[x["key"]] for x in B["contrasts"] if x["pairs_p_gt_095"] + x["pairs_p_lt_005"] == 0]
+    A(tbl(["Contraste", "Pares P(δ>0) > 0,95", "Pares < 0,05", "Genes", "…en todos los tipos", "Grupos más frecuentes (pares)",
+           "Varianza a priori de u aprendida (media)"], rows, ["l", "r", "r", "r", "r", "l", "r"]))
+    fos = B["fosb"]
+    A(f"""Sin ningún par: {', '.join(zero_p)}. Los datos explican como máximo **{pct(B['u_red_max_mean'], 1)}** (media por contraste)
+de la varianza a priori de la desviación específica de tipo {TI('u_{gk}')}: esa parte del efecto **casi no se aprende**. Por eso la
+probabilidad extrema aparece en el tipo con **mayor peso** w: el modelo reasigna la señal bulk a quien más contribuye a ella, lo que es
+una consecuencia de los pesos del atlas no expuesto y **no** demuestra que ese tipo haya respondido. Ejemplo: *Fosb* en corteza
+(β̂ = {dec(fos['bhat'])}), cuyo grupo de mayor peso es {fos['group'][3:]} (w = {dec(fos['w'])}): E[δ] = {dec(fos['mean'])}
+[{dec(fos['lo'])}, {dec(fos['hi'])}], P(δ>0) = {dec(fos['p'], 3)}; en los otros {fos['n_groups'] - 1} grupos la media posterior
+mediana es {dec(fos['other'])}, con intervalos que incluyen 0 (capturas 3D en la sección de modelos 3D). La sensibilidad a la
+composición (Dirichlet con α<sub>k</sub> = n<sub>k</sub> + ½) cambia {aca['sensitivity_count_dirichlet']['changed_p095_calls']}
+clasificaciones P > 0,95 / < 0,05 en corteza y ninguna en los demás contrastes.
+""")
+    A("### Chequeo de recuperación\n")
+    ov = B["recovery"]["overall"]
+    ws, sp = ov["well_specified"], ov["sparse_type_specific"]
+    A(tbl(["Escenario simulado", "Cobertura IC 95 % δ (bayes)", "Cobertura η (bayes)", "Cobertura determinista β̂ ± 1,96 s",
+           "RMSE δ bayes", "RMSE δ determinista"],
+          [["Sigue el modelo", pct(ws["coverage_delta"]), pct(ws["coverage_eta"]), pct(ws["coverage_deterministic_wald"]),
+            dec(ws["rmse_bayes"], 3), dec(ws["rmse_deterministic"], 3)],
+           ["Efecto en un solo tipo (mal especificado)", pct(sp["coverage_delta"]), pct(sp["coverage_eta"]),
+            pct(sp["coverage_deterministic_wald"]), dec(sp["rmse_bayes"], 3), dec(sp["rmse_deterministic"], 3)]],
+          ["l", "r", "r", "r", "r", "r"]))
+    A("""La cobertura bayesiana queda cerca del 95 % nominal, y por encima en los estratos sin señal (τ ≈ 0), donde los intervalos son
+conservadores. Aplicar el intervalo determinista a cada tipo celular, como si todos tuvieran el mismo efecto, cubre menos cuando hay
+heterogeneidad entre tipos y su error cuadrático medio es varias veces mayor. El modelo es **honesto sobre su incertidumbre**, aunque
+aprenda poco sobre los tipos individuales.
+""")
+    t, _ = figure(fig_bayes_cov(S), "Chequeo de recuperación: cobertura del IC 95 % de δ por contraste en datos simulados con los parámetros "
+                  "reales, para el intervalo bayesiano (azul) y el determinista aplicado a cada tipo (naranja). Relleno: datos que siguen "
+                  "el modelo; vacío: efecto concentrado en un tipo. Fuente: `results/bayesian_simulation/summary.json` y "
+                  "`recovery_check.tsv`. <span class='tag t-inf'>simulado</span>", "92%")
+    A(t)
+    return "\n".join(md)
+
+
 # ---------------------------------------------------------------- data
 def load():
     S = {}
@@ -344,6 +588,12 @@ def load():
     S["cap"] = J("reports/informe_resultados_2026-12/figures/captures_3d.json") if (FIG / "captures_3d.json").exists() else None
     S["rsess"] = _reg("results/ozone/R_session_info.txt").read_text()
     S["streams"] = T("results/network_inference/streamline_experiments.tsv")
+    S["bsim"] = J("results/bayesian_simulation/summary.json")
+    S["bsim_t"] = T("results/bayesian_simulation/posterior_gene_by_celltype.tsv.gz")
+    S["bsim_g"] = T("results/bayesian_simulation/posterior_regional_by_gene.tsv.gz")
+    _reg("results/bayesian_simulation/recovery_check.tsv")
+    S["cap_hz"] = J("results/findings_slides/captures_3d_hidezero/captures_3d.json")
+    bayes_prep(S)
     return S
 
 
@@ -439,6 +689,9 @@ hipotálamo, miRNA y ozono la reproducción es parcial por insumos no depositado
 **Integración espacial y de red** <span class="tag t-inf">inferido</span>: sólo una fracción de los genes significativos está en
 el panel MERFISH de 1.122 genes (p. ej., 1 de 11 en hipotálamo: Tll1). La red de proyecciones inferida no alcanza
 p < 0,05 en ningún conjunto (mínimo p = {dec(sc_best.perm_p, 3)}, {sc_best.contrast} {'↑' if sc_best.direction == 'up' else '↓'}).
+El **complemento bayesiano** por tipo celular contrae el efecto regional hacia 0 (mediana |E[η]|/|β̂| = {dec(next(x for x in S['bsim']['contrasts'] if x['key'] == 'ACA|primary')['median_abs_eta_over_abs_bhat'])} en
+corteza), mantiene una cobertura cercana al 95 % en el chequeo de recuperación y muestra que, con una observación bulk por gen, el
+efecto específico de cada tipo celular apenas se identifica (≤ {pct(S['bsim']['u_red_max_mean'], 1)} de su varianza a priori).
 
 **Lo que NO se puede concluir.** (i) Qué células responden a la exposición: ningún dato unicelular o espacial procede de
 animales expuestos. (ii) Una relación dosis-respuesta en bulbo olfatorio: dosis y lote están confundidos. (iii) Que la
@@ -680,6 +933,7 @@ donde β es el log2FC regularizado del contraste (escenarios alternativos con la
 por región: no identifica qué células responden, no modela pérdida ni migración celular, y el atlas no es un control
 experimental de los animales bulk. Color: log2(1 + conteo) con escala común entre referencia y escenario. <span class="tag t-inf">simulado</span>
 """)
+    A(bayes_methods_md(S))
     A("## Tractos de sustancia blanca (CCFv3)\n")
     A(f"""`scripts/build_fiber_tract_assets.py` extrae del volumen de anotación CCFv3 2020 a 25 µm (SHA-256
 `{S['tracts']['annotation_sha256'][:16]}…`) {len(S['tracts']['tracts'])} haces definidos por sus acrónimos (p. ej. cuerpo calloso
@@ -942,6 +1196,7 @@ basal, no como reconstrucción validada.
     t, _ = figure(copy_fig("results/spatial_reference/figures/Tll1_detection_by_substructure.png", "tll1_substructure.png"),
                   "Detección basal de Tll1 por subestructura hipotalámica en el donante no expuesto. Figura de `results/spatial_reference/figures/`.", "80%")
     A(t)
+    A(bayes_results_md(S))
 
     # --- network
     A("## Red de proyecciones inferida\n")
@@ -1003,6 +1258,32 @@ superficies de tractos son anatómicas (CCFv3) y las líneas finas son trayector
               f"Corteza cingulada, *Fosb*, vista de cerebro completo con las {len(net['experiments_per_source']['ACA'])} trayectorias Allen "
               "inyectadas en ACAd/ACAv (leyenda inferior con el identificador de cada experimento). Conectividad medida en ratones de "
               "tipo silvestre no expuestos. <span class='tag t-inf'>simulado / anatómico</span>"))
+    hz = {x["name"]: x for x in S["cap_hz"]["captures"]}
+
+    def cap_hz(name, text, width="100%"):
+        x = hz[name]
+        dst = FIG / (name + ".png")
+        shutil.copy2(_reg(x["file"]), dst)
+        return figure(dst, text, width)[0]
+
+    fos = S["bsim"]["fosb"]
+    A("## Corteza cingulada anterior · Fosb · complemento bayesiano\n")
+    hc = hz["3d_10_corteza_Fosb_bayes_media"]["cells"]
+    A(f"""Las dos capturas siguientes usan el modo bayesiano del visor de corteza (`scripts/capture_report_3d.py --hide-zero`, el
+mismo juego de capturas de la presentación de hallazgos). Para que sobre la anatomía sólo se vean células con señal medida, se
+**ocultan las {fmt(hc['hidden'])} células con conteo medido cero** y se muestran {fmt(hc['shown'])} de {fmt(hc['registered'])}; la
+exclusión es sólo visual (una célula con conteo cero sigue en cero en cualquier escenario).
+""")
+    A(cap_hz("3d_10_corteza_Fosb_bayes_media",
+             f"Corteza cingulada, *Fosb*, **media posterior de δ por tipo celular** (escala divergente centrada en 0). {fos['group'][3:]} "
+             f"(w = {dec(fos['w'])}): E[δ] = {dec(fos['mean'])} [{dec(fos['lo'])}, {dec(fos['hi'])}]; resto de los tipos ≈ {dec(fos['other'])}, "
+             "con intervalos que incluyen 0. Izquierda: referencia MERFISH medida; derecha: escenario bayesiano "
+             f"({TI(r'E^{\mathrm{ref}}_{c,g}\,2^{\mathbb E[\delta_{g,k(c)}]}')}). "
+             "<span class='tag t-med'>medido</span> referencia · <span class='tag t-inf'>simulado</span> escenario bayesiano"))
+    A(cap_hz("3d_11_corteza_Fosb_bayes_prob",
+             f"Corteza cingulada, *Fosb*, **P(δ > 0) por tipo celular**. La probabilidad extrema se concentra en el tipo de mayor peso "
+             f"(P = {dec(fos['p'], 3)} en {fos['group'][3:]}): refleja la reasignación de la señal bulk según los pesos del atlas no "
+             "expuesto, no una medición de qué célula respondió. <span class='tag t-inf'>simulado bayesiano</span>"))
     A("## Hipocampo · ozono 3 meses APOE4 · Epha6\n")
     A(cap_fig("3d_05_hipocampo_O3_M3E4_Epha6_fimbria",
               f"Hipocampo (CA1–CA3, giro dentado; {fmt(sp_hip['cells'])} células), estrato de ozono 3 meses · APOE4, *Epha6* (↓, FDR < 0,05 en "
@@ -1027,7 +1308,7 @@ superficies de tractos son anatómicas (CCFv3) y las líneas finas son trayector
               f"p = {dec(float(sc.set_index(['contrast', 'direction']).loc[('HIP_M3_E4', 'down'), 'perm_p']), 3)}). "
               "<span class='tag t-inf'>inferido</span>", "86%"))
     A(tbl(["Captura", "Visor", "Estado fijado", "Naturaleza"],
-          [[x["name"], f"`{x['page']}`", ", ".join(f"{k}={v}" for k, v in {**x["requested"], **x["state"]}.items()), x["nature"]] for x in cap["captures"]]))
+          [[x["name"], f"`{x['page']}`", ", ".join(f"{k}={v}" for k, v in {**x["requested"], **x["state"]}.items()), x["nature"]] for x in cap["captures"] + [hz[k] for k in ("3d_10_corteza_Fosb_bayes_media", "3d_11_corteza_Fosb_bayes_prob")]]))
 
     # ======================================================== 7. discussion
     A("# Discusión\n")
@@ -1045,7 +1326,9 @@ microarray de miRNA prácticamente no tiene señal tras la corrección por multi
 **Lo inferido.** La capa espacial responde a «dónde se expresa basalmente un gen afectado», no a «qué célula respondió». Está
 limitada por el panel de 1.122 genes (un solo gen para hipotálamo; ninguno de los tres genes corticales principales) y por un único
 donante macho. La red de proyecciones combina conectividad y expresión de animales no expuestos; ninguno de sus conjuntos es
-significativo y el peso se concentra en la propia región fuente.
+significativo y el peso se concentra en la propia región fuente. El complemento bayesiano por tipo celular hace explícito el límite de
+esta capa: con una sola observación bulk por gen, la parte del efecto propia de cada tipo celular queda prácticamente sin identificar y
+la ordenan los pesos del atlas; su aporte es cuantificar la incertidumbre y contraer los efectos ruidosos, no localizar la respuesta.
 """)
     A("## Limitaciones\n")
     A(f"""- **Tamaño muestral**: 3–4 animales por grupo en todos los contrastes; poder bajo y resultados sensibles a un animal (hipotálamo).
@@ -1057,6 +1340,10 @@ significativo y el peso se concentra en la propia región fuente.
   conectividad de ratones silvestres no expuestos y un solo experimento para MOB.
 - **Insumos incompletos**: hipotálamo sin factores RUVg; escala de miRNA no documentada; NO₂ sin datos por muestra.
 - **Tejido bulk**: cambios de composición celular y de regulación génica no pueden separarse.
+- **Identificabilidad (complemento bayesiano)**: una observación bulk por gen; el efecto por tipo celular apenas se aprende
+  (≤ {pct(S['bsim']['u_red_max_mean'], 1)} de la varianza a priori de u, media por contraste) y lo ordenan los pesos w del atlas no
+  expuesto. σ<sub>u</sub> sólo se distingue de τ porque unos genes se concentran en un tipo y otros se reparten; las probabilidades
+  P(δ>0) extremas por tipo son consecuencia de los pesos, no evidencia de respuesta celular.
 - **Inferencia ≠ causalidad**: el escenario espacial y la red son herramientas de generación de hipótesis.
 """)
     A("## Trabajo futuro\n")
@@ -1073,7 +1360,7 @@ significativo y el peso se concentra en la propia región fuente.
     A(f"""Repositorio: <https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse> · sitio:
 <https://amarusimonaguerojimenez.github.io/Air-Pollution-Brain-Omics-Mouse/es/>. Commits de referencia: `861cdc5` (tractos de
 sustancia blanca, conectividad Allen, visores de hipocampo y bulbo olfatorio), `71caa4c` (red de proyecciones inferida y simulación de
-vulnerabilidad de tractos) y `acf96f1` (presentación de hallazgos); este informe se generó sobre `{head}` con cambios locales sin
+vulnerabilidad de tractos), `acf96f1` (presentación de hallazgos) y `3b4c50a` (complemento bayesiano por tipo celular); este informe se generó sobre `{head}` con cambios locales sin
 confirmar.
 
 ```bash
@@ -1092,14 +1379,16 @@ Rscript scripts/replicate_pm_papers.R
 Rscript scripts/replicate_mirna_ozone.R
 .venv-analysis/bin/python scripts/analyze_enrichment.py
 .venv-analysis/bin/python scripts/analyze_network_inference.py
+.venv-analysis/bin/python scripts/simulate_bayesian_celltype.py
 # 3. Visores, capturas e informe
 .venv-analysis/bin/python scripts/render_docs.py
 .venv-analysis/bin/python scripts/capture_report_3d.py
+.venv-analysis/bin/python scripts/capture_report_3d.py --hide-zero --out results/findings_slides/captures_3d_hidezero
 .venv-analysis/bin/python scripts/build_results_report.py
 ```
 
 Las versiones de los paquetes están en `metadata/analysis_environment.json` y `requirements-analysis.txt`; las sesiones de R en
-`results/*/R_session_info.txt`. Semillas fijas: 20261018 (análisis primarios), {net['permutation']['seed']} (permutaciones de red).
+`results/*/R_session_info.txt`. Semillas fijas: 20261018 (análisis primarios), {net['permutation']['seed']} (permutaciones de red), {S['bsim']['config']['seed']} (complemento bayesiano).
 """)
 
     # ======================================================== bibliography
@@ -1137,6 +1426,7 @@ p,li{text-align:left}
 code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.86em;background:#f3f5f8;padding:0 .2em;border-radius:3px}
 pre{background:#f6f7f9;border:1px solid var(--grid);border-radius:6px;padding:10px 12px;font-size:.82rem;line-height:1.35;white-space:pre-wrap;break-inside:avoid}
 pre code{background:none;padding:0}
+p code,li code,figcaption code,td code,a.uri{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;margin:.6rem 0 .4rem;font-size:.8rem;font-variant-numeric:tabular-nums;break-inside:auto}
 thead th{background:#eef3fa;color:var(--dark);text-align:left;border-bottom:1.5px solid var(--axis);padding:5px 6px;vertical-align:bottom}
 td{border-bottom:1px solid var(--grid);padding:4px 6px;vertical-align:top}
@@ -1150,6 +1440,10 @@ figcaption{font-size:.82rem;color:#333;text-align:left;margin-top:.4rem;line-hei
 .t-inf{color:#9a4a00;border-color:#f18a59;background:#fff3ec}
 .portada-nota{border-left:4px solid var(--accent);background:#f3f7fc;padding:10px 16px;margin:0 0 1rem;font-size:.92rem}
 .formula{font-size:1.12rem;text-align:center;margin:.8rem 0;padding:.5rem;background:#f6f7f9;border-radius:6px;font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.formula-k{margin:.6rem 0 .8rem;padding:.2rem .6rem;background:#f6f7f9;border-radius:6px;overflow-x:auto;overflow-y:hidden;break-inside:avoid}
+.formula-k .katex-display{margin:.5rem 0}
+.katex{font-size:1.06em}
+td .katex{font-size:1.15em}
 nav#TOC{background:var(--page);border:1px solid var(--grid);border-radius:6px;padding:12px 20px;margin:1rem 0 2rem;font-size:.9rem;break-after:page}
 nav#TOC>ul{columns:2;column-gap:28px}
 nav#TOC ul{list-style:none;padding-left:.9em;margin:0}
@@ -1227,7 +1521,7 @@ def print_pdf(html_path, pdf_path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--no-pdf", action="store_true")
+    ap.add_argument("--pdf", action="store_true", help="also print informe.pdf (off by default: the HTML is the maintained version)")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
@@ -1243,23 +1537,24 @@ def main():
     html_path = OUT / "informe.html"
     subprocess.run(["pandoc", str(md_path.name), "-o", str(html_path.name), "--standalone", "--embed-resources",
                     "--toc", "--toc-depth=2", "--css", css_path.name, "--metadata", "toc-title=Contenido",
-                    "--from", "markdown+pipe_tables+fenced_divs+bracketed_spans+implicit_figures-tex_math_dollars",
+                    f"--katex={os.path.relpath(KATEX, OUT)}/",
+                    "--from", "markdown+pipe_tables+fenced_divs+bracketed_spans+implicit_figures-tex_math_dollars+tex_math_single_backslash",
                     "--to", "html5"], cwd=OUT, check=True)
     (OUT / "fuentes_sha256.json").write_text(json.dumps(dict(built=DATE, generator="scripts/build_results_report.py",
                                                              files=[dict(path=p, sha256=h) for p, h in sorted(SOURCES.items())]),
                                                         indent=2, ensure_ascii=False) + "\n")
     print(f"{md_path.relative_to(ROOT)}: {FIGN[0]} figuras, {len(ORDER)} referencias, {len(SOURCES)} fuentes")
-    if not args.no_pdf:
+    if args.pdf:
         broken = print_pdf(html_path, OUT / "informe.pdf")
         print("PDF:", (OUT / "informe.pdf").relative_to(ROOT), "imágenes rotas:", broken)
-    publish()
+    publish(pdf=args.pdf)
 
 
-def publish():
-    """Copy the report to docs/reports/ so the website (GitHub Pages) serves it."""
+def publish(pdf=False):
+    """Copy the report to docs/reports/ so the website (GitHub Pages) serves it (HTML; PDF only with --pdf)."""
     dest = ROOT / "docs/reports" / OUT.name
     dest.mkdir(parents=True, exist_ok=True)
-    for name in ("informe.pdf", "informe.html", "informe.md", "informe.css", "fuentes_sha256.json"):
+    for name in (("informe.pdf",) if pdf else ()) + ("informe.html", "informe.md", "informe.css", "fuentes_sha256.json"):
         if (OUT / name).exists():
             shutil.copy2(OUT / name, dest / name)
     shutil.copytree(FIG, dest / "figures", dirs_exist_ok=True)

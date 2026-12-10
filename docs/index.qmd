@@ -46,6 +46,12 @@ Interactive slides summarizing the project's main findings: measured results in 
 
 [Open the main findings slides (Spanish)](es/findings.html){.btn .btn-primary}
 
+## Detailed results report
+
+A written report (December 2026, Spanish only) covering methods, results for each tissue and exposure, reproductions of the original studies, the inferred network, the Bayesian cell-type complement to the spatial scenario (model, hyperparameters, shrinkage, recovery check and identifiability) and captures of the 3D viewers. All figures are the project's own; every number is read from `results/` and the appendix lists the source files with their SHA-256.
+
+[Open the detailed report (Spanish, HTML)](reports/informe_resultados_2026-12/informe.html){.btn .btn-primary}
+
 ## Spatial anatomy and prediction
 
 Explore **physical sections, ACA layers and hypothalamic nuclei**, together with measured detection maps whose denominators include zeros. The new Bayesian baseline chapter evaluates spatial predictions on reserved whole sections and displays latent-mean and new-cell/new-section uncertainty separately. The reference remains one unexposed donor.

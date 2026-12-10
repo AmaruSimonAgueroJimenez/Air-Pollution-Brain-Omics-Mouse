@@ -8,7 +8,7 @@ lang: es
 ::: {.portada-nota}
 **Naturaleza del documento.** Informe de lectura que reúne, con detalle metodológico, los resultados del repositorio
 *Air-Pollution-Brain-Omics-Mouse*. Todas las cifras se leen de `results/` y `metadata/` mediante
-`scripts/build_results_report.py`; ningún modelo se reajusta al generar este documento. Se leyeron 56 archivos
+`scripts/build_results_report.py`; ningún modelo se reajusta al generar este documento. Se leyeron 61 archivos
 fuente, cuyo SHA-256 figura en el Apéndice B. Las capturas 3D se generan con `scripts/capture_report_3d.py`.
 
 **Tres niveles de evidencia**, marcados a lo largo del texto: <span class="tag t-med">medido</span> resultado estadístico sobre
@@ -53,6 +53,9 @@ hipotálamo, miRNA y ozono la reproducción es parcial por insumos no depositado
 **Integración espacial y de red** <span class="tag t-inf">inferido</span>: sólo una fracción de los genes significativos está en
 el panel MERFISH de 1.122 genes (p. ej., 1 de 11 en hipotálamo: Tll1). La red de proyecciones inferida no alcanza
 p < 0,05 en ningún conjunto (mínimo p = 0,055, ACA_PM ↑).
+El **complemento bayesiano** por tipo celular contrae el efecto regional hacia 0 (mediana |E[η]|/|β̂| = 0,56 en
+corteza), mantiene una cobertura cercana al 95 % en el chequeo de recuperación y muestra que, con una observación bulk por gen, el
+efecto específico de cada tipo celular apenas se identifica (≤ 4,7 % de su varianza a priori).
 
 **Lo que NO se puede concluir.** (i) Qué células responden a la exposición: ningún dato unicelular o espacial procede de
 animales expuestos. (ii) Una relación dosis-respuesta en bulbo olfatorio: dosis y lote están confundidos. (iii) Que la
@@ -247,6 +250,95 @@ El **escenario** de los visores aplica a cada célula *c* y gen *g* el efecto bu
 donde β es el log2FC regularizado del contraste (escenarios alternativos con la MLE ± 1,96 EE). Es un **multiplicador uniforme**
 por región: no identifica qué células responden, no modela pérdida ni migración celular, y el atlas no es un control
 experimental de los animales bulk. Color: log2(1 + conteo) con escala común entre referencia y escenario. <span class="tag t-inf">simulado</span>
+
+## Complemento bayesiano por tipo celular del escenario
+
+<span class="tag t-inf">simulado</span>
+
+`scripts/simulate_bayesian_celltype.py` agrega, **al lado** del escenario determinista anterior (que no cambia y sigue
+siendo la opción por defecto de los visores), una versión bayesiana que reemplaza el multiplicador único por un efecto propio de
+cada tipo celular con su incertidumbre. La pregunta es qué se puede decir de un efecto distinto por tipo celular a partir del
+**mismo** dato bulk. El escenario determinista equivale a fijar el mismo efecto en todos los tipos:
+
+
+<div class="formula-k">
+\[E^{\mathrm{esc}}_{c,g}=E^{\mathrm{ref}}_{c,g}\,2^{\beta_g}\quad\Longleftrightarrow\quad \delta_{gk}=\beta_g\ \ \text{para todo tipo } k\text{, sin incertidumbre}\]
+</div>
+
+**Mezcla.** La señal bulk de un gen es una mezcla: cada tipo celular contribuye según su abundancia en la región y cuánto expresa el gen.
+
+
+<div class="formula-k">
+\[w_{gk}=\frac{\pi_k\,\mu_{gk}}{\sum_{j}\pi_j\,\mu_{gj}}\]
+</div>
+
+**Verosimilitud** (linealización de primer orden del log₂ de la mezcla):
+
+
+<div class="formula-k">
+\[\hat\beta_g\mid\delta_{g\cdot}\;\sim\;\mathcal N\!\Big(\sum_{k} w_{gk}\,\delta_{gk},\;s_g^{2}\Big)\]
+</div>
+
+**Prior jerárquico** (unidades log₂):
+
+
+<div class="formula-k">
+\[\delta_{gk}=\theta_g+u_{gk},\qquad \theta_g\sim\mathcal N(0,\tau^{2}),\qquad u_{gk}\sim\mathcal N(0,\sigma_u^{2}),\qquad \tau,\sigma_u\sim\mathrm{HalfNormal}(1)\]
+</div>
+
+| Término | Significado |
+| :--- | :--- |
+| \(\hat\beta_g,\ s_g\) | log₂FC **MLE** y su error estándar (DESeq2 / limma) del contraste; nunca el valor regularizado |
+| \(\pi_k\) | composición por **clase** celular de la región CCF en el donante ABCA-2 |
+| \(\mu_{gk}\) | conteo MERFISH medio del gen en la clase [[1](#ref-1)] |
+| \(k\) | clases de la taxonomía del atlas; las de < 1 % o < 50 células se agrupan: hipotálamo 11 · corteza cingulada 9 · hipocampo 8 · bulbo olfatorio 8 grupos |
+| \(\theta_g,\ u_{gk}\) | efecto compartido del gen y desviación propia del tipo celular |
+| \(\tau,\ \sigma_u\) | hiperparámetros comunes a todos los genes del contraste; grilla de 81×81 puntos en [0, 3] con prior semi-normal; también se reportan sus máximos de verosimilitud marginal |
+
+**Verosimilitud marginal de los hiperparámetros**, que permite estimarlos con todos los genes del contraste:
+
+
+<div class="formula-k">
+\[\hat\beta_g\sim\mathcal N(0,v_g),\qquad v_g=s_g^{2}+\tau^{2}+\sigma_u^{2}\,\lVert w_g\rVert^{2}\]
+</div>
+
+**Posterior conjugada, cerrada, dado w** (con \(c_{gk}=\tau^{2}+\sigma_u^{2}w_{gk}\)):
+
+
+<div class="formula-k">
+\[\mathbb E[\delta_{gk}\mid\hat\beta_g]=\frac{c_{gk}}{v_g}\,\hat\beta_g,\qquad \mathrm{Var}[\delta_{gk}\mid\hat\beta_g]=\tau^{2}+\sigma_u^{2}-\frac{c_{gk}^{2}}{v_g}\]
+</div>
+
+La media posterior de cada tipo es el log₂FC observado multiplicado por un factor de **contracción** que crece con el peso del tipo. El efecto regional implícito es \(\eta_g=\sum_k w_{gk}\delta_{gk}\).
+
+**Composición incierta.** La composición no se conoce sin error: se usa una Dirichlet centrada en el donante ABCA-2 cuya concentración se calibra por momentos con la varianza entre los donantes Zhuang que cubren la misma región:
+
+
+<div class="formula-k">
+\[\pi\sim\mathrm{Dir}\big(\alpha_0\,\hat p^{\,\mathrm{ABCA\text{-}2}}\big),\qquad \alpha_0+1=\frac{\sum_k\bar p_k(1-\bar p_k)}{\sum_k\big[\widehat{\mathrm{Var}}_{\mathrm{donantes}}(p_k)-\bar p_k(1-\bar p_k)/n\big]}\]
+</div>
+
+(hipotálamo 3 donantes, α₀ ≈ 829; corteza cingulada 3 donantes, α₀ ≈ 231; hipocampo 4 donantes, α₀ ≈ 341; bulbo olfatorio 3 donantes, α₀ ≈ 820; sensibilidad con \(\alpha_k=n_k+\tfrac12\) a partir de los conteos de ABCA-2.)
+
+**Integración Monte Carlo** (2.000 extracciones, semilla 20261210). Cada extracción *d* combina una composición \(\pi^{(d)}\) y un par \((\tau,\sigma_u)^{(d)}\) de su posterior en grilla; la posterior de δ es la mezcla equiponderada de las *D* normales (cuantiles por bisección de su función de distribución):
+
+
+<div class="formula-k">
+\[p(\delta_{gk}\mid\hat\beta)\approx\frac1D\sum_{d=1}^{D}\mathcal N\big(m^{(d)}_{gk},V^{(d)}_{gk}\big),\qquad P(\delta_{gk}>0)=\frac1D\sum_{d}\Phi\!\Big(\tfrac{m^{(d)}_{gk}}{\sqrt{V^{(d)}_{gk}}}\Big)\]
+</div>
+
+Para cada célula *c* del tipo *k(c)*, la expresión simulada que muestran los visores en modo bayesiano es:
+
+
+<div class="formula-k">
+\[\tilde E_{c,g}=E^{\mathrm{ref}}_{c,g}\;2^{\,\mathbb E[\delta_{g,k(c)}\mid\hat\beta]}\]
+</div>
+
+**Chequeo de recuperación.** Se simulan efectos verdaderos δ conocidos con los τ, σ<sub>u</sub>, s<sub>g</sub>, pesos y
+composición incierta reales de cada contraste, se generan β̂, se **reajusta todo** el procedimiento (hiperparámetros incluidos) y
+se mide la cobertura del IC 95 % (10 réplicas por contraste y escenario, 200
+extracciones). Dos escenarios: uno que sigue el modelo y otro deliberadamente mal especificado, con el efecto concentrado en un
+solo tipo celular. Se compara con el intervalo determinista β̂ ± 1,96 s aplicado a cada tipo.
 
 ## Tractos de sustancia blanca (CCFv3)
 
@@ -565,6 +657,80 @@ basal, no como reconstrucción validada.
 
 ![**Figura 13.** Detección basal de Tll1 por subestructura hipotalámica en el donante no expuesto. Figura de `results/spatial_reference/figures/`.](figures/resultados/tll1_substructure.png){#fig-13 width="80%"}
 
+## Complemento bayesiano por tipo celular
+
+<span class="tag t-inf">simulado</span>
+
+### Hiperparámetros y contracción
+
+| Contraste | Genes | Grupos | τ mediana [IC 95 %] | σ<sub>u</sub> mediana [IC 95 %] | Máx. verosimilitud τ / σ<sub>u</sub> | Contracción: mediana de ∣E[η]∣ / ∣β̂∣ | FDR < 0,05 | P(η>0) > 0,975 o < 0,025 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hipotálamo · PM | 1.003 | 11 | 0,28 [0,23–0,34] | 0,07 [0,00–0,24] | 0,29 / 0,00 | 0,22 | 1 | 4 (0 ↑, 4 ↓) |
+| Corteza · PM | 916 | 9 | 0,06 [0,00–0,14] | 0,24 [0,14–0,29] | 0,08 / 0,25 | 0,56 | 76 | 113 (69 ↑, 44 ↓) |
+| Hipocampo O₃ · 3 m APOE3 | 1.008 | 8 | 0,01 [0,00–0,04] | 0,02 [0,00–0,06] | 0,00 / 0,00 | 0,00 | 0 | 0 (0 ↑, 0 ↓) |
+| Hipocampo O₃ · 3 m APOE4 | 1.008 | 8 | 0,21 [0,05–0,27] | 0,23 [0,01–0,43] | 0,23 / 0,23 | 0,28 | 6 | 30 (11 ↑, 19 ↓) |
+| Hipocampo O₃ · 17 m APOE3 | 1.008 | 8 | 0,02 [0,00–0,07] | 0,05 [0,00–0,12] | 0,00 / 0,08 | 0,02 | 0 | 0 (0 ↑, 0 ↓) |
+| Hipocampo O₃ · 17 m APOE4 | 1.008 | 8 | 0,18 [0,12–0,22] | 0,06 [0,00–0,20] | 0,19 / 0,00 | 0,18 | 1 | 9 (3 ↑, 6 ↓) |
+| Bulbo · 3 mg/kg | 886 | 8 | 0,04 [0,00–0,09] | 0,11 [0,04–0,14] | 0,04 / 0,12 | 0,26 | 3 | 14 (9 ↑, 5 ↓) |
+| Bulbo · 10 mg/kg | 933 | 8 | 0,20 [0,13–0,23] | 0,09 [0,00–0,22] | 0,23 / 0,00 | 0,44 | 22 | 39 (15 ↑, 24 ↓) |
+
+En el escenario determinista el efecto de cada tipo celular es exactamente β̂ (razón 1, sin intervalo por tipo). En el
+bayesiano, el efecto regional η se **contrae hacia 0** en proporción al ruido de cada gen y a la dispersión de efectos del contraste:
+la mediana de |E[η]|/|β̂| es 0,56 en corteza y mucho menor en los estratos de ozono sin señal, donde
+τ es casi cero y todo se contrae. En corteza σ<sub>u</sub> (heterogeneidad específica de tipo) es mayor que τ; en la mayoría de los
+contrastes σ<sub>u</sub> es compatible con cero. Los genes con evidencia fuerte por FDR siguen siendo los que el modelo separa de cero:
+en corteza 71 de los 113 genes con P(η>0) > 0,975 o < 0,025 tienen además FDR < 0,05
+(de 76 con FDR en el panel); en hipocampo 3 m · APOE4, 4 de 30.
+Sin ningún gen con esa probabilidad extrema: Hipocampo O₃ · 3 m APOE3, Hipocampo O₃ · 17 m APOE3.
+
+| Contraste | Genes con P(η>0) > 0,975 o < 0,025 (ordenados por |P − 0,5|) |
+| :--- | :--- |
+| Hipotálamo · PM | *Tll1*, *Fosl2*, *Nr4a3*, *Clic5* |
+| Corteza · PM | *Fosb*, *Egr3*, *S1pr1*, *C730002L08Rik*, *Pcdh8*, *Fosl2*, *Col19a1*, *Iqgap2*, *Zfp831*, *Rorb* … (+103) |
+| Hipocampo O₃ · 3 m APOE4 | *Ntsr2*, *Id2*, *Epha6*, *Cnr1*, *Ar*, *Tns1*, *Chrna7*, *Creb5*, *Coro1a*, *Rgs5* … (+20) |
+| Hipocampo O₃ · 17 m APOE4 | *Mme*, *Dscaml1*, *Rcn1*, *Sulf2*, *Nefh*, *Ntng1*, *Rgs16*, *Trpc4*, *Esrrg* |
+| Bulbo · 3 mg/kg | *Npas4*, *Aqp1*, *Ccnd2*, *Hrh3*, *Penk*, *Epha3*, *Amigo2*, *Kcnip1*, *Scgn*, *Lpar1* … (+4) |
+| Bulbo · 10 mg/kg | *Gfap*, *Npas4*, *Hrh3*, *Crhr1*, *A2m*, *Kcnh8*, *Ctss*, *Lcp1*, *Ccn4*, *Lama3* … (+29) |
+
+
+![**Figura 14.** Determinista frente a bayesiano: cada punto es un gen del panel, log₂FC MLE (x) frente a la media posterior del efecto regional η (y) con su IC 95 %. Línea discontinua: identidad (escenario determinista). Naranja: FDR < 0,05 en el análisis bulk. Fuente: `results/bayesian_simulation/posterior_regional_by_gene.tsv.gz`. <span class='tag t-inf'>simulado</span>](figures/fig_bayes_contraccion.png){#fig-14 width="100%"}
+
+### Pares gen × tipo celular
+
+| Contraste | Pares P(δ>0) > 0,95 | Pares < 0,05 | Genes | …en todos los tipos | Grupos más frecuentes (pares) | Varianza a priori de u aprendida (media) |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: |
+| Hipotálamo · PM | 2 | 71 | 16 | 4 | 14 HY Glut (11), 12 HY GABA (9), 11 CNU-HYa GABA (7) | 0,09 % |
+| Corteza · PM | 54 | 47 | 99 | 0 | 01 IT-ET Glut (78), 30 Astro-Epen (11), 02 NP-CT-L6b Glut (3) | 4,69 % |
+| Hipocampo O₃ · 3 m APOE4 | 10 | 20 | 30 | 0 | 01 IT-ET Glut (12), 30 Astro-Epen (7), 31 OPC-Oligo (6) | 1,34 % |
+| Hipocampo O₃ · 17 m APOE4 | 18 | 45 | 13 | 6 | 01 IT-ET Glut (12), 04 DG-IMN Glut (8), 07 CTX-MGE GABA (8) | 0,24 % |
+| Bulbo · 3 mg/kg | 18 | 8 | 26 | 0 | 05 OB-IMN GABA (23), 32 OEC (2), 34 Immune (1) | 2,75 % |
+| Bulbo · 10 mg/kg | 75 | 72 | 63 | 11 | 05 OB-IMN GABA (52), 03 OB-CR Glut (18), 33 Vascular (16) | 0,80 % |
+
+Sin ningún par: Hipocampo O₃ · 3 m APOE3, Hipocampo O₃ · 17 m APOE3. Los datos explican como máximo **4,7 %** (media por contraste)
+de la varianza a priori de la desviación específica de tipo \(u_{gk}\): esa parte del efecto **casi no se aprende**. Por eso la
+probabilidad extrema aparece en el tipo con **mayor peso** w: el modelo reasigna la señal bulk a quien más contribuye a ella, lo que es
+una consecuencia de los pesos del atlas no expuesto y **no** demuestra que ese tipo haya respondido. Ejemplo: *Fosb* en corteza
+(β̂ = 1,02), cuyo grupo de mayor peso es IT-ET Glut (w = 0,69): E[δ] = 1,02
+[0,73, 1,32], P(δ>0) = 1,000; en los otros 8 grupos la media posterior
+mediana es 0,18, con intervalos que incluyen 0 (capturas 3D en la sección de modelos 3D). La sensibilidad a la
+composición (Dirichlet con α<sub>k</sub> = n<sub>k</sub> + ½) cambia 4
+clasificaciones P > 0,95 / < 0,05 en corteza y ninguna en los demás contrastes.
+
+### Chequeo de recuperación
+
+| Escenario simulado | Cobertura IC 95 % δ (bayes) | Cobertura η (bayes) | Cobertura determinista β̂ ± 1,96 s | RMSE δ bayes | RMSE δ determinista |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Sigue el modelo | 96,6 % | 95,9 % | 89,1 % | 0,166 | 0,507 |
+| Efecto en un solo tipo (mal especificado) | 98,3 % | 96,1 % | 94,5 % | 0,118 | 0,481 |
+
+La cobertura bayesiana queda cerca del 95 % nominal, y por encima en los estratos sin señal (τ ≈ 0), donde los intervalos son
+conservadores. Aplicar el intervalo determinista a cada tipo celular, como si todos tuvieran el mismo efecto, cubre menos cuando hay
+heterogeneidad entre tipos y su error cuadrático medio es varias veces mayor. El modelo es **honesto sobre su incertidumbre**, aunque
+aprenda poco sobre los tipos individuales.
+
+
+![**Figura 15.** Chequeo de recuperación: cobertura del IC 95 % de δ por contraste en datos simulados con los parámetros reales, para el intervalo bayesiano (azul) y el determinista aplicado a cada tipo (naranja). Relleno: datos que siguen el modelo; vacío: efecto concentrado en un tipo. Fuente: `results/bayesian_simulation/summary.json` y `recovery_check.tsv`. <span class='tag t-inf'>simulado</span>](figures/fig_bayes_recuperacion.png){#fig-15 width="92%"}
+
 ## Red de proyecciones inferida
 
 <span class="tag t-inf">inferido</span>
@@ -583,10 +749,10 @@ La vulnerabilidad V calculada con los otros donantes del atlas se correlaciona d
 experimento de tipo silvestre, lo que hace su red especialmente incierta. Hipotálamo no puede puntuarse (1 gen en el panel).
 
 
-![**Figura 14.** Red inferida: vulnerabilidad ponderada observada (rombo) frente a la distribución nula de 10.000 conjuntos aleatorios emparejados por expresión (barra gris, media ± 1,96 DE). Fuente: `results/network_inference/network_scores.tsv`. <span class='tag t-inf'>inferido</span>](figures/fig_red_permutaciones.png){#fig-14 width="92%"}
+![**Figura 16.** Red inferida: vulnerabilidad ponderada observada (rombo) frente a la distribución nula de 10.000 conjuntos aleatorios emparejados por expresión (barra gris, media ± 1,96 DE). Fuente: `results/network_inference/network_scores.tsv`. <span class='tag t-inf'>inferido</span>](figures/fig_red_permutaciones.png){#fig-16 width="92%"}
 
 
-![**Figura 15.** Red inferida: puntaje combinado por destino. Figura de `results/network_inference/figures/`.](figures/resultados/red_heatmap.png){#fig-15 width="100%"}
+![**Figura 17.** Red inferida: puntaje combinado por destino. Figura de `results/network_inference/figures/`.](figures/resultados/red_heatmap.png){#fig-17 width="100%"}
 
 # Modelos 3D: capturas de los visores
 
@@ -600,39 +766,52 @@ superficies de tractos son anatómicas (CCFv3) y las líneas finas son trayector
 ## Hipotálamo · Tll1
 
 
-![**Figura 16.** Hipotálamo, *Tll1* (único hallazgo FDR del hipotálamo presente en el panel). Izquierda: conteos MERFISH medidos en 37.811 células del donante no expuesto [log2(1 + conteo)]. Derecha: escenario PM₂.₅ **simulado** (multiplicador uniforme 2^β, β = log2FC regularizado). Superficies: tractos CCF relevantes (fórnix, comisura anterior, cápsula interna, pedúnculo cerebral, haz prosencefálico medial, estría terminal, tracto mamilotalámico, quiasma óptico). <span class='tag t-med'>medido</span> referencia · <span class='tag t-inf'>simulado</span> escenario · anatómico: tractos](figures/3d_01_hipotalamo_Tll1_tractos.png){#fig-16 width="100%"}
+![**Figura 18.** Hipotálamo, *Tll1* (único hallazgo FDR del hipotálamo presente en el panel). Izquierda: conteos MERFISH medidos en 37.811 células del donante no expuesto [log2(1 + conteo)]. Derecha: escenario PM₂.₅ **simulado** (multiplicador uniforme 2^β, β = log2FC regularizado). Superficies: tractos CCF relevantes (fórnix, comisura anterior, cápsula interna, pedúnculo cerebral, haz prosencefálico medial, estría terminal, tracto mamilotalámico, quiasma óptico). <span class='tag t-med'>medido</span> referencia · <span class='tag t-inf'>simulado</span> escenario · anatómico: tractos](figures/3d_01_hipotalamo_Tll1_tractos.png){#fig-18 width="100%"}
 
 
-![**Figura 17.** Hipotálamo, *Tll1*, en el contexto del cerebro completo con las trayectorias de los experimentos Allen inyectados en núcleos hipotalámicos (reflejadas al hemisferio de referencia). Las trayectorias son de ratones no expuestos; muestran rutas anatómicas posibles, no propagación de la exposición. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_02_hipotalamo_Tll1_cerebro_completo.png){#fig-17 width="100%"}
+![**Figura 19.** Hipotálamo, *Tll1*, en el contexto del cerebro completo con las trayectorias de los experimentos Allen inyectados en núcleos hipotalámicos (reflejadas al hemisferio de referencia). Las trayectorias son de ratones no expuestos; muestran rutas anatómicas posibles, no propagación de la exposición. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_02_hipotalamo_Tll1_cerebro_completo.png){#fig-19 width="100%"}
 
 ## Corteza cingulada anterior · Fosb
 
 
-![**Figura 18.** Corteza cingulada anterior, *Fosb* (gen del panel con menor q en la corteza; multiplicador 2,00×). Células MERFISH de ACAd y ACAv (14.582); tractos: cuerpo calloso, haz del cíngulo y comisura anterior. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_03_corteza_Fosb_tractos.png){#fig-18 width="100%"}
+![**Figura 20.** Corteza cingulada anterior, *Fosb* (gen del panel con menor q en la corteza; multiplicador 2,00×). Células MERFISH de ACAd y ACAv (14.582); tractos: cuerpo calloso, haz del cíngulo y comisura anterior. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_03_corteza_Fosb_tractos.png){#fig-20 width="100%"}
 
 
-![**Figura 19.** Corteza cingulada, *Fosb*, vista de cerebro completo con las 5 trayectorias Allen inyectadas en ACAd/ACAv (leyenda inferior con el identificador de cada experimento). Conectividad medida en ratones de tipo silvestre no expuestos. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_04_corteza_Fosb_conectividad_cerebro.png){#fig-19 width="100%"}
+![**Figura 21.** Corteza cingulada, *Fosb*, vista de cerebro completo con las 5 trayectorias Allen inyectadas en ACAd/ACAv (leyenda inferior con el identificador de cada experimento). Conectividad medida en ratones de tipo silvestre no expuestos. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_04_corteza_Fosb_conectividad_cerebro.png){#fig-21 width="100%"}
+
+## Corteza cingulada anterior · Fosb · complemento bayesiano
+
+Las dos capturas siguientes usan el modo bayesiano del visor de corteza (`scripts/capture_report_3d.py --hide-zero`, el
+mismo juego de capturas de la presentación de hallazgos). Para que sobre la anatomía sólo se vean células con señal medida, se
+**ocultan las 13.164 células con conteo medido cero** y se muestran 1.418 de 14.582; la
+exclusión es sólo visual (una célula con conteo cero sigue en cero en cualquier escenario).
+
+
+![**Figura 22.** Corteza cingulada, *Fosb*, **media posterior de δ por tipo celular** (escala divergente centrada en 0). IT-ET Glut (w = 0,69): E[δ] = 1,02 [0,73, 1,32]; resto de los tipos ≈ 0,18, con intervalos que incluyen 0. Izquierda: referencia MERFISH medida; derecha: escenario bayesiano (\(E^{\mathrm{ref}}_{c,g}\,2^{\mathbb E[\delta_{g,k(c)}]}\)). <span class='tag t-med'>medido</span> referencia · <span class='tag t-inf'>simulado</span> escenario bayesiano](figures/3d_10_corteza_Fosb_bayes_media.png){#fig-22 width="100%"}
+
+
+![**Figura 23.** Corteza cingulada, *Fosb*, **P(δ > 0) por tipo celular**. La probabilidad extrema se concentra en el tipo de mayor peso (P = 1,000 en IT-ET Glut): refleja la reasignación de la señal bulk según los pesos del atlas no expuesto, no una medición de qué célula respondió. <span class='tag t-inf'>simulado bayesiano</span>](figures/3d_11_corteza_Fosb_bayes_prob.png){#fig-23 width="100%"}
 
 ## Hipocampo · ozono 3 meses APOE4 · Epha6
 
 
-![**Figura 20.** Hipocampo (CA1–CA3, giro dentado; 53.028 células), estrato de ozono 3 meses · APOE4, *Epha6* (↓, FDR < 0,05 en el estrato). Tractos: fimbria y álveo, fórnix, comisuras hipocampales, cuerpo calloso, cíngulo, estría terminal. El panel derecho es el escenario O₃ **simulado**. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png){#fig-20 width="100%"}
+![**Figura 24.** Hipocampo (CA1–CA3, giro dentado; 53.028 células), estrato de ozono 3 meses · APOE4, *Epha6* (↓, FDR < 0,05 en el estrato). Tractos: fimbria y álveo, fórnix, comisuras hipocampales, cuerpo calloso, cíngulo, estría terminal. El panel derecho es el escenario O₃ **simulado**. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_05_hipocampo_O3_M3E4_Epha6_fimbria.png){#fig-24 width="100%"}
 
 ## Bulbo olfatorio · 10 mg/kg · Gfap
 
 
-![**Figura 21.** Bulbo olfatorio principal (78.187 células), contraste 10 mg/kg vs control del lote 2, *Gfap* (↑, marcador astroglial, FDR < 0,05). Tractos: tracto olfatorio lateral, capa del nervio olfatorio y comisura anterior. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_06_bulbo_10mgkg_Gfap_LOT.png){#fig-21 width="100%"}
+![**Figura 25.** Bulbo olfatorio principal (78.187 células), contraste 10 mg/kg vs control del lote 2, *Gfap* (↑, marcador astroglial, FDR < 0,05). Tractos: tracto olfatorio lateral, capa del nervio olfatorio y comisura anterior. <span class='tag t-med'>medido</span> / <span class='tag t-inf'>simulado</span>](figures/3d_06_bulbo_10mgkg_Gfap_LOT.png){#fig-25 width="100%"}
 
 
-![**Figura 22.** Bulbo olfatorio, *Gfap*, en el cerebro completo con el único experimento Allen de tipo silvestre inyectado en MOB. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png){#fig-22 width="100%"}
+![**Figura 26.** Bulbo olfatorio, *Gfap*, en el cerebro completo con el único experimento Allen de tipo silvestre inyectado en MOB. <span class='tag t-inf'>simulado / anatómico</span>](figures/3d_09_bulbo_10mgkg_Gfap_cerebro.png){#fig-26 width="100%"}
 
 ## Visor de la red inferida
 
 
-![**Figura 23.** Red inferida desde la corteza cingulada (genes ↑ de ACA, n = 51 en el panel): regiones destino coloreadas por el puntaje combinado w·V (rojo: positivo; azul: negativo) y trayectorias Allen. Ningún conjunto alcanza p < 0,05 (este: p = 0,055). <span class='tag t-inf'>inferido</span>](figures/3d_07_red_ACA_up.png){#fig-23 width="86%"}
+![**Figura 27.** Red inferida desde la corteza cingulada (genes ↑ de ACA, n = 51 en el panel): regiones destino coloreadas por el puntaje combinado w·V (rojo: positivo; azul: negativo) y trayectorias Allen. Ningún conjunto alcanza p < 0,05 (este: p = 0,055). <span class='tag t-inf'>inferido</span>](figures/3d_07_red_ACA_up.png){#fig-27 width="86%"}
 
 
-![**Figura 24.** Red inferida desde el hipocampo (ozono 3 m · APOE4, genes ↓, n = 4 en el panel; p = 0,091). <span class='tag t-inf'>inferido</span>](figures/3d_08_red_HIP_M3E4_down.png){#fig-24 width="86%"}
+![**Figura 28.** Red inferida desde el hipocampo (ozono 3 m · APOE4, genes ↓, n = 4 en el panel; p = 0,091). <span class='tag t-inf'>inferido</span>](figures/3d_08_red_HIP_M3E4_down.png){#fig-28 width="86%"}
 
 | Captura | Visor | Estado fijado | Naturaleza |
 | :--- | :--- | :--- | :--- |
@@ -645,6 +824,8 @@ superficies de tractos son anatómicas (CCFv3) y las líneas finas son trayector
 | 3d_07_red_ACA_up | `docs/assets/viewer-network/index-es.html` | netset=ACA_PM\|up, topn=10, hemisphere=both, tracts=used | inferido (conectividad Allen × expresión basal del atlas) |
 | 3d_08_red_HIP_M3E4_down | `docs/assets/viewer-network/index-es.html` | netset=HIP_M3_E4\|down, topn=10, hemisphere=both, tracts=used | inferido (conectividad Allen × expresión basal del atlas) |
 | 3d_09_bulbo_10mgkg_Gfap_cerebro | `docs/assets/viewer-olfactory/index-es.html` | gene=Gfap, contrast=10, focus=brain, tracts=region, streamlines=region | medido + simulado + tractos CCF + conectividad Allen (1 experimento MOB) |
+| 3d_10_corteza_Fosb_bayes_media | `docs/assets/viewer-cortex/index-es.html` | gene=Fosb, scenario=bayes_mean, focus=hypothalamus, tracts=none, streamlines=none, hide-zero=True | medido (referencia) + simulado bayesiano (media posterior de δ por tipo celular) |
+| 3d_11_corteza_Fosb_bayes_prob | `docs/assets/viewer-cortex/index-es.html` | gene=Fosb, scenario=bayes_prob, focus=hypothalamus, tracts=none, streamlines=none, hide-zero=True | medido (referencia) + simulado bayesiano (P(δ > 0) por tipo celular) |
 
 # Discusión
 
@@ -662,7 +843,9 @@ microarray de miRNA prácticamente no tiene señal tras la corrección por multi
 **Lo inferido.** La capa espacial responde a «dónde se expresa basalmente un gen afectado», no a «qué célula respondió». Está
 limitada por el panel de 1.122 genes (un solo gen para hipotálamo; ninguno de los tres genes corticales principales) y por un único
 donante macho. La red de proyecciones combina conectividad y expresión de animales no expuestos; ninguno de sus conjuntos es
-significativo y el peso se concentra en la propia región fuente.
+significativo y el peso se concentra en la propia región fuente. El complemento bayesiano por tipo celular hace explícito el límite de
+esta capa: con una sola observación bulk por gen, la parte del efecto propia de cada tipo celular queda prácticamente sin identificar y
+la ordenan los pesos del atlas; su aporte es cuantificar la incertidumbre y contraer los efectos ruidosos, no localizar la respuesta.
 
 ## Limitaciones
 
@@ -675,6 +858,10 @@ significativo y el peso se concentra en la propia región fuente.
   conectividad de ratones silvestres no expuestos y un solo experimento para MOB.
 - **Insumos incompletos**: hipotálamo sin factores RUVg; escala de miRNA no documentada; NO₂ sin datos por muestra.
 - **Tejido bulk**: cambios de composición celular y de regulación génica no pueden separarse.
+- **Identificabilidad (complemento bayesiano)**: una observación bulk por gen; el efecto por tipo celular apenas se aprende
+  (≤ 4,7 % de la varianza a priori de u, media por contraste) y lo ordenan los pesos w del atlas no
+  expuesto. σ<sub>u</sub> sólo se distingue de τ porque unos genes se concentran en un tipo y otros se reparten; las probabilidades
+  P(δ>0) extremas por tipo son consecuencia de los pesos, no evidencia de respuesta celular.
 - **Inferencia ≠ causalidad**: el escenario espacial y la red son herramientas de generación de hipótesis.
 
 ## Trabajo futuro
@@ -690,7 +877,7 @@ significativo y el peso se concentra en la propia región fuente.
 Repositorio: <https://github.com/AmaruSimonAgueroJimenez/Air-Pollution-Brain-Omics-Mouse> · sitio:
 <https://amarusimonaguerojimenez.github.io/Air-Pollution-Brain-Omics-Mouse/es/>. Commits de referencia: `861cdc5` (tractos de
 sustancia blanca, conectividad Allen, visores de hipocampo y bulbo olfatorio), `71caa4c` (red de proyecciones inferida y simulación de
-vulnerabilidad de tractos) y `acf96f1` (presentación de hallazgos); este informe se generó sobre `acf96f1` con cambios locales sin
+vulnerabilidad de tractos), `acf96f1` (presentación de hallazgos) y `3b4c50a` (complemento bayesiano por tipo celular); este informe se generó sobre `c0e27b1` con cambios locales sin
 confirmar.
 
 ```bash
@@ -709,14 +896,16 @@ Rscript scripts/replicate_pm_papers.R
 Rscript scripts/replicate_mirna_ozone.R
 .venv-analysis/bin/python scripts/analyze_enrichment.py
 .venv-analysis/bin/python scripts/analyze_network_inference.py
+.venv-analysis/bin/python scripts/simulate_bayesian_celltype.py
 # 3. Visores, capturas e informe
 .venv-analysis/bin/python scripts/render_docs.py
 .venv-analysis/bin/python scripts/capture_report_3d.py
+.venv-analysis/bin/python scripts/capture_report_3d.py --hide-zero --out results/findings_slides/captures_3d_hidezero
 .venv-analysis/bin/python scripts/build_results_report.py
 ```
 
 Las versiones de los paquetes están en `metadata/analysis_environment.json` y `requirements-analysis.txt`; las sesiones de R en
-`results/*/R_session_info.txt`. Semillas fijas: 20261018 (análisis primarios), 20261208 (permutaciones de red).
+`results/*/R_session_info.txt`. Semillas fijas: 20261018 (análisis primarios), 20261208 (permutaciones de red), 20261210 (complemento bayesiano).
 
 # Bibliografía
 
@@ -750,6 +939,19 @@ Las versiones de los paquetes están en `metadata/analysis_environment.json` y `
 28. []{#ref-28}Ashburner M, Ball CA, Blake JA, et al. Gene Ontology: tool for the unification of biology. Nat Genet. 2000;25(1):25–29. <https://doi.org/10.1038/75556>
 29. []{#ref-29}Subramanian A, Tamayo P, Mootha VK, et al. Gene set enrichment analysis: a knowledge-based approach for interpreting genome-wide expression profiles. PNAS. 2005;102(43):15545–15550. <https://doi.org/10.1073/pnas.0506580102>
 30. []{#ref-30}Fang Z, Liu X, Peltz G. GSEApy: a comprehensive package for performing gene set enrichment analysis in Python. Bioinformatics. 2023;39(1):btac757. <https://doi.org/10.1093/bioinformatics/btac757>
+31. []{#ref-31}GBD 2019 Risk Factors Collaborators. Global burden of 87 risk factors in 204 countries and territories, 1990–2019: a systematic analysis for the Global Burden of Disease Study 2019. Lancet. 2020;396(10258):1223–1249. <https://doi.org/10.1016/S0140-6736(20)30752-2>
+32. []{#ref-32}Livingston G, Huntley J, Liu KY, et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. Lancet. 2024;404(10452):572–628. <https://doi.org/10.1016/S0140-6736(24)01296-0>
+33. []{#ref-33}Power MC, Adar SD, Yanosky JD, Weuve J. Exposure to air pollution as a potential contributor to cognitive function, cognitive decline, brain imaging, and dementia: a systematic review of epidemiologic research. Neurotoxicology. 2016;56:235–253. <https://doi.org/10.1016/j.neuro.2016.06.004>
+34. []{#ref-34}Peters R, Ee N, Peters J, et al. Air pollution and dementia: a systematic review. J Alzheimers Dis. 2019;70(s1):S145–S163. <https://doi.org/10.3233/JAD-180631>
+35. []{#ref-35}Chen H, Kwong JC, Copes R, et al. Living near major roads and the incidence of dementia, Parkinson's disease, and multiple sclerosis: a population-based cohort study. Lancet. 2017;389(10070):718–726. <https://doi.org/10.1016/S0140-6736(16)32399-6>
+36. []{#ref-36}Calderón-Garcidueñas L, Solt AC, Henríquez-Roldán C, et al. Long-term air pollution exposure is associated with neuroinflammation, an altered innate immune response, disruption of the blood-brain barrier, ultrafine particulate deposition, and accumulation of amyloid β-42 and α-synuclein in children and young adults. Toxicol Pathol. 2008;36(2):289–310. <https://doi.org/10.1177/0192623307313011>
+37. []{#ref-37}Maher BA, Ahmed IAM, Karloukovski V, et al. Magnetite pollution nanoparticles in the human brain. PNAS. 2016;113(39):10797–10801. <https://doi.org/10.1073/pnas.1605941113>
+38. []{#ref-38}Cacciottolo M, Wang X, Driscoll I, et al. Particulate air pollutants, APOE alleles and their contributions to cognitive impairment in older women and to amyloidogenesis in experimental models. Transl Psychiatry. 2017;7(1):e1022. <https://doi.org/10.1038/tp.2016.280>
+39. []{#ref-39}Woodward NC, Pakbin P, Saffari A, et al. Traffic-related air pollution impact on mouse brain accelerates myelin and neuritic aging changes with specificity for CA1 neurons. Neurobiol Aging. 2017;53:48–58. <https://doi.org/10.1016/j.neurobiolaging.2017.01.007>
+40. []{#ref-40}Rivas-Arancibia S, Guevara-Guzmán R, López-Vidal Y, et al. Oxidative stress caused by ozone exposure induces loss of brain repair in the hippocampus of adult rats. Toxicol Sci. 2010;113(1):187–197. <https://doi.org/10.1093/toxsci/kfp252>
+41. []{#ref-41}Jayaraj RL, Rodriguez EA, Wang Y, Block ML. Outdoor ambient air pollution and neurodegenerative diseases: the neuroinflammation hypothesis. Curr Environ Health Rep. 2017;4(2):166–179. <https://doi.org/10.1007/s40572-017-0142-3>
+42. []{#ref-42}Hahad O, Lelieveld J, Birklein F, et al. Ambient air pollution increases the risk of cerebrovascular and neuropsychiatric disorders through induction of inflammation and oxidative stress. Int J Mol Sci. 2020;21(12):4306. <https://doi.org/10.3390/ijms21124306>
+43. []{#ref-43}Oppenheim HA, Lucero J, Guyot AC, et al. Exposure to vehicle emissions results in altered blood brain barrier permeability and expression of matrix metalloproteinases and tight junction proteins in mice. Part Fibre Toxicol. 2013;10:62. <https://doi.org/10.1186/1743-8977-10-62>
 
 *Las referencias de las publicaciones de los datos coinciden con `papers/bibliography.bib` (9 entradas); las DOI metodológicas se comprobaron contra Crossref.*
 
@@ -776,6 +978,10 @@ Las versiones de los paquetes están en `metadata/analysis_environment.json` y `
 | `results/advanced_omics/age_response_FDR_genes.tsv` | `85d479f29d601e16…` |
 | `results/advanced_omics/figures/ozone_interaction_evidence_es.png` | `4affa832251b6808…` |
 | `results/advanced_omics/summary.json` | `0e82fe3ca922b3a1…` |
+| `results/bayesian_simulation/posterior_gene_by_celltype.tsv.gz` | `e7b8a47536f890e8…` |
+| `results/bayesian_simulation/posterior_regional_by_gene.tsv.gz` | `aa5e858390ecf9d1…` |
+| `results/bayesian_simulation/recovery_check.tsv` | `62ceda1294aab4cb…` |
+| `results/bayesian_simulation/summary.json` | `530ae806b706d20f…` |
 | `results/cortex/DE_PM_vs_PBS.tsv` | `83f4a885a8ff58b6…` |
 | `results/cortex/figures/volcano.png` | `9d6b48c73a780136…` |
 | `results/cortex/methods.json` | `f8ec32c548dee5cb…` |
@@ -788,6 +994,9 @@ Las versiones de los paquetes están en `metadata/analysis_environment.json` y `
 | `results/enrichment/methods.json` | `ee297bae65a7e68b…` |
 | `results/enrichment/ozone_M3_E4/GSEA_significant.tsv` | `89b26f2fbeecbae0…` |
 | `results/enrichment/summary_counts.tsv` | `0f1e5f0ec91d1c6c…` |
+| `results/findings_slides/captures_3d_hidezero/3d_10_corteza_Fosb_bayes_media.png` | `6966da33439755e5…` |
+| `results/findings_slides/captures_3d_hidezero/3d_11_corteza_Fosb_bayes_prob.png` | `62951dbd6a0f8a97…` |
+| `results/findings_slides/captures_3d_hidezero/captures_3d.json` | `43f022873bdf010b…` |
 | `results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv` | `38cc48124ef11e2c…` |
 | `results/hippocampus_prenatal_pm/summary.json` | `c22db1164c33ebf5…` |
 | `results/hypothalamus/differential_expression.tsv` | `4c6809b0b2abe171…` |

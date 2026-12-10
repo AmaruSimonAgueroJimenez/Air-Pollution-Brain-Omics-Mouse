@@ -14,6 +14,7 @@ p,li{text-align:left}
 code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.86em;background:#f3f5f8;padding:0 .2em;border-radius:3px}
 pre{background:#f6f7f9;border:1px solid var(--grid);border-radius:6px;padding:10px 12px;font-size:.82rem;line-height:1.35;white-space:pre-wrap;break-inside:avoid}
 pre code{background:none;padding:0}
+p code,li code,figcaption code,td code,a.uri{overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;margin:.6rem 0 .4rem;font-size:.8rem;font-variant-numeric:tabular-nums;break-inside:auto}
 thead th{background:#eef3fa;color:var(--dark);text-align:left;border-bottom:1.5px solid var(--axis);padding:5px 6px;vertical-align:bottom}
 td{border-bottom:1px solid var(--grid);padding:4px 6px;vertical-align:top}
@@ -27,6 +28,10 @@ figcaption{font-size:.82rem;color:#333;text-align:left;margin-top:.4rem;line-hei
 .t-inf{color:#9a4a00;border-color:#f18a59;background:#fff3ec}
 .portada-nota{border-left:4px solid var(--accent);background:#f3f7fc;padding:10px 16px;margin:0 0 1rem;font-size:.92rem}
 .formula{font-size:1.12rem;text-align:center;margin:.8rem 0;padding:.5rem;background:#f6f7f9;border-radius:6px;font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.formula-k{margin:.6rem 0 .8rem;padding:.2rem .6rem;background:#f6f7f9;border-radius:6px;overflow-x:auto;overflow-y:hidden;break-inside:avoid}
+.formula-k .katex-display{margin:.5rem 0}
+.katex{font-size:1.06em}
+td .katex{font-size:1.15em}
 nav#TOC{background:var(--page);border:1px solid var(--grid);border-radius:6px;padding:12px 20px;margin:1rem 0 2rem;font-size:.9rem;break-after:page}
 nav#TOC>ul{columns:2;column-gap:28px}
 nav#TOC ul{list-style:none;padding-left:.9em;margin:0}

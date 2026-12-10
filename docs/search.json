@@ -1120,6 +1120,13 @@
     "text": "Main findings presentation\nInteractive slides summarizing the project’s main findings: measured results in PM2.5- and ozone-exposed animals, reproductions of the original studies, and results inferred from atlas and connectivity data. Every number is read from the results/ files, and colour tags separate the three levels of evidence. Available in Spanish only.\nOpen the main findings slides (Spanish)"
   },
   {
+    "objectID": "index.html#detailed-results-report",
+    "href": "index.html#detailed-results-report",
+    "title": "Air pollution and the mouse brain",
+    "section": "Detailed results report",
+    "text": "Detailed results report\nA written report (December 2026, Spanish only) covering methods, results for each tissue and exposure, reproductions of the original studies, the inferred network, the Bayesian cell-type complement to the spatial scenario (model, hyperparameters, shrinkage, recovery check and identifiability) and captures of the 3D viewers. All figures are the project’s own; every number is read from results/ and the appendix lists the source files with their SHA-256.\nOpen the detailed report (Spanish, HTML)"
+  },
+  {
     "objectID": "index.html#spatial-anatomy-and-prediction",
     "href": "index.html#spatial-anatomy-and-prediction",
     "title": "Air pollution and the mouse brain",
@@ -1643,12 +1650,5 @@
     "title": "Data, code, and reproducibility",
     "section": "Rebuild sectional and Bayesian spatial outputs",
     "text": "Rebuild sectional and Bayesian spatial outputs\nThese commands use the existing downloaded atlas and measured regional count caches. They retain original cell ordering and counts. The model fits the fixed measured shortlists and runs blocked whole-section validation before writing final reference maps. Web rendering reads saved results; it does not refit the model.\n.venv-analysis/bin/python scripts/build_spatial_sections.py\n.venv-analysis/bin/python scripts/analyze_spatial_bayes.py\n.venv-analysis/bin/python scripts/analyze_bayesian_detection.py\n.venv-analysis/bin/python scripts/render_docs.py\n.venv-analysis/bin/python scripts/validate_report.py\n.venv-analysis/bin/python scripts/validate_report.py --published\nMeasured-section checks and Bayesian implementation checks concern data and calculations. Scientific validation results separately report prediction error, interval coverage and dependence on priors. All twenty region–gene pairs remain visible regardless of performance."
-  },
-  {
-    "objectID": "reproducibility.html#defense-presentation",
-    "href": "reproducibility.html#defense-presentation",
-    "title": "Data, code, and reproducibility",
-    "section": "Defense presentation",
-    "text": "Defense presentation\nThe English slides and Spanish slides use the same 100-slide structure, with presenter notes and a technical appendix. Each HTML embeds its static figures, styles, formulas and presentation runtime. The portable bilingual ZIP also includes the local interactive-map component, both regional coordinate exports, shared Plotly/annotations and all 1,122 gene payloads per region. Unzip the full folder structure to rotate maps and change genes offline in a compatible modern browser. Scientific-reference links require internet.\n.venv-analysis/bin/python scripts/build_defense_slides.py --figures\n.venv-analysis/bin/python scripts/render_docs.py\n.venv-analysis/bin/python scripts/build_defense_slides.py --package\n.venv-analysis/bin/python scripts/validate_defense_slides.py\n.venv-analysis/bin/python scripts/render_docs.py --refresh-static\nThe figure builders read frozen result tables and do not refit biological models. Source hashes and the presentation audit are in downloads/defense_slides/.\nThe 3D previews retain all measured cells and use shared reference/scenario cameras and color scales. Their source counts, coordinates and visual-display settings are recorded with the presentation; no biological model is refitted.\nThe map frames load only for the active slide and release WebGL resources on leaving. Enlarge opens a dialog within the same HTML and preserves the selected gene. Static image returns to the documented original-gene example; current live-gene captions remain separate. If the browser restricts local file frames, serve the extracted folder locally; the data remain on the machine."
   }
 ]

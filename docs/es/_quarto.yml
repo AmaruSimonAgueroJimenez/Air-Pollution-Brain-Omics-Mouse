@@ -84,6 +84,8 @@ website:
       menu:
       - href: findings.qmd
         text: Hallazgos principales (interactivas)
+      - href: ../reports/informe_resultados_2026-12/informe.html
+        text: Informe detallado (HTML)
     right:
     - href: ../index.html
       text: English

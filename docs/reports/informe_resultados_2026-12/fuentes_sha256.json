@@ -79,6 +79,22 @@
       "sha256": "0e82fe3ca922b3a12af4a562d9ec25dda27f4cfd19d31032f49d459466858623"
     },
     {
+      "path": "results/bayesian_simulation/posterior_gene_by_celltype.tsv.gz",
+      "sha256": "e7b8a47536f890e85ba13605fa21ee5792d4259ec170a2005fb563024c00e098"
+    },
+    {
+      "path": "results/bayesian_simulation/posterior_regional_by_gene.tsv.gz",
+      "sha256": "aa5e858390ecf9d1dc1770029f79bb66c08715f3382b19c01d5b45a540e54b0e"
+    },
+    {
+      "path": "results/bayesian_simulation/recovery_check.tsv",
+      "sha256": "62ceda1294aab4cbe8979dca78c4de1c87e54e48c2698aabe00ce59ea6bcc871"
+    },
+    {
+      "path": "results/bayesian_simulation/summary.json",
+      "sha256": "530ae806b706d20f3f9563e1f671108f99eaa629e6b868b6b678ec968bc46e91"
+    },
+    {
       "path": "results/cortex/DE_PM_vs_PBS.tsv",
       "sha256": "83f4a885a8ff58b69203f7f035dda49ef06eae747089a3f521ad736e44aedc4a"
     },
@@ -125,6 +141,18 @@
     {
       "path": "results/enrichment/summary_counts.tsv",
       "sha256": "0f1e5f0ec91d1c6c9a1bd5fa0631c20c843d90504f1a72d146d67b33d6001c70"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_10_corteza_Fosb_bayes_media.png",
+      "sha256": "6966da33439755e50a33a422a0839a9af78d7da213a3107a5f096d0a8335f578"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/3d_11_corteza_Fosb_bayes_prob.png",
+      "sha256": "62951dbd6a0f8a9789f890a21a629d68c7bc55cd4497c0d55e5caa70f20b6ffc"
+    },
+    {
+      "path": "results/findings_slides/captures_3d_hidezero/captures_3d.json",
+      "sha256": "43f022873bdf010bc2a24cf762254ad111d954ebae51b07ec786c1d10edbb200"
     },
     {
       "path": "results/hippocampus_prenatal_pm/htseq_assignment_qc.tsv",

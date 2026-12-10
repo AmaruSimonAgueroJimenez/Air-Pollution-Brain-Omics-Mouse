@@ -45,6 +45,12 @@ Diapositivas interactivas que resumen los hallazgos principales del proyecto: re
 
 [Abrir la presentación de hallazgos (slides interactivas)](findings.qmd){.btn .btn-primary}
 
+## Informe detallado de resultados
+
+Informe escrito (diciembre de 2026) con los métodos, los resultados de cada tejido y exposición, las reproducciones de los artículos originales, la red inferida, el complemento bayesiano por tipo celular del escenario espacial (modelo, hiperparámetros, contracción, chequeo de recuperación e identificabilidad) y capturas de los visores 3D. Todas las figuras son propias del proyecto; las cifras se leen de los archivos de `results/` y el apéndice lista los archivos fuente con su SHA-256.
+
+[Abrir el informe detallado (HTML)](../reports/informe_resultados_2026-12/informe.html){.btn .btn-primary}
+
 ## Anatomía espacial y predicción
 
 Explore **cortes físicos, capas de ACA y núcleos hipotalámicos**, junto con mapas de detección medida cuyos denominadores incluyen los ceros. El nuevo capítulo bayesiano evalúa predicciones espaciales en cortes completos reservados y distingue incertidumbre de la media latente y de una nueva célula en un nuevo corte. La referencia sigue siendo un donante sin exposición experimental.
