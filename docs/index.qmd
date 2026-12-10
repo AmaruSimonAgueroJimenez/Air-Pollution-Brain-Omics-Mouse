@@ -46,21 +46,6 @@ Interactive slides summarizing the project's main findings: measured results in 
 
 [Open the main findings slides (Spanish)](es/findings.html){.btn .btn-primary}
 
-## Detailed results report
-
-A written report (December 2026) covering methods, results for each tissue and exposure, reproductions of the original studies, the inferred network and captures of the 3D viewers. All figures are the project's own. Available in Spanish only.
-
-[Detailed results report (Spanish, PDF)](reports/informe_resultados_2026-12/informe.pdf){.btn .btn-primary}
-[HTML version](reports/informe_resultados_2026-12/informe.html){.btn .btn-outline-primary}
-
-## Defense presentation
-
-The detailed HTML presentation covers study designs, original-result reconstruction, model equations, validation and new project results. It includes 100 slides in each language, visible explanations of the models and figure interpretation, detailed presenter notes and a technical appendix. The hypothalamus and cortex maps are interactive inside the slides: rotate the linked scenes, change measured genes and enlarge the map without leaving the presentation. Static views remain available.
-
-[Open the English slides](defense.qmd){.btn .btn-primary}
-[Abrir en español](es/defense.html){.btn .btn-outline-primary}
-[Download both HTML versions](downloads/defense-slides-bilingual.zip){.btn .btn-outline-primary}
-
 ## Spatial anatomy and prediction
 
 Explore **physical sections, ACA layers and hypothalamic nuclei**, together with measured detection maps whose denominators include zeros. The new Bayesian baseline chapter evaluates spatial predictions on reserved whole sections and displays latent-mean and new-cell/new-section uncertainty separately. The reference remains one unexposed donor.

@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-09T14:30:11-0300",
+  "created": "2026-12-09T23:20:46-0300",
   "browser": "Chrome/158.0.8127.109",
   "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
   "viewport": [
@@ -330,6 +330,78 @@
       "device_scale_factor": 2,
       "bytes": 313322,
       "sha256": "91859786ad7612d23d397051a1b09a3c5e50140b83c978a8fe4764080f8cc340",
+      "page_errors": []
+    },
+    {
+      "name": "3d_10_corteza_Fosb_bayes_media",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_10_corteza_Fosb_bayes_media.png",
+      "page": "docs/assets/viewer-cortex/index-es.html",
+      "requested": {
+        "gene": "Fosb"
+      },
+      "state": {
+        "scenario": "bayes_mean",
+        "focus": "hypothalamus",
+        "tracts": "none",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 14582,
+        "positive": 1418,
+        "zero": 13164,
+        "shown": 1418,
+        "hidden": 13164
+      },
+      "nature": "medido (referencia) + simulado bayesiano (media posterior de δ por tipo celular)",
+      "applied": {
+        "gene_panel": "Fosb | FDR primaria de corteza < 0.05 | 0.997 log₂FC | FDR de Wald regional: 2.27e-19 | 1.996× | IC del 95% de la MLE grupal: [0.816, 1.221] log₂FC | 14,582",
+        "tract_legend": ""
+      },
+      "css_px": [
+        1556,
+        568
+      ],
+      "device_scale_factor": 2,
+      "bytes": 279628,
+      "sha256": "6966da33439755e50a33a422a0839a9af78d7da213a3107a5f096d0a8335f578",
+      "page_errors": []
+    },
+    {
+      "name": "3d_11_corteza_Fosb_bayes_prob",
+      "file": "results/findings_slides/captures_3d_hidezero/3d_11_corteza_Fosb_bayes_prob.png",
+      "page": "docs/assets/viewer-cortex/index-es.html",
+      "requested": {
+        "gene": "Fosb"
+      },
+      "state": {
+        "scenario": "bayes_prob",
+        "focus": "hypothalamus",
+        "tracts": "none",
+        "streamlines": "none",
+        "hide-zero": true
+      },
+      "cells": {
+        "hide_zero": true,
+        "registered": 14582,
+        "positive": 1418,
+        "zero": 13164,
+        "shown": 1418,
+        "hidden": 13164
+      },
+      "nature": "medido (referencia) + simulado bayesiano (P(δ > 0) por tipo celular)",
+      "applied": {
+        "gene_panel": "Fosb | FDR primaria de corteza < 0.05 | 0.997 log₂FC | FDR de Wald regional: 2.27e-19 | 1.996× | IC del 95% de la MLE grupal: [0.816, 1.221] log₂FC | 14,582",
+        "tract_legend": ""
+      },
+      "css_px": [
+        1556,
+        568
+      ],
+      "device_scale_factor": 2,
+      "bytes": 288245,
+      "sha256": "62951dbd6a0f8a9789f890a21a629d68c7bc55cd4497c0d55e5caa70f20b6ffc",
       "page_errors": []
     }
   ]

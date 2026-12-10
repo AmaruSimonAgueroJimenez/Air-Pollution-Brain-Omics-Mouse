@@ -234,18 +234,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./es/findings.html">
  <span class="dropdown-text">Main findings (Spanish, interactive)</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="./defense.html">
- <span class="dropdown-text">Defense presentation</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./reports/informe_resultados_2026-12/informe.pdf">
- <span class="dropdown-text">Detailed results report (Spanish, PDF)</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./reports/informe_resultados_2026-12/informe.html">
- <span class="dropdown-text">Detailed results report (Spanish, HTML)</span></a>
-  </li>  
     </ul>
   </li>
 </ul>
@@ -300,7 +288,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div id="5825a098" class="cell" data-execution_count="1">
+<div id="a2639c9c" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div class="metric-cards">
 <div>
@@ -341,7 +329,7 @@ window.addEventListener("message", function(event) {
 <li><strong>Vulnerability.</strong> For each destination structure, <code>V = mean over set genes of (mean log₂(1+count) in the structure − whole-brain mean) / whole-brain SD</code>, from all registered ABCA-2 cells. Its empirical p uses 10,000 random panel sets of the same size and the same composition across ten deciles of whole-brain expression; q values are BH across destinations.</li>
 <li><strong>Combined score.</strong> <code>combined(source → target) = weight × V</code>, per hemisphere and in total. The network score <code>Σ weight × V</code> has its own permutation p.</li>
 </ol>
-<div id="cb723112" class="cell" data-execution_count="2">
+<div id="c4536437" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p>Formula as stored: <code>combined(s-&gt;t) = w(s,t) * V(t); w(s,t) = mean_e NPV_e(t) / sum_t' mean_e NPV_e(t') over CCF summary structures and both hemispheres (ipsi/contra kept separately, total = ipsi + contra); V(t) = mean_{g in set} [mean_cells_in_t log2(1+count_g) - mean_brain] / sd_brain</code></p>
 </div>
@@ -349,7 +337,7 @@ window.addEventListener("message", function(event) {
 </section>
 <section id="gene-sets-per-contrast" class="level2">
 <h2 class="anchored" data-anchor-id="gene-sets-per-contrast">Gene sets per contrast</h2>
-<div id="93b2c1b5" class="cell" data-execution_count="3">
+<div id="03b787b4" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div class="table-scroll">
 <table class="dataframe table table-sm table-striped evidence-table small">
@@ -704,7 +692,7 @@ True
 </section>
 <section id="network-scores" class="level2">
 <h2 class="anchored" data-anchor-id="network-scores">Network scores</h2>
-<div id="108687ec" class="cell" data-execution_count="4">
+<div id="72ae5df9" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div class="table-scroll">
 <table class="dataframe table table-sm table-striped evidence-table small">
@@ -1107,7 +1095,7 @@ True
 </div>
 </div>
 </div>
-<div id="6b7d1d62" class="cell" data-execution_count="5">
+<div id="281e77f0" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display cell-output-markdown">
 <figure class="research-figure figure">
 <a href="assets/figures/network_inference/network_heatmap_en.svg"><img loading="lazy" width="2658" height="844" src="assets/figures/network_inference/network_heatmap_en.png" alt="INFERRED. Combined score (projection weight × gene-set vulnerability) for the 30 destinations with the largest absolute score across scored sets. Dots: vulnerability permutation p < 0.05. Rows are separate contrasts and directions; magnitudes are not comparable across studies." class="figure-img"></a>
@@ -1128,7 +1116,7 @@ INFERRED. CCF fiber tracts most traversed by Allen wild-type streamlines from ea
 </section>
 <section id="top-destinations-by-contrast" class="level2">
 <h2 class="anchored" data-anchor-id="top-destinations-by-contrast">Top destinations by contrast</h2>
-<div id="de772561" class="cell" data-execution_count="6">
+<div id="75db3ecb" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><strong>ACA_PM · down</strong></p>
 </div>
@@ -2463,7 +2451,7 @@ PAA
 </section>
 <section id="donor-sensitivity" class="level2">
 <h2 class="anchored" data-anchor-id="donor-sensitivity">Donor sensitivity</h2>
-<div id="7aa46e49" class="cell" data-execution_count="7">
+<div id="6eb72e13" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div class="table-scroll">
 <table class="dataframe table table-sm table-striped evidence-table small">
@@ -2799,7 +2787,7 @@ down
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
-<div id="e3ab4f3b" class="cell" data-execution_count="8">
+<div id="6ff00cca" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display cell-output-markdown">
 <ul>
 <li>Atlas donors and Allen mice were not exposed; vulnerability reflects baseline expression only</li>
